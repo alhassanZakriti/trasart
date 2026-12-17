@@ -134,7 +134,23 @@ window.TRASART_CONTENT = (() => {
       cover: "assets/projects/logo-animations/cover.jpg", video: "assets/projects/logo-animations/loop.mp4",
       gallery: ["assets/projects/logo-animations/connect.mp4", "assets/projects/logo-animations/01.jpg"],
       desc: "Animated logo reveals: a concept animation of the crest of Commune Beni Bouayach drawn stroke by stroke, and the Connect mark assembled from bouncing shapes.",
-      tags: ["After Effects", "Logo animation"], link: "" }
+      tags: ["After Effects", "Logo animation"], link: "" },
+    /* ---- maths (study folder) ---- */
+    { slug: "operations-research", title: "Operations Research Algorithms", short: "Operations Research", year: "2024", type: "Applied mathematics · Python", cats: ["Maths"],
+      cover: "assets/projects/operations-research/cover.jpg",
+      gallery: ["assets/projects/operations-research/01.jpg", "assets/projects/operations-research/02.jpg", "assets/projects/operations-research/03.jpg", "assets/projects/operations-research/04.jpg"],
+      desc: "Team project (FST Mohammedia, Mathematical & Computer Engineering) implementing classic operations-research algorithms from scratch in Python with NumPy: Dijkstra and Bellman–Ford shortest paths — including negative edge weights and detection of absorbing circuits — a Ford–Fulkerson maximum-flow routine built on Bellman–Ford, the Hungarian method for assignment, and the north-west-corner and least-cost methods for transport problems. On the project's 4×4 assignment example the Hungarian method finds the minimum total cost of 28. Written up in two LaTeX reports with worked examples, iteration tables and code walkthroughs.",
+      tags: ["Python", "NumPy", "Graph theory", "Linear programming", "LaTeX"], link: "" },
+    { slug: "stacker-reclaimer", title: "Stacker–Reclaimer Simulation", short: "Stockyard Simulation", year: "2025", type: "Simulation · Python", cats: ["Maths"],
+      cover: "assets/projects/stacker-reclaimer/cover.jpg",
+      gallery: ["assets/projects/stacker-reclaimer/01.jpg", "assets/projects/stacker-reclaimer/02.jpg", "assets/projects/stacker-reclaimer/03.jpg"],
+      desc: "A day-by-day simulation of a bulk-material stockyard: a stacker builds piles along a lane while a reclaimer, starting a few days later, recovers them. Each machine moves a fixed distance per day, returns to the lane middle at each edge, and every day's pile is offset laterally so the movement patterns of both machines can be read on one chart. Lane length, daily travel, reclaim delay and pile gap are parameters.",
+      tags: ["Python", "Matplotlib", "Simulation", "Modelling"], link: "" },
+    { slug: "error-correcting-codes", title: "Error-Correcting Codes", short: "Error-Correcting Codes", year: "2024", type: "Coding theory · Python", cats: ["Maths"],
+      cover: "assets/projects/error-correcting-codes/cover.jpg",
+      gallery: ["assets/projects/error-correcting-codes/01.jpg", "assets/projects/error-correcting-codes/02.jpg"],
+      desc: "Coursework in coding theory implemented in Python: minimum distance and correction capacity of a linear code, linearity tests, encoding with a generator matrix, deriving the generator matrix from a parity-check matrix, the Hamming (7,4) code, syndromes, cosets and standard-array decoding — e.g. the received word 1011101 has syndrome 001 and is corrected to 1001101. A second assignment covers cyclic codes over GF(2) with the galois library: polynomial division, factoring xⁿ + 1 into irreducibles, and generator and control matrices.",
+      tags: ["Python", "NumPy", "galois", "Coding theory", "Linear algebra"], link: "" }
   ];
 
   const DESIGN_GROUPS = [

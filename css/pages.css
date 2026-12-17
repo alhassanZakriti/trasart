@@ -34,7 +34,7 @@ main.page section { position: relative; }
 .footer__links a[aria-current="page"] span { color: var(--cyan); }
 
 /* ---------- PORTFOLIO ---------- */
-.filters { display: flex; justify-content: center; margin: 0 0 8rem; }
+.filters { display: flex; justify-content: center; margin: 0 0 2.8rem; }
 .filters .tabs__list { flex-wrap: wrap; justify-content: center; }
 .filters .tab { height: 5.6rem; min-width: 0; font-size: 2.2rem; }
 .filters .tab sup { font-family: var(--pop); font-size: 1.2rem; color: var(--cyan); margin-left: .6rem; }
@@ -239,3 +239,15 @@ main.page section { position: relative; }
 .ph-frame.is-real.is-wide { aspect-ratio: auto; }
 .cs-cover video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
 .cs-overview[hidden], .cs-cards[hidden], .cs-process[hidden] { display: none; }
+
+/* portfolio filters: discipline tabs + category chips; cards are links */
+.fsub { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; min-height: 4.4rem; margin: 0 0 6rem; }
+.fchip { height: 4.4rem; padding: 0 2rem; border-radius: 4rem; border: 1px solid rgba(255,255,255,.22); background: rgba(0,14,78,.35); color: var(--white); font: 500 1.5rem/1 var(--pop); letter-spacing: .06em; cursor: pointer; backdrop-filter: blur(8px); transition: background .3s, border-color .3s, color .3s; }
+.fchip sup { color: var(--cyan); font-size: 1.1rem; margin-left: .5rem; }
+.fchip:hover { border-color: var(--cyan); }
+.fchip.is-on { background: var(--cyan); border-color: var(--cyan); color: var(--navy); }
+.fchip.is-on sup { color: var(--blue); }
+.filter-empty { text-align: center; font-family: var(--pop); font-size: 1.8rem; color: rgba(255,255,255,.7); margin: 0 0 8rem; }
+a.pcard { display: block; color: inherit; text-decoration: none; }
+.pcard[hidden] { display: none !important; }
+@media (max-width: 899px) { .fchip { height: 36px; font-size: 13px; padding: 0 14px; } .fsub { margin-bottom: 40px; } }

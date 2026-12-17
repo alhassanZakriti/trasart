@@ -106,32 +106,73 @@
     portfolio() {
       const P = C.PROJECTS;
       const grid = $("#pgrid");
-      grid.innerHTML = P.map((p, i) => `
-        <article class="pcard${p.cs ? " has-cs" : ""}" data-i="${i}" data-cats="${esc((p.cats || []).join("|"))}" tabindex="0" role="${p.cs ? "link" : "button"}" aria-label="${p.cs ? "Read the case study: " : "Open "}${esc(p.title)}" data-cursor="${p.cs ? "Case study" : "Open"}">
+      // disciplines mirror the skill tabs on the home page; each groups some project categories
+      const DISC = { Design: ["UI/UX", "Branding", "Artwork", "Social"], Coding: ["Web"], Maths: ["Maths"], Video: ["Motion"] };
+      const inDisc = (p, d) => d === "All" || (p.cats || []).some(c => DISC[d].includes(c));
+      const card = (p, i) => {
+        const inner = `
           <div class="pcard__media" style="${artVars(i)}">
             <div class="pcard__art">${rings(i)}<span>${esc(p.title)}</span></div>
             <img src="${esc(p.cover)}" alt="" loading="lazy" onerror="this.remove()">
             <span class="pcard__num">${String(i + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}</span>
             <span class="pcard__go">${arrow}</span>
           </div>
-          <div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p>${esc(p.type)}${p.cs ? ' <em class="pcard__cs">Case study</em>' : ""}</p></div>
-        </article>`).join("");
-      // filters from the categories that actually exist
-      const cats = ["All", ...new Set(P.flatMap(p => p.cats || []))];
-      const list = $("#filterList"), blob = $("#filterBlob");
-      list.insertAdjacentHTML("beforeend", cats.map((c, i) => {
-        const n = c === "All" ? P.length : P.filter(p => (p.cats || []).includes(c)).length;
-        return `<button class="tab${i ? "" : " is-active"}" role="tab" aria-selected="${!i}" data-cat="${esc(c)}">${esc(c)}<sup>${n}</sup></button>`;
-      }).join(""));
-      const place = () => { const t = $(".tab.is-active", list); blob.style.width = t.offsetWidth + "px"; blob.style.transform = `translateX(${t.offsetLeft}px)`; blob.style.top = t.offsetTop + "px"; blob.style.height = t.offsetHeight + "px"; };
-      list.addEventListener("click", e => {
-        const b = e.target.closest(".tab"); if (!b) return;
-        $$(".tab", list).forEach(t => { t.classList.toggle("is-active", t === b); t.setAttribute("aria-selected", t === b); });
-        place(); const c = b.dataset.cat;
-        $$(".pcard", grid).forEach(card => card.classList.toggle("is-out", c !== "All" && !card.dataset.cats.split("|").includes(c)));
-      });
+          <div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p>${esc(p.type)}${p.cs ? ' <em class="pcard__cs">Case study</em>' : ""}</p></div>`;
+        return p.cs
+          ? `<a class="pcard has-cs" href="project.html?p=${encodeURIComponent(p.slug)}" data-i="${i}" aria-label="Case study: ${esc(p.title)}" data-cursor="Case study">${inner}</a>`
+          : `<article class="pcard" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-cursor="Open">${inner}</article>`;
+      };
+      grid.innerHTML = P.map(card).join("");
+      const cards = $$(".pcard", grid);
+
+      /* ---- filters: discipline row + category chips ---- */
+      const list = $("#filterList"), blob = $("#filterBlob"), sub = $("#filterSub");
+      const discs = ["All", ...Object.keys(DISC).filter(d => P.some(p => inDisc(p, d)))];
+      list.insertAdjacentHTML("beforeend", discs.map(d =>
+        `<button class="tab" role="tab" aria-selected="false" data-d="${d}">${d}<sup>${P.filter(p => inDisc(p, d)).length}</sup></button>`).join(""));
+      const place = () => { const t = $(".tab.is-active", list); if (!t) return; blob.style.width = t.offsetWidth + "px"; blob.style.transform = `translateX(${t.offsetLeft}px)`; blob.style.top = t.offsetTop + "px"; blob.style.height = t.offsetHeight + "px"; };
+      let D = "All", Cat = "", first = true, revealTween = null;
+      function apply() {
+        // tabs + chips
+        $$(".tab", list).forEach(t => { const on = t.dataset.d === D; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on); });
+        place();
+        const subCats = D === "All" ? [] : DISC[D].filter(c => P.some(p => (p.cats || []).includes(c)));
+        sub.innerHTML = subCats.length > 1 ? [`<button class="fchip${Cat ? "" : " is-on"}" data-c="">All ${esc(D)}</button>`, ...subCats.map(c =>
+          `<button class="fchip${Cat === c ? " is-on" : ""}" data-c="${esc(c)}">${esc(c)}<sup>${P.filter(p => (p.cats || []).includes(c)).length}</sup></button>`)].join("") : "";
+        // cards
+        const show = [], hide = [];
+        cards.forEach(el => { const p = P[+el.dataset.i]; const ok = inDisc(p, D) && (!Cat || (p.cats || []).includes(Cat)); (ok ? show : hide).push(el); });
+        $("#filterEmpty").hidden = show.length > 0;
+        const url = new URL(location.href);
+        D === "All" ? url.searchParams.delete("d") : url.searchParams.set("d", D.toLowerCase());
+        Cat ? url.searchParams.set("c", Cat) : url.searchParams.delete("c");
+        history.replaceState(null, "", url);
+        if (first || !G || reduce) {
+          hide.forEach(el => (el.hidden = true)); show.forEach(el => (el.hidden = false));
+          first = false; G && ScrollTrigger.refresh(); return;
+        }
+        if (revealTween) { revealTween.scrollTrigger?.kill(); revealTween.progress(1); revealTween = null; }
+        gsap.killTweensOf(cards);
+        const visibleHide = hide.filter(el => !el.hidden);
+        gsap.timeline()
+          .to(visibleHide, { opacity: 0, y: 30, scale: .97, duration: .35, ease: "power2.in", stagger: .03 })
+          .add(() => {
+            hide.forEach(el => (el.hidden = true)); show.forEach(el => (el.hidden = false));
+            ScrollTrigger.refresh(); lenis?.resize?.();
+          })
+          .fromTo(show, { opacity: 0, y: 60, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .9, ease: "expo.out", stagger: .07, clearProps: "transform" });
+      }
+      list.addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b || (b.dataset.d === D && !Cat)) return; D = b.dataset.d; Cat = ""; apply(); });
+      sub.addEventListener("click", e => { const b = e.target.closest(".fchip"); if (!b) return; Cat = b.dataset.c; apply(); });
+      // initial state from the URL (?d=design&c=UI/UX) — the home page's skill buttons link here
+      const q = new URLSearchParams(location.search), qd = (q.get("d") || "").toLowerCase();
+      D = discs.find(d => d.toLowerCase() === qd) || "All";
+      Cat = D !== "All" && DISC[D].includes(q.get("c")) ? q.get("c") : "";
+      apply();
+      if (D !== "All") setTimeout(() => lenis ? lenis.scrollTo("#work", { offset: -40, duration: 1.4 }) : $("#work").scrollIntoView(), 900);
       addEventListener("resize", place); document.fonts?.ready.then(place); setTimeout(place, 50);
-      // open
+
+      /* ---- projects without a case study open in the hatch ---- */
       let cur = 0;
       const fill = i => {
         cur = (i + P.length) % P.length; const p = P[cur];
@@ -146,17 +187,19 @@
         v.onerror = () => v.remove(); v.onloadeddata = () => { media.appendChild(v); v.play().catch(() => {}); }; }
       };
       const nav = d => fill(cur + d);
-      $$(".pcard", grid).forEach(card => {
-        const go = e => { const p = P[+card.dataset.i]; if (p.cs) { burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); setTimeout(() => (location.href = `project.html?p=${p.slug}`), 260); } else openHatch(() => fill(+card.dataset.i), e, nav); };
-        card.addEventListener("click", go);
-        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
-        if (fine && !reduce) { const md = $(".pcard__media", card);
-          card.addEventListener("pointermove", e => { const r = md.getBoundingClientRect(); md.style.transform = `perspective(1000px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`; });
-          card.addEventListener("pointerleave", () => (md.style.transform = "")); }
+      cards.forEach(el => {
+        if (!el.classList.contains("has-cs")) {
+          const go = e => openHatch(() => fill(+el.dataset.i), e, nav);
+          el.addEventListener("click", go);
+          el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
+        }
+        if (fine && !reduce) { const md = $(".pcard__media", el);
+          el.addEventListener("pointermove", e => { const r = md.getBoundingClientRect(); md.style.transform = `perspective(1000px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`; });
+          el.addEventListener("pointerleave", () => (md.style.transform = "")); }
       });
       $("#hatchPrev").addEventListener("click", () => nav(-1));
       $("#hatchNext").addEventListener("click", () => nav(1));
-      if (G) rev(".pcard", { y: 120, opacity: 0 }, { duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#pgrid", start: "top 85%" } });
+      if (G) revealTween = rev(cards.filter(el => !el.hidden), { y: 120, opacity: 0 }, { duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#pgrid", start: "top 85%" } });
     },
 
     services() {

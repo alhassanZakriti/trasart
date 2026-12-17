@@ -165,7 +165,7 @@
         const chips = items.map(x => `<span>${esc(x)}</span>`).join("");
         return `<div class="sg"><h4>${esc(h)}</h4><div class="sg__track" style="--dur:${26 + gi * 5}s;${gi % 2 ? "animation-direction:reverse" : ""}">${chips}${chips}</div></div>`;
       }).join("");
-      $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`;
+      $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`; $("#skillCta").href = `portfolio.html?d=${s.tab.toLowerCase()}`;
       if (anim && G) gsap.from("#skillTitle, #skillText, .sg", { y: 24, opacity: 0, duration: .7, ease: "expo.out", stagger: .05 });
     };
     if (anim && G) gsap.to("#skillTitle, #skillText, .sg", { y: -14, opacity: 0, duration: .22, stagger: .02, onComplete: () => { gsap.set("#skillTitle, #skillText", { clearProps: "all" }); apply(); } });
