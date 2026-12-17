@@ -76,6 +76,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .stat:first-child { border-left: 0; }
 .stat strong { display: block; font-family: var(--disp); font-stretch: 105%; font-weight: 900; font-size: 38px; line-height: 1; color: var(--blue); letter-spacing: -.03em; }
 .stat span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.stat span a { color: var(--blue); font-weight: 500; }
 
 /* content */
 .body { padding: 26px 52px 20px; }
