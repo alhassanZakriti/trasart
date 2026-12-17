@@ -6,7 +6,7 @@ window.TRASART_CONTENT = (() => {
   // Covers / videos: assets/projects/<slug>.jpg and optional .mp4 — picked up automatically.
   // `cats` drives the filters on the Portfolio page.
   const PROJECTS = [
-    { slug: "tabla-onboarding", title: "Tabla — Restaurant Onboarding", year: "2026", type: "Product design · Onboarding flow", cats: ["UI/UX", "Web"],
+    { slug: "tabla-onboarding", short: "Tabla Onboarding", title: "Tabla — Restaurant Onboarding", year: "2026", type: "Product design · Onboarding flow", cats: ["UI/UX", "Web"],
       cover: "assets/projects/tabla-onboarding/cover.jpg", gallery: ["assets/projects/tabla-onboarding/01.jpg", "assets/projects/tabla-onboarding/02.jpg", "assets/projects/tabla-onboarding/03.jpg", "assets/projects/tabla-onboarding/04.jpg", "assets/projects/tabla-onboarding/05.jpg", "assets/projects/tabla-onboarding/06.jpg", "assets/projects/tabla-onboarding/07.jpg"],
       desc: "A six-step self-serve onboarding flow that takes a restaurant from sign-up to a working Tabla account: registration, email verification, importing the business profile from Google, contact details, weekly opening hours with lunch and dinner services, and floors and tables, with a progress stepper across the top and a dark green interface throughout.",
       tags: ["Figma", "UX flow", "Product design"], link: "" },
@@ -145,12 +145,40 @@ window.TRASART_CONTENT = (() => {
     ["Publication Design", ["Editorial concept", "Grid & layout systems", "Typography", "Image & content integration", "Composition & pacing", "Print/digital production"]]
   ];
   const INTRO = "I propose an end-to-end design process that spans my skills in Digital Product Design for websites and mobile applications, with a high-standard UI/Visual and UX prudence.";
-  // The Figma file only fills in the Design tab (Coding reuses its copy) — replace the others.
+  // Skill tabs — from the CV (Technical skills, Education, Experience) and the previous trasart site.
   const SKILLS = [
-    { tab: "Design", title: "Design skill sets", text: INTRO, groups: DESIGN_GROUPS },
-    { tab: "Coding", title: "Coding skill sets", text: INTRO, groups: DESIGN_GROUPS },
-    { tab: "Maths", title: "Maths skill sets", text: INTRO, groups: DESIGN_GROUPS },
-    { tab: "Video", title: "Video skill sets", text: INTRO, groups: DESIGN_GROUPS }
+    { tab: "Design", title: "Design skill sets",
+      text: "Interfaces, identities and visuals designed end to end — from user flows and wireframes to polished UI, brand systems and illustration.",
+      groups: [
+        ["UI/UX Design", ["User flows", "Wireframing", "Prototyping", "Visual/UI design", "Design systems", "Responsive layouts", "Onboarding flows"]],
+        ["Branding", ["Logo design", "Visual identity", "Colour & typography", "Brand guidelines", "Social media design"]],
+        ["Graphic & Illustration", ["Graphic design", "Digital painting", "Illustration", "Cover art", "Print & publication"]],
+        ["Tools", ["Figma", "Illustrator", "Photoshop", "Adobe Creative Cloud"]]
+      ] },
+    { tab: "Coding", title: "Coding skill sets",
+      text: "Full-stack engineering with React, Next.js and Django — from the core of Tabla, a booking platform used daily by 15 restaurant groups, to marketing sites and dashboards.",
+      groups: [
+        ["Front end", ["React", "Next.js", "Refine", "Tailwind CSS", "TypeScript", "JavaScript", "HTML", "CSS", "Angular", "Vue.js"]],
+        ["Back end", ["Python", "Django", "Express.js", "Node.js", "PHP", "Java", "Spring Boot", "MongoDB"]],
+        ["Other languages", ["C", "R", "MATLAB"]],
+        ["Engineering practice", ["REST APIs", "Client management systems", "Payments (Stripe)", "Internationalisation (i18next)", "Deployment (Vercel)"]]
+      ] },
+    { tab: "Maths", title: "Maths skill sets",
+      text: "An engineering degree in Mathematics and Computer Science (FST Mohammedia, 2025) — structure, rigour and problem solving behind every product decision.",
+      groups: [
+        ["Mathematics", ["Linear algebra", "Calculus", "Statistics", "Mathematical modelling", "Data analysis"]],
+        ["Problem solving", ["Algorithm design", "Systems thinking", "Critical analysis", "Debugging"]],
+        ["Scientific computing", ["Python", "MATLAB", "R", "C"]],
+        ["Education", ["Engineering degree — FSTM, 2022–2025", "Bachelor's — FST Al Hoceima, 2019–2022"]]
+      ] },
+    { tab: "Video", title: "Video skill sets",
+      text: "Motion graphics and video for brands and products — explainers, logo animations and campaign assets, including a year with 3POS (Germany) as motion & graphic designer.",
+      groups: [
+        ["Motion graphics", ["Explainer videos", "Logo animation", "Kinetic typography", "UI animation", "Character animation"]],
+        ["Video", ["Editing", "Social & campaign assets", "Music release visuals", "Spotify Canvas"]],
+        ["Craft", ["Storyboarding", "Animation principles", "Compositing", "Sound & rhythm sync"]],
+        ["Tools", ["After Effects", "Premiere Pro", "Illustrator"]]
+      ] }
   ];
 
   const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";

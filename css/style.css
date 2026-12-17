@@ -380,3 +380,4 @@ main, .footer { position: relative; z-index: 2; }
 .pl__count { font-family: var(--disp); font-weight: 900; font-stretch: 125%; font-size: clamp(40px, 5.4vw, 84px); line-height: .8; color: #fff; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .pl__count { white-space: nowrap; }
 .pl__count #plCount { display: inline-block; min-width: 3ch; text-align: right; }
+

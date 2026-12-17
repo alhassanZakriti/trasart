@@ -19,9 +19,11 @@
 
   /* ============================ build ============================ */
   const list = $("#workList");
-  list.insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => `
-    <div class="row${i === 0 ? " is-active" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-cursor="Open">
-      <div class="row__text"><h3 class="row__name">${esc(p.title)}</h3><p class="row__desc">${esc(p.desc)}</p></div>
+  // home list: only the 5 most recent projects (by year; list order breaks ties) — the full set lives on portfolio.html
+  const RECENT = PROJECTS.map((p, i) => [p, i]).sort((a, b) => (+b[0].year || 0) - (+a[0].year || 0) || a[1] - b[1]).slice(0, 5);
+  list.insertAdjacentHTML("beforeend", RECENT.map(([p, i], k) => `
+    <div class="row${k === 0 ? " is-active" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-cursor="Open">
+      <div class="row__text"><h3 class="row__name">${esc(p.short || p.title)}</h3><p class="row__desc">${esc(p.desc)}</p></div>
       <span class="row__year">${esc(p.year)}</span><span class="row__go">${arrow}</span>
     </div>`).join(""));
   $("#subFallback").innerHTML = PROJECTS.map((p, i) => `<button data-i="${i}">${esc(p.title)}<br><small>${esc(p.year)}</small></button>`).join("");
