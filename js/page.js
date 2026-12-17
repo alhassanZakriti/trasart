@@ -110,7 +110,7 @@
         <article class="pcard${p.cs ? " has-cs" : ""}" data-i="${i}" data-cats="${esc((p.cats || []).join("|"))}" tabindex="0" role="${p.cs ? "link" : "button"}" aria-label="${p.cs ? "Read the case study: " : "Open "}${esc(p.title)}" data-cursor="${p.cs ? "Case study" : "Open"}">
           <div class="pcard__media" style="${artVars(i)}">
             <div class="pcard__art">${rings(i)}<span>${esc(p.title)}</span></div>
-            <img src="assets/projects/${esc(p.slug)}.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <img src="${esc(p.cover)}" alt="" loading="lazy" onerror="this.remove()">
             <span class="pcard__num">${String(i + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}</span>
             <span class="pcard__go">${arrow}</span>
           </div>
@@ -141,9 +141,9 @@
         const link = $("#hatchLink"); link.href = p.link || "#"; link.style.display = p.link ? "" : "none";
         const csl = $("#hatchCase"); csl.href = `project.html?p=${p.slug}`; csl.style.display = p.cs ? "" : "none";
         const media = $("#hatchMedia"); media.setAttribute("style", artVars(cur));
-        media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="assets/projects/${esc(p.slug)}.jpg" alt="" onerror="this.remove()">`;
-        const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: `assets/projects/${p.slug}.mp4` });
-        v.onerror = () => v.remove(); v.onloadeddata = () => { media.appendChild(v); v.play().catch(() => {}); };
+        media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" onerror="this.remove()">`;
+        if (p.video) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
+        v.onerror = () => v.remove(); v.onloadeddata = () => { media.appendChild(v); v.play().catch(() => {}); }; }
       };
       const nav = d => fill(cur + d);
       $$(".pcard", grid).forEach(card => {
@@ -253,20 +253,38 @@
       $("#csCrumb").textContent = p.title;
       $("#csTitle").textContent = p.title;
       $("#csType").textContent = p.type;
-      $("#csSub").textContent = cs.sub;
+      $("#csSub").textContent = cs.simple ? p.desc : cs.sub;
       $("#csMeta").innerHTML = Object.entries(cs.meta).map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("") + (p.year ? `<div><small>Year</small><strong>${esc(p.year)}</strong></div>` : "");
       $("#csLinks").innerHTML = cs.links.map(([t, u]) => `<a class="btn btn--sm magnetic" href="${esc(u)}" target="_blank" rel="noopener" data-cursor="Visit"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">${esc(t)} ↗</span></span><span class="btn__dot"></span></a>`).join("");
       $("#csCover").setAttribute("style", artVars(i));
-      $("#csCover").innerHTML = `<div class="ph"><span class="ph__icon"></span><b>Cover image</b><small>Placeholder — add assets/projects/${esc(p.slug)}.jpg</small></div><img src="assets/projects/${esc(p.slug)}.jpg" alt="${esc(p.title)} cover" onerror="this.remove()">`;
-      $("#csOverview").textContent = cs.overview;
-      $("#csCsCards").innerHTML = [["The challenge", cs.challenge], ["The solution", cs.solution], ["The outcome", cs.outcome]]
-        .map(([h, t], k) => `<article class="cs-card glass"><span class="svc__n">0${k + 1}</span><h3>${h}</h3><p>${esc(t)}</p></article>`).join("");
+      $("#csCover").innerHTML = `<div class="ph"><span class="ph__icon"></span><b>Cover image</b><small>Placeholder — add ${esc(p.cover)}</small></div><img src="${esc(p.cover)}" alt="${esc(p.title)} cover" onerror="this.remove()">`;
+      if (p.video) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
+        v.setAttribute("aria-label", `${p.title} — motion excerpt`); v.onloadeddata = () => { $("#csCover").appendChild(v); v.play().catch(() => {}); }; }
+      // overview + challenge/solution/outcome only when written
+      if (cs.simple) $(".cs-overview").hidden = true; else $("#csOverview").textContent = cs.overview;
+      const cards = [["The challenge", cs.challenge], ["The solution", cs.solution], ["The outcome", cs.outcome]].filter(([, t]) => t);
+      $("#csCsCards").innerHTML = cards.map(([h, t], k) => `<article class="cs-card glass"><span class="svc__n">0${k + 1}</span><h3>${h}</h3><p>${esc(t)}</p></article>`).join("");
+      if (!cards.length) $("#csCsCards").hidden = true;
       $("#csTech").innerHTML = p.tags.map(t => `<span>${esc(t)}</span>`).join("");
-      $("#csProcess").innerHTML = cs.process.map(([t, d, pts], k) => `
+      if (cs.process.length) $("#csProcess").innerHTML = cs.process.map(([t, d, pts], k) => `
         <li class="cs-step"><span class="step__dot">${k + 1}</span><div><h4>${esc(t)}</h4><p class="cs-step__lead">${esc(d)}</p><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`).join("");
-      $("#csGallery").innerHTML = Array.from({ length: cs.gallery }, (_, k) => `
+      else $(".cs-process").hidden = true;
+      // gallery: real images/videos when we have them, otherwise placeholders
+      const real = p.gallery || [];
+      if (real.length) {
+        const wide = real.length % 2 === 1;   // odd count: first item spans the row
+        $("#csGallery").innerHTML = real.map((src, k) => {
+          const cls = `ph-frame is-real${wide && k === 0 ? " is-wide" : ""}`;
+          return /\.mp4$/i.test(src)
+            ? `<figure class="${cls}"><video src="${esc(src)}" muted loop playsinline autoplay preload="metadata"></video></figure>`
+            : `<figure class="${cls}"><img src="${esc(src)}" alt="${esc(p.title)} — image ${k + 1}" loading="lazy"></figure>`;
+        }).join("");
+        $(".cs-gallery-wrap .page-note").hidden = true;
+      } else {
+        $("#csGallery").innerHTML = Array.from({ length: cs.gallery || 4 }, (_, k) => `
         <figure class="ph-frame${k === 0 ? " is-wide" : ""}" style="${artVars(i + k + 1)}"><div class="ph"><span class="ph__icon"></span><b>Gallery image ${k + 1}</b><small>Placeholder</small></div></figure>`).join("");
-      if (cs.videos.length) {
+      }
+      if (cs.videos.length && !p.video) {
         $("#csVideosWrap").hidden = false;
         $("#csVideos").innerHTML = cs.videos.map(([t, d], k) => `<figure class="cs-video"><div class="ph-frame" style="${artVars(i + k + 3)}"><div class="ph"><span class="ph__play"></span><b>Video placeholder</b></div></div><figcaption><h4>${esc(t)}</h4><p>${esc(d)}</p></figcaption></figure>`).join("");
       }
@@ -331,9 +349,11 @@
   const t0 = performance.now();
   (function load() {
     const p = Math.min((performance.now() - t0) / (reduce ? 150 : 900), 1);
-    $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100);
+    if (window.Intro) Intro.setProgress(p); else { $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100); }
     if (p < 1) return requestAnimationFrame(load);
-    $("#loader").classList.add("is-done"); document.body.classList.remove("is-loading");
-    pushDepth(); if (G) ScrollTrigger.refresh();
+    (window.Intro ? Intro.finish() : Promise.resolve()).then(() => {
+      $("#loader").classList.add("is-done"); document.body.classList.remove("is-loading");
+      pushDepth(); if (G) ScrollTrigger.refresh();
+    });
   })();
 })();

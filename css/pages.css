@@ -230,3 +230,12 @@ main.page section { position: relative; }
   .cs-next strong { font-size: 4.4rem; }
   .cs-cover { aspect-ratio: 4 / 3; margin-bottom: 8rem; }
 }
+
+/* real project media (design-folder projects) */
+.cs-gallery { align-items: start; }
+.ph-frame.is-real { aspect-ratio: auto; background: rgba(0, 14, 78, .5); }
+.ph-frame.is-real::after { display: none; }
+.ph-frame.is-real img, .ph-frame.is-real video { position: static; display: block; width: 100%; height: auto; }
+.ph-frame.is-real.is-wide { aspect-ratio: auto; }
+.cs-cover video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.cs-overview[hidden], .cs-cards[hidden], .cs-process[hidden] { display: none; }

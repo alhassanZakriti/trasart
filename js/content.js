@@ -6,10 +6,26 @@ window.TRASART_CONTENT = (() => {
   // Covers / videos: assets/projects/<slug>.jpg and optional .mp4 — picked up automatically.
   // `cats` drives the filters on the Portfolio page.
   const PROJECTS = [
+    { slug: "tabla-onboarding", title: "Tabla — Restaurant Onboarding", year: "2026", type: "Product design · Onboarding flow", cats: ["UI/UX", "Web"],
+      cover: "assets/projects/tabla-onboarding/cover.jpg", gallery: ["assets/projects/tabla-onboarding/01.jpg", "assets/projects/tabla-onboarding/02.jpg", "assets/projects/tabla-onboarding/03.jpg", "assets/projects/tabla-onboarding/04.jpg", "assets/projects/tabla-onboarding/05.jpg", "assets/projects/tabla-onboarding/06.jpg", "assets/projects/tabla-onboarding/07.jpg"],
+      desc: "A six-step self-serve onboarding flow that takes a restaurant from sign-up to a working Tabla account: registration, email verification, importing the business profile from Google, contact details, weekly opening hours with lunch and dinner services, and floors and tables, with a progress stepper across the top and a dark green interface throughout.",
+      tags: ["Figma", "UX flow", "Product design"], link: "" },
     { slug: "doed", title: "Doed", year: "2026", type: "Branding · UI/UX · Web", cats: ["Branding", "UI/UX", "Web"],
       desc: "Led branding, UI/UX design, and website development for a Dutch client — building their visual identity from the ground up and translating it into a fully functional, user-friendly website.",
-      tags: ["Brand identity", "UI/UX", "Web development"], link: "" },
-    { slug: "modual", title: "Modual", year: "2026", type: "Project", cats: [], desc: "Case study coming soon.", tags: [], link: "" },
+      tags: ["Brand identity", "UI/UX", "Web development"], link: "",
+      cover: "assets/projects/doed/cover.jpg", gallery: ["assets/projects/doed/01.jpg", "assets/projects/doed/02.jpg"] },
+    { slug: "modual", title: "Modual", year: "2026", type: "Website · UI/UX", cats: ["UI/UX", "Web"],
+      cover: "assets/projects/modual/cover.jpg", gallery: ["assets/projects/modual/01.jpg", "assets/projects/modual/02.jpg"],
+      desc: "The website of Moduel Tech, a Dutch IT partner for managed hosting, cloud and 24/7 support: a dark interface with a violet-to-coral gradient accent, glowing icon tiles for its areas of expertise and a Dutch/English language switch.",
+      tags: ["UI/UX", "Web development", "Bilingual NL/EN"], link: "https://modual.tech" },
+    { slug: "codell", title: "Codell", year: "", type: "Website · UI/UX", cats: ["UI/UX", "Web"],
+      cover: "assets/projects/codell/cover.jpg", gallery: ["assets/projects/codell/01.jpg", "assets/projects/codell/02.jpg"],
+      desc: "The website of Codell, a quality-management and strategy consultancy for Dutch healthcare providers: a deep navy and gold palette, a confident type-led hero with key figures, and calm card layouts for its approach and services.",
+      tags: ["UI/UX", "Web development"], link: "https://codell.nl" },
+    { slug: "twenty4traffic", title: "Twenty4Traffic", year: "", type: "Websites · UI/UX", cats: ["UI/UX", "Web"],
+      cover: "assets/projects/twenty4traffic/cover.jpg", gallery: ["assets/projects/twenty4traffic/01.jpg", "assets/projects/twenty4traffic/02.jpg"],
+      desc: "A hub site and a dedicated sub-site for Twenty4Traffic, a Dutch staffing company with two divisions: the hub splits visitors between cleaning services in teal and traffic controllers in orange, and the traffic-controller site leads with a bold condensed headline over on-site photography.",
+      tags: ["UI/UX", "Web development"], link: "https://www.twenty4traffic.nl" },
     { slug: "dar-ddif", title: "Dar ddif", year: "2025", type: "Project", cats: [], desc: "Case study coming soon.", tags: [], link: "" },
     { slug: "its-my-agency", title: "IT’S MY AGENCY", year: "2025", type: "Creative Portfolio Website", cats: ["UI/UX", "Motion"],
       desc: "A modern, visually engaging website concept designed for a creative digital agency — bold typography, fluid layouts and a seamless experience highlighting services, past work and team culture.",
@@ -29,7 +45,7 @@ window.TRASART_CONTENT = (() => {
           ["Motion Design & Animation", "Bringing the design to life through thoughtful animation", ["Designed micro-interactions that enhance user engagement", "Created loading animations and page transitions", "Developed hover states and scroll-triggered animations", "Ensured all animations serve a functional purpose beyond aesthetics"]]
         ],
         gallery: 4, videos: [], links: [] } },
-    { slug: "tabla", title: "Tabla.ma", year: "2024", type: "Restaurant Booking & Management Platform", cats: ["Web", "UI/UX"],
+    { slug: "tabla", title: "Tabla.ma", cover: "assets/projects/tabla/cover.jpg", video: "assets/projects/tabla/loop.mp4", gallery: ["assets/projects/tabla/01.jpg", "assets/projects/tabla/02.jpg", "assets/projects/tabla/03.jpg", "assets/projects/tabla/04.jpg", "assets/projects/tabla/05.jpg", "assets/projects/tabla/06.jpg", "assets/projects/tabla/07.jpg", "assets/projects/tabla/08.jpg"], year: "2024", type: "Restaurant Booking & Management Platform", cats: ["Web", "UI/UX"],
       desc: "A comprehensive full-stack web application designed to simplify restaurant reservations and table management — real-time availability, an intuitive interface and an efficient admin dashboard for bookings, reviews and restaurant profiles.",
       tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Stripe API", "React Query", "i18next"], link: "https://manage.tabla.ma",
       cs: {
@@ -65,7 +81,7 @@ window.TRASART_CONTENT = (() => {
           ["User Testing & Iteration", "Validating design decisions through user feedback", ["Conducted usability testing with target student demographics", "A/B tested different layout approaches and interaction patterns", "Gathered feedback on content readability and navigation clarity", "Iterated designs based on learning outcome improvements"]]
         ],
         gallery: 4, videos: [], links: [["Behance post", "https://www.behance.net/gallery/152158131/Uranus-Study-WebApp"]] } },
-    { slug: "innunik", title: "INNUNIK", year: "", type: "Brand Identity Design", cats: ["Branding", "Motion"],
+    { slug: "innunik", title: "INNUNIK", cover: "assets/projects/innunik/cover.jpg", video: "assets/projects/innunik/loop.mp4", gallery: ["assets/projects/innunik/01.jpg", "assets/projects/innunik/02.jpg", "assets/projects/innunik/03.jpg", "assets/projects/innunik/04.jpg", "assets/projects/innunik/05.jpg", "assets/projects/innunik/06.jpg"], year: "", type: "Brand Identity Design", cats: ["Branding", "Motion"],
       desc: "A branding project creating a unique visual identity for a fictional company — logo, color palette, typography, animation, advertising videos and brand guidelines reflecting the company's values and mission.",
       tags: ["Illustrator", "Photoshop", "After Effects", "Premiere Pro"], link: "",
       cs: {
@@ -84,7 +100,38 @@ window.TRASART_CONTENT = (() => {
         ],
         gallery: 4,
         videos: [["INNUNIK Brand Identity Showcase", "Complete brand identity presentation showcasing the logo, colors, and brand applications"], ["INNUNIK Brand Animation", "Motion graphics and animated brand elements bringing the identity to life"]],
-        links: [] } }
+        links: [] } },
+    /* ---- from the design folder (assets/projects/<slug>/) ---- */
+    { slug: "digital-paintings", title: "Digital Paintings", year: "2025", type: "Digital painting", cats: ["Artwork"],
+      cover: "assets/projects/digital-paintings/cover.jpg", gallery: ["assets/projects/digital-paintings/01.jpg", "assets/projects/digital-paintings/02.jpg", "assets/projects/digital-paintings/03.jpg", "assets/projects/digital-paintings/04.jpg", "assets/projects/digital-paintings/05.jpg", "assets/projects/digital-paintings/06.jpg", "assets/projects/digital-paintings/07.jpg", "assets/projects/digital-paintings/08.jpg", "assets/projects/digital-paintings/09.jpg", "assets/projects/digital-paintings/10.jpg", "assets/projects/digital-paintings/11.jpg", "assets/projects/digital-paintings/12.jpg"],
+      desc: "Personal digital paintings: lone figures in vast landscapes, eclipses, moonlit mountains and neon interiors, exploring light, solitude and colour. Pieces include Lucent, Two Worlds in One, Life in a Spectrum and Eclipse's Reality.",
+      tags: ["Digital painting", "Illustration", "Photoshop"], link: "" },
+    { slug: "logofolio", title: "Logofolio 0.1", year: "2022", type: "Logo collection", cats: ["Branding"],
+      cover: "assets/projects/logofolio/cover.jpg", gallery: ["assets/projects/logofolio/01.jpg", "assets/projects/logofolio/02.jpg", "assets/projects/logofolio/03.jpg", "assets/projects/logofolio/04.jpg", "assets/projects/logofolio/05.jpg", "assets/projects/logofolio/06.jpg", "assets/projects/logofolio/07.jpg", "assets/projects/logofolio/08.jpg", "assets/projects/logofolio/09.jpg"],
+      desc: "A 2022 collection of logo marks presented by the Brandisly team: Kujira Restaurant, Cron, Artchain, VeaGlobal, LANE, Commune Beni Bouayach, Az Trans Belgium, Upper Express and Half Paint, each reduced to a single-colour mark built on simple geometry.",
+      tags: ["Logo design", "Illustrator", "Brandisly"], link: "" },
+    { slug: "tabla-social", title: "Tabla.ma — Social", year: "2025", type: "Social media campaign", cats: ["Social", "Branding"],
+      cover: "assets/projects/tabla-social/cover.jpg", gallery: ["assets/projects/tabla-social/01.jpg", "assets/projects/tabla-social/02.jpg", "assets/projects/tabla-social/03.jpg", "assets/projects/tabla-social/04.jpg", "assets/projects/tabla-social/05.jpg", "assets/projects/tabla-social/06.jpg", "assets/projects/tabla-social/07.jpg"],
+      desc: "A French-language Instagram series for Tabla.ma that names restaurant owners' everyday problems (bookings scattered across notebooks, WhatsApp, DMs and the phone, and tables lost to no-shows) and answers each with the product: one booking link, with every reservation confirmed and tracked.",
+      tags: ["Social media", "Photoshop", "Copywriting"], link: "" },
+    { slug: "phoenix", title: "Phoenix Fulfillment", year: "2022", type: "Explainer video & logo", cats: ["Motion", "Branding"],
+      cover: "assets/projects/phoenix/cover.jpg", video: "assets/projects/phoenix/loop.mp4", gallery: ["assets/projects/phoenix/01.jpg", "assets/projects/phoenix/02.jpg", "assets/projects/phoenix/03.jpg", "assets/projects/phoenix/04.jpg", "assets/projects/phoenix/05.jpg"],
+      client: "Phoenix Fulfillment", desc: "Client project: an Arabic-language animated explainer for Phoenix Fulfillment, a storage and delivery service, together with its logo: flat illustration in a warm sand-and-brown palette, with kinetic Arabic typography carrying the story.",
+      tags: ["After Effects", "Illustrator", "Motion design"], link: "" },
+    { slug: "adalou", title: "Adalou Delivery", year: "2023", type: "Explainer video", cats: ["Motion"],
+      cover: "assets/projects/adalou/cover.jpg", video: "assets/projects/adalou/loop.mp4", gallery: ["assets/projects/adalou/01.jpg", "assets/projects/adalou/02.jpg", "assets/projects/adalou/03.jpg", "assets/projects/adalou/04.jpg"],
+      client: "Adalou Delivery", desc: "Client project: an animated explainer in Arabic for Adalou Delivery, a Moroccan parcel-delivery company: flat character illustration in the brand's red and blush palette, walking through storage, delivery and cash on delivery.",
+      tags: ["After Effects", "Illustrator", "Character animation"], link: "" },
+    { slug: "music-releases", title: "Music Release Artwork", year: "2024", type: "Cover art · Thumbnails · Canvas", cats: ["Artwork", "Motion"],
+      cover: "assets/projects/music-releases/cover.jpg",
+      gallery: ["assets/projects/music-releases/01.jpg", "assets/projects/music-releases/02.jpg", "assets/projects/music-releases/03.jpg", "assets/projects/music-releases/loop.mp4", "assets/projects/music-releases/ralla-buya-reel.mp4", "assets/projects/music-releases/04.jpg", "assets/projects/music-releases/05.jpg", "assets/projects/music-releases/azzough-canvas.mp4"],
+      desc: "Release visuals for two Amazigh music singles, each delivered as a full set: square cover art, a YouTube thumbnail, a vertical Instagram reel and an animated Spotify Canvas. Ralla Buya (Abeqquy) by Badr Bouskouchi pairs a cut-out portrait in traditional dress with floating polaroids on violet; Azzough by Med Ziani sets a lone silhouette in a dark green forest, with Tifinagh lettering in gold.",
+      tags: ["Cover art", "Photoshop", "After Effects", "Spotify Canvas"], link: "" },
+    { slug: "logo-animations", title: "Logo Animations", year: "2021", type: "Motion design", cats: ["Motion", "Branding"],
+      cover: "assets/projects/logo-animations/cover.jpg", video: "assets/projects/logo-animations/loop.mp4",
+      gallery: ["assets/projects/logo-animations/connect.mp4", "assets/projects/logo-animations/01.jpg"],
+      desc: "Animated logo reveals: a concept animation of the crest of Commune Beni Bouayach drawn stroke by stroke, and the Connect mark assembled from bouncing shapes.",
+      tags: ["After Effects", "Logo animation"], link: "" }
   ];
 
   const DESIGN_GROUPS = [
@@ -161,5 +208,14 @@ window.TRASART_CONTENT = (() => {
     body: [PH, PH, PH]
   }));
 
+  // normalise media: cover / looping video paths, and a simple case study for projects that have real images but no write-up
+  PROJECTS.forEach(p => {
+    p.cover = p.cover || `assets/projects/${p.slug}.jpg`;
+    p.video = p.video || "";
+    p.gallery = p.gallery || [];
+    if (!p.cs && p.gallery.length) p.cs = { simple: true, sub: p.type, meta: { Type: p.type, Discipline: (p.cats || []).join(" · ") || p.type, Client: p.client || (p.concept ? "Concept" : "") },
+      overview: p.desc, process: [], gallery: 0, videos: [], links: p.link ? [["Visit", p.link]] : [] };
+  });
+  PROJECTS.forEach(p => { if (p.cs?.meta) for (const k in p.cs.meta) if (!p.cs.meta[k]) delete p.cs.meta[k]; });
   return { PROJECTS, SKILLS, TESTIMONIALS, CONTACT, SERVICES, PROCESS, ABOUT, POSTS };
 })();

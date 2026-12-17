@@ -117,10 +117,10 @@
     const link = $("#hatchLink"); link.href = p.link || "#"; link.style.display = p.link ? "" : "none";
     const cs = $("#hatchCase"); if (cs) { cs.href = `project.html?p=${p.slug}`; cs.style.display = p.cs ? "" : "none"; }
     const media = $("#hatchMedia");
-    media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="assets/projects/${p.slug}.jpg" alt="" onerror="this.remove()">`;
-    const v = document.createElement("video");
-    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: `assets/projects/${p.slug}.mp4` });
-    v.onerror = () => v.remove(); v.onloadeddata = () => { media.appendChild(v); v.play().catch(() => {}); };
+    media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" onerror="this.remove()">`;
+    if (p.video) { const v = document.createElement("video");
+    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
+    v.onerror = () => v.remove(); v.onloadeddata = () => { media.appendChild(v); v.play().catch(() => {}); }; }
   }
   function openHatch(i, e) {
     lastFocus = document.activeElement; fill(i);
@@ -228,7 +228,7 @@
     if (!window.SubScene) return failSub();
     try {
       SubScene.init(stage, {
-        projects: PROJECTS.map(p => ({ title: p.title, year: p.year, type: p.type, cover: `assets/projects/${p.slug}.jpg` })),
+        projects: PROJECTS.map(p => ({ title: p.title, year: p.year, type: p.type, cover: p.cover })),
         onOpen: (i, x, y) => openHatch(i, { clientX: x, clientY: y })
       });
     } catch (e) { console.warn(e); return failSub(); }
@@ -337,11 +337,14 @@
   let done = 0; const total = imgs.length + 1;
   imgs.forEach(i => { i.addEventListener("load", () => done++, { once: true }); i.addEventListener("error", () => done++, { once: true }); });
   document.fonts?.ready.then(() => done++);
-  const t0 = performance.now(), MIN = reduce ? 200 : 1500;
+  const t0 = performance.now(), MIN = reduce ? 200 : 1200;
   (function load() {
     const p = Math.min((performance.now() - t0) / MIN, (done + .2) / total, 1);
-    $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100);
+    if (window.Intro) Intro.setProgress(p); else { $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100); }
     if (p < 1 && performance.now() - t0 < 7000) return requestAnimationFrame(load);
+    (window.Intro ? Intro.finish() : Promise.resolve()).then(reveal);
+  })();
+  function reveal() {
     $("#loader").classList.add("is-done"); document.body.classList.remove("is-loading");
     lenis?.start(); placeHl(); placeBlob();
     if (!G) return;
@@ -353,6 +356,6 @@
       .from(".hero__title .c", { yPercent: 120, duration: 1.2, ease: "expo.out", stagger: .02 }, .2)
       .from(".hero__sub", { y: 30, opacity: 0, duration: 1, ease: "expo.out" }, .8)
       .from(".hero .btn", { y: 30, opacity: 0, duration: 1, ease: "expo.out" }, .95);
-  })();
+  }
   addEventListener("resize", () => G && ScrollTrigger.refresh());
 })();
