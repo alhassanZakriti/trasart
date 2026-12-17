@@ -198,11 +198,18 @@ window.TRASART_CONTENT = (() => {
   ];
 
   const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+  // Testimonials — the clients' and colleagues' own words as relayed by Al Hassan. Photos to be added later (img: "").
   const TESTIMONIALS = [
-    { name: "Guido", role: "- DOED’s CEO", text: LOREM, img: "assets/client-1.png" },
-    { name: "Client name", role: "- Role", text: LOREM, img: "" },
-    { name: "Client name", role: "- Role", text: LOREM, img: "" },
-    { name: "Client name", role: "- Role", text: LOREM, img: "" }
+    { name: "Anas Choukri", role: "- Ex-CEO & partner, Tabla.ma", img: "",
+      text: "Al Hassan’s creativity should never be left out. Whenever I have a project, I end up calling him for his creative eye." },
+    { name: "Fouad Aarassi", role: "- Co-founder, Modual", img: "",
+      text: "Al Hassan is one of the kindest people I have ever met, and working with him is as easy as it gets. His creativity and knowledge leave me no choice but to invite him onto my projects." },
+    { name: "Guido", role: "- CEO, DOED", img: "",
+      text: "Al Hassan has a creative side I rarely see. I barely know anyone with that mix of creativity, professionalism and skill." },
+    { name: "Hanaa Sbai", role: "- Java professor, FSTM", img: "",
+      text: "When Al Hassan isn’t in class, you feel the void. He always thinks differently from the others to find a solution to a problem." },
+    { name: "Mostafa Hanin", role: "- Final-year project supervisor", img: "",
+      text: "The way Al Hassan prepared and presented his final-year project was exceptional." }
   ];
 
   // Set ONE: a form-service POST URL (Formspree, Basin, your API…) or your email address.
