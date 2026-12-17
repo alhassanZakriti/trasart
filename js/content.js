@@ -29,7 +29,9 @@ window.TRASART_CONTENT = (() => {
     { slug: "dar-ddif", title: "Dar ddif", year: "2025", type: "Project", cats: [], desc: "Case study coming soon.", tags: [], link: "" },
     { slug: "its-my-agency", title: "IT’S MY AGENCY", year: "2025", type: "Creative Portfolio Website", cats: ["UI/UX", "Motion"],
       desc: "A modern, visually engaging website concept designed for a creative digital agency — bold typography, fluid layouts and a seamless experience highlighting services, past work and team culture.",
-      tags: ["Figma", "Framer Motion", "React", "GSAP"], link: "",
+      tags: ["Figma", "Framer Motion", "React", "GSAP"], link: "https://www.itsmyagency.com",
+      cover: "assets/projects/its-my-agency/cover.jpg",
+      gallery: ["assets/projects/its-my-agency/01.jpg", "assets/projects/its-my-agency/02.jpg", "assets/projects/its-my-agency/03.jpg"],
       cs: {
         sub: "A modern, visually engaging website concept designed for a creative digital agency.",
         meta: { Duration: "2 months", Role: "UI/UX Designer & Motion Designer", Client: "Concept Project", Type: "Design" },
@@ -44,7 +46,7 @@ window.TRASART_CONTENT = (() => {
           ["UI Design & Prototyping", "Crafting the visual interface and interactive elements", ["Designed high-fidelity mockups with attention to visual hierarchy", "Created interactive prototypes demonstrating key animations", "Developed a component library for consistent design implementation", "Designed responsive layouts ensuring great experience across devices"]],
           ["Motion Design & Animation", "Bringing the design to life through thoughtful animation", ["Designed micro-interactions that enhance user engagement", "Created loading animations and page transitions", "Developed hover states and scroll-triggered animations", "Ensured all animations serve a functional purpose beyond aesthetics"]]
         ],
-        gallery: 4, videos: [], links: [] } },
+        gallery: 4, videos: [], links: [["Visit itsmyagency.com", "https://www.itsmyagency.com"]] } },
     { slug: "tabla", title: "Tabla.ma", cover: "assets/projects/tabla/cover.jpg", video: "assets/projects/tabla/loop.mp4", gallery: ["assets/projects/tabla/01.jpg", "assets/projects/tabla/02.jpg", "assets/projects/tabla/03.jpg", "assets/projects/tabla/04.jpg", "assets/projects/tabla/05.jpg", "assets/projects/tabla/06.jpg", "assets/projects/tabla/07.jpg", "assets/projects/tabla/08.jpg"], year: "2024", type: "Restaurant Booking & Management Platform", cats: ["Web", "UI/UX"],
       desc: "A comprehensive full-stack web application designed to simplify restaurant reservations and table management — real-time availability, an intuitive interface and an efficient admin dashboard for bookings, reviews and restaurant profiles.",
       tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Stripe API", "React Query", "i18next"], link: "https://manage.tabla.ma",
@@ -66,6 +68,7 @@ window.TRASART_CONTENT = (() => {
     { slug: "uranus-study", title: "Uranus Study", year: "", type: "Educational Web Application", cats: ["UI/UX", "Web"],
       desc: "A sleek and minimalist educational platform designed to help students study efficiently through structured lessons, interactive content and progress tracking — clean layout, calm palette, intuitive navigation.",
       tags: ["Figma", "TypeScript", "React.js", "Framer Motion"], link: "https://www.behance.net/gallery/152158131/Uranus-Study-WebApp",
+      cover: "assets/projects/uranus-study/cover.jpg",
       cs: {
         sub: "A sleek and minimalist educational platform designed to help students study efficiently.",
         meta: { Duration: "3 months", Role: "UI/UX Designer & Frontend Developer", Client: "Educational Startup", Type: "Design" },
