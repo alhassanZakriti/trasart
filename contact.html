@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact — TRASART</title>
+<meta name="claude:search" content="The contact page of a designer and developer, set on a dark 3D sea floor where an octopus guards a glowing treasure chest beside a brass diving helmet and an old lantern. It has a large heading, local time and a glass contact form with service chips. Deep blue and cyan palette." />
+<meta name="description" content="Start a project with TRASART." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="contact" data-depth="-40,-58" data-actors="seabed">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="assets/resume.pdf" class="navpill navpill--resume magnetic" target="_blank" rel="noopener" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="contact-page" id="top">
+    <div>
+      <p class="crumb"><a href="index.html">TRASART</a><span>/</span><span>Contact</span></p>
+      <h1 class="phero__title split">Let’s discuss on something cool together</h1>
+      <p class="phero__sub" style="margin:0;text-align:left">Let's start with a quick hello to discuss your project goals, needs, and challenges. I'll answer any questions about my process, and we'll outline the next steps. Looking forward to connecting!</p>
+      <div class="cinfo">
+        <div class="cinfo__item"><small>My local time</small><strong id="cTime">--:--</strong></div>
+        <div class="cinfo__item" id="cEmail" hidden></div>
+        <div class="cinfo__item"><small>Or browse first</small><a href="portfolio.html">See the work ↗</a></div>
+      </div>
+    </div>
+    <form class="form glass" id="contactForm" novalidate>
+      <div class="form__row">
+        <label class="field"><span>First name</span><input id="f-first" name="first" autocomplete="given-name" placeholder="John" required /></label>
+        <label class="field"><span>last name</span><input id="f-last" name="last" autocomplete="family-name" placeholder="Jackson" /></label>
+      </div>
+      <label class="field"><span>email</span><input id="f-email" name="email" type="email" autocomplete="email" placeholder="john@studio.com" required /></label>
+      <fieldset class="field field--chips">
+        <legend>Service</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="s-web" name="service" value="Web design" checked /><span>Web design</span></label>
+          <label class="chip"><input type="checkbox" id="s-brand" name="service" value="Branding" /><span>branding</span></label>
+          <label class="chip"><input type="checkbox" id="s-product" name="service" value="Product design" /><span>product design</span></label>
+          <label class="chip"><input type="checkbox" id="s-motion" name="service" value="Motion" /><span>Motion</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>Budget</span><input id="f-budget" name="budget" placeholder="5000 MAD" /></label>
+      <label class="field"><span>mESSAGE</span><textarea id="f-message" name="message" rows="1" placeholder="Your message" required></textarea></label>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      <button class="send magnetic" type="submit" data-cursor="Send"><span class="send__body">Send</span><span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span></button>
+    </form>
+  </section>
+  <section class="contact-floor" aria-hidden="true"></section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="blog.html" class="roll"><span data-t="blog">blog</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">all rights reserved <b>|</b> TRASART <b>|</b> 2026</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

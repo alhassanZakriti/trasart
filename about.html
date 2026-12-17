@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About me — TRASART</title>
+<meta name="claude:search" content="The about page of a multidisciplinary designer, developer and motion artist, set in a 3D underwater world where a scuba diver swims past. It features a portrait with cyan circles, the creator’s story, five disciplines in a list, scrolling principles and a testimonials slider. Deep blue and cyan palette." />
+<meta name="description" content="About TRASART — a multidisciplinary creator: mathematics, design, motion, code and writing." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="about" data-depth="-2,-24" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="assets/resume.pdf" class="navpill navpill--resume magnetic" target="_blank" rel="noopener" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="about-hero" id="top">
+    <div>
+      <p class="crumb"><a href="index.html">TRASART</a><span>/</span><span>About me</span></p>
+      <h1 class="phero__title split">Order out of complexity</h1>
+      <p class="phero__sub" style="margin:0;text-align:left">Mathematics, design, motion, code and writing — one way of thinking.</p>
+    </div>
+    <div class="hero__group">
+      <span class="hero__dot hero__dot--l"></span><span class="hero__dot hero__dot--r"></span>
+      <div class="hero__ring"><img src="assets/portrait.png" alt="Portrait of the designer" width="356" height="356" /></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="story">
+      <p class="story__lead" id="storyLead"></p>
+      <div class="story__body" id="storyBody"></div>
+    </div>
+    <div class="roles">
+      <p class="kicker">Disciplines, used as tools</p>
+      <div id="roles"></div>
+    </div>
+  </section>
+  <section class="principles" aria-label="Principles"><div class="principles__row"></div><div class="principles__row" aria-hidden="true"></div></section>
+  <section class="about-testi">
+    <section class="testi" id="testimonials">
+      <h2 class="h55 testi__title split">Testimonials</h2>
+      <div class="testi__stage">
+        <img class="testi__q testi__q--open" src="assets/quote.png" alt="" aria-hidden="true" />
+        <div class="testi__band"></div>
+        <div class="testi__photo"><img id="testiImg" src="assets/client-1.png" alt="" /><span id="testiInitial"></span></div>
+        <blockquote class="testi__quote"><p id="testiText"></p><footer><strong id="testiName"></strong> <em id="testiRole"></em></footer></blockquote>
+        <img class="testi__q testi__q--close" src="assets/quote.png" alt="" aria-hidden="true" />
+      </div>
+      <div class="pager">
+        <button class="circbtn circbtn--sm magnetic" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+        <div class="pager__nums" id="pagerNums"></div>
+        <button class="circbtn circbtn--sm magnetic" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s discuss on something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="blog.html" class="roll"><span data-t="blog">blog</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">all rights reserved <b>|</b> TRASART <b>|</b> 2026</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

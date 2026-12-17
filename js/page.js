@@ -1,0 +1,339 @@
+/* TRASART — shared behaviour for the sub-pages (portfolio, services, blog, about, contact).
+   Content comes from js/content.js. Page type: <body data-page="…">. Ocean depth range: <body data-depth="from,to">. */
+(() => {
+  "use strict";
+  const C = window.TRASART_CONTENT;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const G = typeof gsap !== "undefined";
+  const PAGE = document.body.dataset.page;
+  const arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>';
+
+  /* ---------------- shared art for items without a cover ---------------- */
+  const PAL = [["#004fff", "#00ccff"], ["#0a1a6b", "#004fff"], ["#00ccff", "#000e4e"], ["#002f99", "#00ccff"], ["#004fff", "#010101"]];
+  const artVars = i => { const [a, b] = PAL[i % PAL.length]; return `--art: radial-gradient(120% 90% at 20% 10%, ${b}, transparent 60%), linear-gradient(135deg, ${a}, #000e4e)`; };
+  const rings = i => `<svg viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 7 }, (_, k) =>
+    `<circle cx="${30 + (i * 13) % 40}%" cy="${40 + (i % 3) * 10}%" r="${(k + 1) * 9}%" fill="none" stroke="#fff" stroke-opacity="${(.5 - k * .06).toFixed(2)}" stroke-width="1"/>`).join("")}</svg>`;
+  const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+  /* ---------------- split headings ---------------- */
+  $$(".split").forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute("aria-label", el.textContent.trim());
+    el.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="m"><span class="c">${esc(c)}</span></span>`).join("")}</span>`).join(" ");
+  });
+
+  /* ---------------- cursor + magnet ---------------- */
+  const cur = $("#cursor"), curL = $("#cursorLabel");
+  const m = { x: innerWidth / 2, y: innerHeight / 2 }, cp = { ...m };
+  addEventListener("pointermove", e => { m.x = e.clientX; m.y = e.clientY; window.World?.setPointer?.(e.clientX / innerWidth, e.clientY / innerHeight); }, { passive: true });
+  (function tick() { cp.x = lerp(cp.x, m.x, .2); cp.y = lerp(cp.y, m.y, .2); cur.style.transform = `translate3d(${cp.x}px,${cp.y}px,0)`; requestAnimationFrame(tick); })();
+  document.addEventListener("pointerover", e => { const t = e.target.closest("[data-cursor],a,button,.chip"); if (t) { cur.classList.add("is-hover"); curL.textContent = t.dataset.cursor || ""; } });
+  document.addEventListener("pointerout", e => { const t = e.target.closest("[data-cursor],a,button,.chip"); if (t && !t.contains(e.relatedTarget)) { cur.classList.remove("is-hover"); curL.textContent = ""; } });
+  const burst = (x, y) => window.World ? window.World.burst?.(x / innerWidth, y / innerHeight) : window.Water?.burst(x, y);
+  addEventListener("pointerdown", e => { if (!e.target.closest("input,textarea")) burst(e.clientX, e.clientY); });
+  const magnet = root => { if (fine && !reduce) $$(".magnetic", root).forEach(el => {
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.translate = `${(e.clientX - r.left - r.width / 2) * .18}px ${(e.clientY - r.top - r.height / 2) * .25}px`; });
+    el.addEventListener("pointerleave", () => { el.style.transition = "translate .7s cubic-bezier(.22,1,.36,1)"; el.style.translate = ""; setTimeout(() => (el.style.transition = ""), 700); });
+  }); };
+
+  /* ---------------- smooth scroll + header ---------------- */
+  let lenis = null;
+  if (typeof Lenis !== "undefined" && !reduce) { lenis = new Lenis({ duration: 1.25, easing: t => 1 - Math.pow(1 - t, 4) }); }
+  let lastY = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) > 4) { $("#nav").classList.toggle("is-hidden", d > 0 && y > innerHeight * .4); lastY = y; }
+    pushDepth();
+  }, { passive: true });
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault(); const id = a.getAttribute("href");
+    if (id === "#top") lenis ? lenis.scrollTo(0, { duration: 2.4 }) : scrollTo({ top: 0, behavior: "smooth" });
+    else if (id.length > 1) lenis ? lenis.scrollTo(id, { duration: 2 }) : $(id)?.scrollIntoView({ behavior: "smooth" });
+  });
+  // mark the current page in the footer
+  $$(".footer__links a").forEach(a => { if (a.getAttribute("href") === (PAGE === "project" ? "portfolio.html" : location.pathname.split("/").pop())) a.setAttribute("aria-current", "page"); });
+
+  /* ---------------- scroll -> ocean depth ---------------- */
+  const [D0, D1] = (document.body.dataset.depth || "-6,-30").split(",").map(Number);
+  function pushDepth() {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const p = clamp(scrollY / max, 0, 1);
+    window.World?.setDepth?.(lerp(D0, D1, p * p * (3 - 2 * p) * .4 + p * .6));
+  }
+  addEventListener("world:ready", pushDepth);
+
+  /* ---------------- hatch (project / post viewer) ---------------- */
+  const hatch = $("#hatch");
+  let lastFocus = null, hatchNav = null;
+  function openHatch(fillFn, e, nav) {
+    lastFocus = document.activeElement; fillFn(); hatchNav = nav || null;
+    const panel = $(".hatch__panel", hatch), r = panel.getBoundingClientRect();
+    const x = e?.clientX || innerWidth / 2, y = e?.clientY || innerHeight / 2;
+    panel.style.setProperty("--ox", `${((x - (innerWidth - r.width) / 2) / r.width) * 100}%`);
+    panel.style.setProperty("--oy", `${((y - (innerHeight - r.height) / 2) / r.height) * 100}%`);
+    hatch.classList.add("is-open"); hatch.setAttribute("aria-hidden", "false"); lenis?.stop();
+    setTimeout(() => $(".hatch__close", hatch).focus(), 60);
+  }
+  function closeHatch() {
+    if (!hatch?.classList.contains("is-open")) return;
+    hatch.classList.remove("is-open"); hatch.setAttribute("aria-hidden", "true"); lenis?.start();
+    lastFocus?.focus?.({ preventScroll: true });
+  }
+  if (hatch) {
+    hatch.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeHatch(); });
+    addEventListener("keydown", e => { if (e.key === "Escape") closeHatch(); if (hatch.classList.contains("is-open") && hatchNav && (e.key === "ArrowRight" || e.key === "ArrowLeft")) hatchNav(e.key === "ArrowRight" ? 1 : -1); });
+    hatch.addEventListener("keydown", e => {
+      if (e.key !== "Tab") return;
+      const f = $$("button,a[href]", hatch).filter(x => x.offsetParent && x.style.display !== "none");
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+
+  // explicit fromTo reveals (gsap.from can record the hidden state as its end after a refresh)
+  const rev = (t, from, o = {}) => { if (!G || (typeof t === "string" ? !$$(t).length : !t.length)) return; const to = { opacity: 1, ...o };
+    if ("x" in from) to.x = 0; if ("y" in from) to.y = 0; if ("yPercent" in from) to.yPercent = 0; return gsap.fromTo(t, from, to); };
+
+  /* ============================ PAGES ============================ */
+  const pages = {
+    portfolio() {
+      const P = C.PROJECTS;
+      const grid = $("#pgrid");
+      grid.innerHTML = P.map((p, i) => `
+        <article class="pcard${p.cs ? " has-cs" : ""}" data-i="${i}" data-cats="${esc((p.cats || []).join("|"))}" tabindex="0" role="${p.cs ? "link" : "button"}" aria-label="${p.cs ? "Read the case study: " : "Open "}${esc(p.title)}" data-cursor="${p.cs ? "Case study" : "Open"}">
+          <div class="pcard__media" style="${artVars(i)}">
+            <div class="pcard__art">${rings(i)}<span>${esc(p.title)}</span></div>
+            <img src="assets/projects/${esc(p.slug)}.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="pcard__num">${String(i + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}</span>
+            <span class="pcard__go">${arrow}</span>
+          </div>
+          <div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p>${esc(p.type)}${p.cs ? ' <em class="pcard__cs">Case study</em>' : ""}</p></div>
+        </article>`).join("");
+      // filters from the categories that actually exist
+      const cats = ["All", ...new Set(P.flatMap(p => p.cats || []))];
+      const list = $("#filterList"), blob = $("#filterBlob");
+      list.insertAdjacentHTML("beforeend", cats.map((c, i) => {
+        const n = c === "All" ? P.length : P.filter(p => (p.cats || []).includes(c)).length;
+        return `<button class="tab${i ? "" : " is-active"}" role="tab" aria-selected="${!i}" data-cat="${esc(c)}">${esc(c)}<sup>${n}</sup></button>`;
+      }).join(""));
+      const place = () => { const t = $(".tab.is-active", list); blob.style.width = t.offsetWidth + "px"; blob.style.transform = `translateX(${t.offsetLeft}px)`; blob.style.top = t.offsetTop + "px"; blob.style.height = t.offsetHeight + "px"; };
+      list.addEventListener("click", e => {
+        const b = e.target.closest(".tab"); if (!b) return;
+        $$(".tab", list).forEach(t => { t.classList.toggle("is-active", t === b); t.setAttribute("aria-selected", t === b); });
+        place(); const c = b.dataset.cat;
+        $$(".pcard", grid).forEach(card => card.classList.toggle("is-out", c !== "All" && !card.dataset.cats.split("|").includes(c)));
+      });
+      addEventListener("resize", place); document.fonts?.ready.then(place); setTimeout(place, 50);
+      // open
+      let cur = 0;
+      const fill = i => {
+        cur = (i + P.length) % P.length; const p = P[cur];
+        $("#hatchMeta").textContent = [`${String(cur + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}`, p.type, p.year].filter(Boolean).join(" · ");
+        $("#hatchTitle").textContent = p.title; $("#hatchDesc").textContent = p.desc;
+        $("#hatchTags").innerHTML = p.tags.map(t => `<li>${esc(t)}</li>`).join("");
+        const link = $("#hatchLink"); link.href = p.link || "#"; link.style.display = p.link ? "" : "none";
+        const csl = $("#hatchCase"); csl.href = `project.html?p=${p.slug}`; csl.style.display = p.cs ? "" : "none";
+        const media = $("#hatchMedia"); media.setAttribute("style", artVars(cur));
+        media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="assets/projects/${esc(p.slug)}.jpg" alt="" onerror="this.remove()">`;
+        const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: `assets/projects/${p.slug}.mp4` });
+        v.onerror = () => v.remove(); v.onloadeddata = () => { media.appendChild(v); v.play().catch(() => {}); };
+      };
+      const nav = d => fill(cur + d);
+      $$(".pcard", grid).forEach(card => {
+        const go = e => { const p = P[+card.dataset.i]; if (p.cs) { burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); setTimeout(() => (location.href = `project.html?p=${p.slug}`), 260); } else openHatch(() => fill(+card.dataset.i), e, nav); };
+        card.addEventListener("click", go);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
+        if (fine && !reduce) { const md = $(".pcard__media", card);
+          card.addEventListener("pointermove", e => { const r = md.getBoundingClientRect(); md.style.transform = `perspective(1000px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`; });
+          card.addEventListener("pointerleave", () => (md.style.transform = "")); }
+      });
+      $("#hatchPrev").addEventListener("click", () => nav(-1));
+      $("#hatchNext").addEventListener("click", () => nav(1));
+      if (G) rev(".pcard", { y: 120, opacity: 0 }, { duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#pgrid", start: "top 85%" } });
+    },
+
+    services() {
+      $("#svc").innerHTML = C.SERVICES.map(s => `
+        <article class="svc__item glass">
+          <span class="svc__n">${esc(s.n)}</span>
+          <div><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><p class="svc__for">${esc(s.for)}</p></div>
+          <div class="svc__chips">${s.items.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+        </article>`).join("");
+      $("#steps").innerHTML = C.PROCESS.map(([t, d], i) => `<div class="step"><span class="step__dot">${i + 1}</span><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join("");
+      if (G) {
+        rev(".svc__item", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: "#svc", start: "top 85%" } });
+        gsap.to(".process__line i", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".process__track", start: "top 80%", end: "bottom 50%", scrub: true } });
+        rev(".step", { y: 40, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: ".process__track", start: "top 80%" } });
+      }
+    },
+
+    blog() {
+      const posts = [...C.POSTS].sort((a, b) => b.date.localeCompare(a.date));
+      const [f, ...rest] = posts;
+      const meta = p => `<p class="post-meta"><span>${esc(p.cat)}</span><b>${fmtDate(p.date)}</b><b>${p.read} min read</b></p>`;
+      $("#feat").innerHTML = `<div class="feat__media" style="${artVars(0)}"><div class="pcard__art">${rings(0)}<span>${esc(f.cat)}</span></div></div>
+        <div class="feat__body">${meta(f)}<h2>${esc(f.title)}</h2><p>${esc(f.excerpt)}</p><span class="bcard__more">Read ${arrow.replace("<svg", '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"')}</span></div>`;
+      $("#feat").dataset.slug = f.slug;
+      $("#bgrid").innerHTML = rest.map(p => `<article class="bcard glass" data-slug="${esc(p.slug)}" data-cat="${esc(p.cat)}" tabindex="0" role="button" data-cursor="Read">${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="bcard__more">Read →</span></article>`).join("");
+      const cats = ["All", ...new Set(posts.map(p => p.cat))];
+      const list = $("#filterList"), blob = $("#filterBlob");
+      list.insertAdjacentHTML("beforeend", cats.map((c, i) => `<button class="tab${i ? "" : " is-active"}" role="tab" aria-selected="${!i}" data-cat="${esc(c)}">${esc(c)}</button>`).join(""));
+      const place = () => { const t = $(".tab.is-active", list); blob.style.width = t.offsetWidth + "px"; blob.style.transform = `translateX(${t.offsetLeft}px)`; blob.style.top = t.offsetTop + "px"; blob.style.height = t.offsetHeight + "px"; };
+      list.addEventListener("click", e => {
+        const b = e.target.closest(".tab"); if (!b) return;
+        $$(".tab", list).forEach(t => { t.classList.toggle("is-active", t === b); t.setAttribute("aria-selected", t === b); });
+        place(); const c = b.dataset.cat;
+        $("#feat").style.display = c === "All" || c === f.cat ? "" : "none";
+        $$(".bcard").forEach(card => card.classList.toggle("is-out", c !== "All" && card.dataset.cat !== c));
+      });
+      addEventListener("resize", place); document.fonts?.ready.then(place); setTimeout(place, 50);
+      let cur = 0;
+      const fill = i => {
+        cur = (i + posts.length) % posts.length; const p = posts[cur];
+        $("#hatchMedia").setAttribute("style", artVars(cur));
+        $("#hatchMedia").innerHTML = `<div class="pcard__art">${rings(cur)}<span>${esc(p.cat)}</span></div>`;
+        $("#readerBody").innerHTML = `${meta(p)}<h3>${esc(p.title)}</h3>${p.body.map(x => `<p>${esc(x)}</p>`).join("")}`;
+      };
+      const nav = d => fill(cur + d);
+      $$("[data-slug]").forEach(card => {
+        const go = e => openHatch(() => fill(posts.findIndex(p => p.slug === card.dataset.slug)), e, nav);
+        card.addEventListener("click", go);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
+      });
+      $("#hatchPrev").addEventListener("click", () => nav(-1));
+      $("#hatchNext").addEventListener("click", () => nav(1));
+      if (G) rev(".feat, .bcard", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#feat", start: "top 85%" } });
+    },
+
+    about() {
+      const A = C.ABOUT;
+      $("#storyLead").textContent = A.lead;
+      $("#storyBody").innerHTML = A.body.map(p => `<p>${esc(p)}</p>`).join("");
+      $("#roles").innerHTML = A.roles.map(([t, d], i) => `<div class="row"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3 class="row__name">${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+      const words = A.principles.map(x => `<span>${esc(x)}</span>`).join("");
+      $$(".principles__row").forEach(r => (r.innerHTML = words + words));
+      // testimonials (same component as the home page)
+      const T = C.TESTIMONIALS, nums = $("#pagerNums");
+      nums.innerHTML = T.map((_, i) => `<button aria-label="Testimonial ${i + 1}" data-i="${i}">${i + 1}</button>`).join("");
+      let ti = 0, tt;
+      const show = (i, anim = true) => {
+        ti = (i + T.length) % T.length; const t = T[ti];
+        $$("button", nums).forEach((b, k) => b.classList.toggle("is-active", k === ti));
+        const apply = () => { $("#testiText").textContent = t.text; $("#testiName").textContent = t.name; $("#testiRole").textContent = t.role;
+          const img = $("#testiImg"); img.style.display = t.img ? "" : "none"; if (t.img) img.src = t.img; $("#testiInitial").textContent = t.img ? "" : t.name[0]; };
+        if (anim && G) gsap.timeline().to(".testi__photo, .testi__quote", { opacity: 0, y: 16, duration: .3 }).add(apply).to(".testi__photo, .testi__quote", { opacity: 1, y: 0, duration: .8, ease: "expo.out" });
+        else apply();
+        clearInterval(tt); tt = setInterval(() => show(ti + 1), 8000);
+      };
+      nums.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+      $$(".pager .circbtn").forEach(b => b.addEventListener("click", () => show(ti + +b.dataset.dir)));
+      show(0, false);
+      if (G) {
+        rev("#storyBody p", { y: 40, opacity: 0 }, { duration: 1.1, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: "#storyBody", start: "top 80%" } });
+        rev("#roles .row", { x: -60, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#roles", start: "top 80%" } });
+        if (!reduce) { gsap.to(".about-hero .hero__ring", { y: -10, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+          gsap.to(".about-hero .hero__dot--l", { y: 10, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+          gsap.to(".about-hero .hero__dot--r", { y: -8, duration: 3.6, repeat: -1, yoyo: true, ease: "sine.inOut" }); }
+      }
+    },
+
+    project() {
+      const P = C.PROJECTS, slug = new URLSearchParams(location.search).get("p");
+      let i = P.findIndex(p => p.slug === slug && p.cs);
+      if (i < 0) { location.replace("portfolio.html"); return; }
+      const p = P[i], cs = p.cs;
+      document.title = `${p.title} — Case study — TRASART`;
+      $("#csCrumb").textContent = p.title;
+      $("#csTitle").textContent = p.title;
+      $("#csType").textContent = p.type;
+      $("#csSub").textContent = cs.sub;
+      $("#csMeta").innerHTML = Object.entries(cs.meta).map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("") + (p.year ? `<div><small>Year</small><strong>${esc(p.year)}</strong></div>` : "");
+      $("#csLinks").innerHTML = cs.links.map(([t, u]) => `<a class="btn btn--sm magnetic" href="${esc(u)}" target="_blank" rel="noopener" data-cursor="Visit"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">${esc(t)} ↗</span></span><span class="btn__dot"></span></a>`).join("");
+      $("#csCover").setAttribute("style", artVars(i));
+      $("#csCover").innerHTML = `<div class="ph"><span class="ph__icon"></span><b>Cover image</b><small>Placeholder — add assets/projects/${esc(p.slug)}.jpg</small></div><img src="assets/projects/${esc(p.slug)}.jpg" alt="${esc(p.title)} cover" onerror="this.remove()">`;
+      $("#csOverview").textContent = cs.overview;
+      $("#csCsCards").innerHTML = [["The challenge", cs.challenge], ["The solution", cs.solution], ["The outcome", cs.outcome]]
+        .map(([h, t], k) => `<article class="cs-card glass"><span class="svc__n">0${k + 1}</span><h3>${h}</h3><p>${esc(t)}</p></article>`).join("");
+      $("#csTech").innerHTML = p.tags.map(t => `<span>${esc(t)}</span>`).join("");
+      $("#csProcess").innerHTML = cs.process.map(([t, d, pts], k) => `
+        <li class="cs-step"><span class="step__dot">${k + 1}</span><div><h4>${esc(t)}</h4><p class="cs-step__lead">${esc(d)}</p><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`).join("");
+      $("#csGallery").innerHTML = Array.from({ length: cs.gallery }, (_, k) => `
+        <figure class="ph-frame${k === 0 ? " is-wide" : ""}" style="${artVars(i + k + 1)}"><div class="ph"><span class="ph__icon"></span><b>Gallery image ${k + 1}</b><small>Placeholder</small></div></figure>`).join("");
+      if (cs.videos.length) {
+        $("#csVideosWrap").hidden = false;
+        $("#csVideos").innerHTML = cs.videos.map(([t, d], k) => `<figure class="cs-video"><div class="ph-frame" style="${artVars(i + k + 3)}"><div class="ph"><span class="ph__play"></span><b>Video placeholder</b></div></div><figcaption><h4>${esc(t)}</h4><p>${esc(d)}</p></figcaption></figure>`).join("");
+      }
+      const csList = P.filter(x => x.cs), n = csList[(csList.indexOf(p) + 1) % csList.length];
+      $("#csNext").href = `project.html?p=${n.slug}`;
+      $("#csNextTitle").textContent = n.title;
+      $("#csNextType").textContent = n.type;
+      if (G) {
+        rev("#csMeta > div", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, delay: .7 });
+        rev(".cs-card", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: "#csCsCards", start: "top 85%" } });
+        rev(".cs-step", { x: -50, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#csProcess", start: "top 80%" } });
+        gsap.to(".cs-process__line i", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#csProcess", start: "top 70%", end: "bottom 60%", scrub: true } });
+        rev(".cs-gallery .ph-frame", { y: 60, opacity: 0 }, { duration: 1.1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#csGallery", start: "top 85%" } });
+      }
+    },
+
+    contact() {
+      const CT = C.CONTACT;
+      if (CT.email) { const el = $("#cEmail"); el.innerHTML = `<small>Email</small><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a>`; el.hidden = false; }
+      const clock = () => { const d = new Date(); $("#cTime").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
+      clock(); setInterval(clock, 15000);
+      const form = $("#contactForm"), status = $("#formStatus");
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        let ok = true;
+        $$("[required]", form).forEach(f => { const bad = !f.value.trim() || (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)); f.closest(".field").classList.toggle("is-error", bad); if (bad) ok = false; });
+        if (!ok) { status.textContent = "A few fields need you."; return; }
+        const d = new FormData(form), svc = d.getAll("service").join(", ");
+        const r = $(".send", form).getBoundingClientRect();
+        for (let k = 0; k < 3; k++) setTimeout(() => burst(r.left + r.width / 2, r.top), k * 160);
+        if (CT.endpoint) {
+          status.textContent = "Sending…";
+          try { const res = await fetch(CT.endpoint, { method: "POST", body: d, headers: { Accept: "application/json" } }); if (!res.ok) throw 0;
+            status.textContent = `Thanks ${d.get("first")} — message received.`; form.reset(); }
+          catch { status.textContent = "Couldn't send — please try again."; }
+        } else if (CT.email) {
+          location.href = `mailto:${CT.email}?subject=${encodeURIComponent("New project — " + svc)}&body=${encodeURIComponent(`${d.get("first")} ${d.get("last")} <${d.get("email")}>\nService: ${svc}\nBudget: ${d.get("budget")}\n\n${d.get("message")}`)}`;
+          status.textContent = `Opening your mail app — or write to ${CT.email}`;
+        } else status.textContent = "Form not connected yet (set CONTACT in js/content.js).";
+      });
+      $$("input,textarea", form).forEach(f => f.addEventListener("input", () => f.closest(".field")?.classList.remove("is-error")));
+      $("#f-message").addEventListener("input", e => { e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + "px"; });
+      if (G) rev(".form .field, .send", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, delay: .6 });
+    }
+  };
+  if (G) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  } else if (lenis) { (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); }
+  pages[PAGE]?.();
+  magnet(document);
+
+  /* ---------------- GSAP: shared reveals + intro ---------------- */
+  if (G) {
+    $$(".split").forEach(el => rev($$(".c", el), { yPercent: 115 }, { duration: 1.1, ease: "expo.out", stagger: .014, scrollTrigger: { trigger: el, start: "top 90%" } }));
+    rev(".phero__sub, .phero .btn, .crumb", { y: 30, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .1, delay: .5 });
+    rev(".cta-band__inner", { y: 80, opacity: 0 }, { duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".cta-band", start: "top 85%" } });
+    rev(".footer__links li", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, scrollTrigger: { trigger: ".footer", start: "top 80%" } });
+  }
+
+  /* ---------------- loader ---------------- */
+  const t0 = performance.now();
+  (function load() {
+    const p = Math.min((performance.now() - t0) / (reduce ? 150 : 900), 1);
+    $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100);
+    if (p < 1) return requestAnimationFrame(load);
+    $("#loader").classList.add("is-done"); document.body.classList.remove("is-loading");
+    pushDepth(); if (G) ScrollTrigger.refresh();
+  })();
+})();

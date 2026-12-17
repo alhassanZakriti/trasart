@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TRASART — Designing Order Out of Complexity</title>
+<meta name="claude:search" content="An immersive portfolio website for a designer, developer and motion artist, told as a night dive into the ocean. A moonlit island and living water surface open the page; visitors sink past an about section and a selected-work list, board a realistic 3D submarine to walk past project screens, then swim out into the deep for skills, testimonials, a contact form and a sea-floor footer where an octopus guards a treasure chest beside a diving helmet and lantern." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400-italic.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-actors="diver,seabed">
+
+<!-- One continuous 3D ocean behind the page (js/world.js). The Figma photography + water.js are the fallback. -->
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<!-- ============ HEADER (Figma Group 6 + Group 8) ============ -->
+<header class="nav" id="nav">
+  <a href="#work" class="navpill navpill--work magnetic" data-cursor="Dive">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="#top" class="lockup" aria-label="TRASART — back to top" data-cursor="Surface">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="assets/resume.pdf" class="navpill navpill--resume magnetic" target="_blank" rel="noopener" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO (Frame 6) ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__group" id="heroGroup">
+      <span class="hero__dot hero__dot--l"></span>
+      <span class="hero__dot hero__dot--r"></span>
+      <div class="hero__ring">
+        <img src="assets/portrait.png" alt="Portrait of the designer" width="356" height="356" />
+      </div>
+    </div>
+    <h1 class="hero__title split">Designing Order Out of Complexity</h1>
+    <p class="hero__sub">A blend of design, code, and analytical thinking — turning complex problems into clear, usable solutions.</p>
+    <a href="#contact" class="btn btn--hero magnetic" data-cursor="Let's go"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    <div class="scrollcue" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- ============ ABOUT (Frame 9) ============ -->
+  <section class="about" id="about">
+    <h2 class="h55 split">About me</h2>
+    <p class="about__text reveal-words">I'm a multidisciplinary creator driven by the desire to make ideas both intelligent and intuitive. My background in mathematics gives me a deep appreciation for structure, clarity, and problem-solving, while my work as a designer and motion graphic artist allows me to give ideas form, rhythm, and emotion. As a developer, I bring these elements to life through functional, elegant code. And as a writer, I aim to capture the thought behind the form — to give meaning as much weight as mechanics.<br />I don’t see disciplines as boundaries but as tools. Whether I’m building an interface, animating a concept, writing a narrative, or solving a technical challenge, I approach each project with the same intention: To think with precision, design with feeling, and create with purpose.</p>
+  </section>
+
+  <!-- ============ SELECTED WORK (Frame 7) ============ -->
+  <section class="work" id="selected">
+    <h2 class="h55 work__title split">My Selected work</h2>
+    <div class="work__diver" id="diver" aria-hidden="true"><img src="assets/diver.webp" alt="" width="671" height="683" /></div>
+    <div class="work__list" id="workList">
+      <div class="work__hl" id="workHl" aria-hidden="true"><i></i><i></i></div>
+    </div>
+    <a href="#work" class="btn btn--sm work__cta magnetic" data-cursor="Board"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">View portfolio</span></span><span class="btn__dot"></span></a>
+  </section>
+
+  <!-- ============ 3D SUBMARINE (new) ============ -->
+  <section class="sub" id="work" aria-label="Portfolio — inside the submarine">
+    <div class="sub__stage" id="subStage">
+      <div class="sub__hud">
+        <p class="sub__kicker" id="subKicker">Portfolio vessel · TRS-01</p>
+        <p class="sub__caption" id="subCaption" aria-live="polite"></p>
+      </div>
+      <div class="sub__fallback">
+        <p>Your browser couldn't start the 3D dive — here is the work:</p>
+        <div class="sub__fallgrid" id="subFallback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS (Frame 8) ============ -->
+  <section class="skills" id="skills">
+    <div class="skills__card">
+      <div class="tabs" role="tablist" aria-label="Disciplines">
+        <button class="circbtn magnetic" data-dir="-1" aria-label="Previous discipline"><svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+        <div class="tabs__list" id="tabsList">
+          <span class="tabs__blob" id="tabBlob"></span>
+          <button role="tab" class="tab" data-tab="0">Design</button>
+          <button role="tab" class="tab" data-tab="1">Coding</button>
+          <button role="tab" class="tab" data-tab="2">Maths</button>
+          <button role="tab" class="tab" data-tab="3">Video</button>
+        </div>
+        <button class="circbtn magnetic" data-dir="1" aria-label="Next discipline"><svg viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+      </div>
+      <div class="skills__body" role="tabpanel">
+        <div class="skills__intro">
+          <h2 class="h55" id="skillTitle">Design skill sets</h2>
+          <p id="skillText"></p>
+        </div>
+        <div class="skills__groups" id="skillGroups"></div>
+      </div>
+      <a href="#work" class="btn btn--sm magnetic" id="skillCta" data-cursor="Dive"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">View Design portfolio</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS (Frame 7 / Group 13) ============ -->
+  <section class="testi" id="testimonials">
+    <h2 class="h55 testi__title split">Testimonials</h2>
+    <div class="testi__stage">
+      <img class="testi__q testi__q--open" src="assets/quote.png" alt="" aria-hidden="true" />
+      <div class="testi__band"></div>
+      <div class="testi__photo"><img id="testiImg" src="assets/client-1.png" alt="" /><span id="testiInitial"></span></div>
+      <blockquote class="testi__quote" id="testiQuote">
+        <p id="testiText"></p>
+        <footer><strong id="testiName"></strong> <em id="testiRole"></em></footer>
+      </blockquote>
+      <img class="testi__q testi__q--close" src="assets/quote.png" alt="" aria-hidden="true" />
+    </div>
+    <div class="pager">
+      <button class="circbtn circbtn--sm magnetic" data-dir="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+      <div class="pager__nums" id="pagerNums"></div>
+      <button class="circbtn circbtn--sm magnetic" data-dir="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT (Frame 89) ============ -->
+  <section class="contact" id="contact">
+    <div class="contact__intro">
+      <h2 class="contact__title split">Let’s discuss on something cool together</h2>
+      <p>Let's start with a quick hello to discuss your project goals, needs, and challenges. I'll answer any questions about my process, and we'll outline the next steps. Looking forward to connecting!</p>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <div class="form__row">
+        <label class="field"><span>First name</span><input id="f-first" name="first" autocomplete="given-name" placeholder="John" required /></label>
+        <label class="field"><span>last name</span><input id="f-last" name="last" autocomplete="family-name" placeholder="Jackson" /></label>
+      </div>
+      <label class="field"><span>email</span><input id="f-email" name="email" type="email" autocomplete="email" placeholder="john@studio.com" required /></label>
+      <fieldset class="field field--chips">
+        <legend>Service</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="s-web" name="service" value="Web design" checked /><span>Web design</span></label>
+          <label class="chip"><input type="checkbox" id="s-brand" name="service" value="Branding" /><span>branding</span></label>
+          <label class="chip"><input type="checkbox" id="s-product" name="service" value="Product design" /><span>product design</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>Budget</span><input id="f-budget" name="budget" placeholder="5000 MAD" /></label>
+      <label class="field"><span>mESSAGE</span><textarea id="f-message" name="message" rows="1" placeholder="Your message" required></textarea></label>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      <button class="send magnetic" type="submit" data-cursor="Send"><span class="send__body">Send</span><span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span></button>
+    </form>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="#top" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="blog.html" class="roll"><span data-t="blog">blog</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">all rights reserved <b>|</b> TRASART <b>|</b> 2026</p>
+</footer>
+
+<!-- ============ PROJECT HATCH ============ -->
+<div class="hatch" id="hatch" role="dialog" aria-modal="true" aria-labelledby="hatchTitle" aria-hidden="true">
+  <div class="hatch__backdrop" data-close></div>
+  <div class="hatch__panel" id="hatchPanel">
+    <button class="hatch__close" data-close aria-label="Close project" data-cursor="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="hatch__media" id="hatchMedia"></div>
+    <div class="hatch__info">
+      <p class="hatch__meta" id="hatchMeta"></p>
+      <h3 id="hatchTitle"></h3>
+      <p class="hatch__desc" id="hatchDesc"></p>
+      <ul class="hatch__tags" id="hatchTags"></ul>
+      <div class="hatch__nav">
+        <button class="hpill" id="hatchPrev">← Prev</button>
+        <a class="hpill hpill--solid" id="hatchCase" href="#" data-cursor="Read">Case study →</a>
+        <a class="hpill hpill" id="hatchLink" href="#" target="_blank" rel="noopener">Visit ↗</a>
+        <button class="hpill" id="hatchNext">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+<script type="module">
+  import("./js/subscene.js").then(() => window.dispatchEvent(new Event("subscene:loaded")))
+    .catch(e => { console.warn("3D scene unavailable", e); window.dispatchEvent(new Event("subscene:failed")); });
+</script>
+</body>
+</html>
