@@ -265,7 +265,16 @@
       // testimonials (same component as the home page)
       const T = C.TESTIMONIALS, nums = $("#pagerNums");
       nums.innerHTML = T.map((_, i) => `<button aria-label="Testimonial ${i + 1}" data-i="${i}">${i + 1}</button>`).join("");
-      let ti = 0, tt;
+      let ti = 0, tt, testiHold = false;
+  { // autoplay pauses while hovered/focused and while the section is off screen
+    const sec = document.getElementById("testimonials"); let hover = false, seen = false;
+    const upd = () => { testiHold = hover || !seen; };
+    if (sec) {
+      sec.addEventListener("pointerenter", () => { hover = true; upd(); }); sec.addEventListener("pointerleave", () => { hover = false; upd(); });
+      sec.addEventListener("focusin", () => { hover = true; upd(); }); sec.addEventListener("focusout", () => { hover = false; upd(); });
+      new IntersectionObserver(es => { seen = es[0].isIntersecting; upd(); }, { threshold: .4 }).observe(sec);
+    }
+  }
       const show = (i, anim = true) => {
         ti = (i + T.length) % T.length; const t = T[ti];
         $$("button", nums).forEach((b, k) => b.classList.toggle("is-active", k === ti));
@@ -273,7 +282,7 @@
           const img = $("#testiImg"); img.style.display = t.img ? "" : "none"; if (t.img) img.src = t.img; $("#testiInitial").textContent = t.img ? "" : t.name[0]; };
         if (anim && G) gsap.timeline().to(".testi__photo, .testi__quote", { opacity: 0, y: 16, duration: .3 }).add(apply).to(".testi__photo, .testi__quote", { opacity: 1, y: 0, duration: .8, ease: "expo.out" });
         else apply();
-        clearInterval(tt); tt = setInterval(() => show(ti + 1), 8000);
+        clearInterval(tt); tt = setInterval(() => { if (!testiHold) show(ti + 1); }, 9000);
       };
       nums.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
       $$(".pager .circbtn").forEach(b => b.addEventListener("click", () => show(ti + +b.dataset.dir)));
@@ -300,7 +309,7 @@
       $("#csMeta").innerHTML = Object.entries(cs.meta).map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("") + (p.year ? `<div><small>Year</small><strong>${esc(p.year)}</strong></div>` : "");
       $("#csLinks").innerHTML = cs.links.map(([t, u]) => `<a class="btn btn--sm magnetic" href="${esc(u)}" target="_blank" rel="noopener" data-cursor="Visit"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">${esc(t)} ↗</span></span><span class="btn__dot"></span></a>`).join("");
       $("#csCover").setAttribute("style", artVars(i));
-      $("#csCover").innerHTML = `<div class="ph"><span class="ph__icon"></span><b>Cover image</b><small>Placeholder — add ${esc(p.cover)}</small></div><img src="${esc(p.cover)}" alt="${esc(p.title)} cover" onerror="this.remove()">`;
+      $("#csCover").innerHTML = `<img src="${esc(p.cover)}" alt="${esc(p.title)} cover" onerror="this.closest('figure').hidden = true">`;
       if (p.video) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
         v.setAttribute("aria-label", `${p.title} — motion excerpt`); v.onloadeddata = () => { $("#csCover").appendChild(v); v.play().catch(() => {}); }; }
       // overview + challenge/solution/outcome only when written
@@ -308,12 +317,17 @@
       const cards = [["The challenge", cs.challenge], ["The solution", cs.solution], ["The outcome", cs.outcome]].filter(([, t]) => t);
       $("#csCsCards").innerHTML = cards.map(([h, t], k) => `<article class="cs-card glass"><span class="svc__n">0${k + 1}</span><h3>${h}</h3><p>${esc(t)}</p></article>`).join("");
       if (!cards.length) $("#csCsCards").hidden = true;
-      $("#csTech").innerHTML = p.tags.map(t => `<span>${esc(t)}</span>`).join("");
+      // "Technologies used" only when the tags are actual tools; otherwise they describe the scope of the work
+      const TOOLS = /figma|illustrator|photoshop|after effects|premiere|adobe|react|next|node|express|django|python|typescript|javascript|tailwind|mongo|stripe|i18n|gsap|framer|three|refine|numpy|matlab|latex|css|html|java|php|spring|vercel|webflow|blender/i;
+      const tags = p.tags || [], tools = tags.filter(t => TOOLS.test(t));
+      $(".cs-tech .kicker").textContent = tools.length >= Math.ceil(tags.length / 2) ? "Technologies used" : "Scope";
+      $("#csTech").innerHTML = tags.map(t => `<span>${esc(t)}</span>`).join("");
+      if (!tags.length) $(".cs-tech").hidden = true;
       if (cs.process.length) $("#csProcess").innerHTML = cs.process.map(([t, d, pts], k) => `
         <li class="cs-step"><span class="step__dot">${k + 1}</span><div><h4>${esc(t)}</h4><p class="cs-step__lead">${esc(d)}</p><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`).join("");
       else $(".cs-process").hidden = true;
       // gallery: real images/videos when we have them, otherwise placeholders
-      const real = p.gallery || [];
+      const real = (p.gallery || []).filter(src => src !== p.cover);   // never repeat the cover
       if (real.length) {
         const wide = real.length % 2 === 1;   // odd count: first item spans the row
         $("#csGallery").innerHTML = real.map((src, k) => {
@@ -322,15 +336,7 @@
             ? `<figure class="${cls}"><video src="${esc(src)}" muted loop playsinline autoplay preload="metadata"></video></figure>`
             : `<figure class="${cls}"><img src="${esc(src)}" alt="${esc(p.title)} — image ${k + 1}" loading="lazy"></figure>`;
         }).join("");
-        $(".cs-gallery-wrap .page-note").hidden = true;
-      } else {
-        $("#csGallery").innerHTML = Array.from({ length: cs.gallery || 4 }, (_, k) => `
-        <figure class="ph-frame${k === 0 ? " is-wide" : ""}" style="${artVars(i + k + 1)}"><div class="ph"><span class="ph__icon"></span><b>Gallery image ${k + 1}</b><small>Placeholder</small></div></figure>`).join("");
-      }
-      if (cs.videos.length && !p.video) {
-        $("#csVideosWrap").hidden = false;
-        $("#csVideos").innerHTML = cs.videos.map(([t, d], k) => `<figure class="cs-video"><div class="ph-frame" style="${artVars(i + k + 3)}"><div class="ph"><span class="ph__play"></span><b>Video placeholder</b></div></div><figcaption><h4>${esc(t)}</h4><p>${esc(d)}</p></figcaption></figure>`).join("");
-      }
+      } else $(".cs-gallery-wrap").hidden = true;   // no real images yet: no gallery section at all
       const csList = P.filter(x => x.cs), n = csList[(csList.indexOf(p) + 1) % csList.length];
       $("#csNext").href = `project.html?p=${n.slug}`;
       $("#csNextTitle").textContent = n.title;
@@ -399,4 +405,21 @@
       pushDepth(); if (G) ScrollTrigger.refresh();
     });
   })();
+
+  /* safety net: anything on screen that is still invisible and not animating gets shown (e.g. if a scroll trigger never fired) */
+  if (typeof gsap !== "undefined") setInterval(() => {
+    if (document.body.classList.contains("is-loading")) return;
+    document.querySelectorAll("main *, section *, footer *").forEach(el => {
+      const st = el.style; if (st.opacity === "" && !st.transform) return;
+      if (+st.opacity > .02 && !/translate|scale/.test(st.transform)) return;
+      if (el.closest(".hero, .reveal-words, .sub, .hatch, .loader, .cursor, .principles, .sg, [data-no-net]")) return;
+      const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight * .92 || !r.height) return;
+      if (gsap.isTweening(el)) return;
+      el.__seen = (el.__seen || 0) + 1;
+      if (el.__seen >= 2) gsap.set(el, { opacity: 1, x: 0, y: 0, xPercent: 0, yPercent: 0, scale: 1 });
+    });
+  }, 900);
+
+  /* header backdrop after the first bit of scroll */
+  { const nav = document.getElementById("nav"); const onS = () => nav && nav.classList.toggle("is-scrolled", scrollY > 40); addEventListener("scroll", onS, { passive: true }); onS(); }
 })();

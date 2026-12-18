@@ -71,17 +71,18 @@
   <!-- ============ ABOUT (Frame 9) ============ -->
   <section class="about" id="about">
     <h2 class="h55 split">About me</h2>
-    <p class="about__text reveal-words">I'm a multidisciplinary creator driven by the desire to make ideas both intelligent and intuitive. My background in mathematics gives me a deep appreciation for structure, clarity, and problem-solving, while my work as a designer and motion graphic artist allows me to give ideas form, rhythm, and emotion. As a developer, I bring these elements to life through functional, elegant code. And as a writer, I aim to capture the thought behind the form — to give meaning as much weight as mechanics.<br />I don’t see disciplines as boundaries but as tools. Whether I’m building an interface, animating a concept, writing a narrative, or solving a technical challenge, I approach each project with the same intention: To think with precision, design with feeling, and create with purpose.</p>
+    <p class="about__text reveal-words">I'm a multidisciplinary creator driven by the desire to make ideas both intelligent and intuitive. My background in mathematics gives me a deep appreciation for structure, clarity, and problem-solving, while my work as a designer and motion graphic artist allows me to give ideas form, rhythm, and emotion. As a developer, I bring these elements to life through functional, elegant code. And as a writer, I aim to capture the thought behind the form — to give meaning as much weight as mechanics.</p>
+    <p class="about__text reveal-words">I don’t see disciplines as boundaries but as tools. Whether I’m building an interface, animating a concept, writing a narrative, or solving a technical challenge, I approach each project with the same intention: To think with precision, design with feeling, and create with purpose.</p>
   </section>
 
   <!-- ============ SELECTED WORK (Frame 7) ============ -->
   <section class="work" id="selected">
-    <h2 class="h55 work__title split">My Selected work</h2>
+    <h2 class="h55 work__title split">My selected work</h2>
     <div class="work__diver" id="diver" aria-hidden="true"><img src="assets/diver.webp" alt="" width="671" height="683" /></div>
     <div class="work__list" id="workList">
       <div class="work__hl" id="workHl" aria-hidden="true"><i></i><i></i></div>
     </div>
-    <a href="#work" class="btn btn--sm work__cta magnetic" data-cursor="Board"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">View portfolio</span></span><span class="btn__dot"></span></a>
+    <a href="portfolio.html" class="btn btn--sm work__cta magnetic" data-cursor="Work"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">View portfolio</span></span><span class="btn__dot"></span></a>
   </section>
 
   <!-- ============ 3D SUBMARINE (new) ============ -->
@@ -92,7 +93,7 @@
         <p class="sub__caption" id="subCaption" aria-live="polite"></p>
       </div>
       <div class="sub__fallback">
-        <p>Your browser couldn't start the 3D dive — here is the work:</p>
+        <p class="sub__note">The 3D dive couldn’t start on this device, so here is the work.</p>
         <div class="sub__fallgrid" id="subFallback"></div>
       </div>
     </div>
@@ -146,25 +147,26 @@
   <!-- ============ CONTACT (Frame 89) ============ -->
   <section class="contact" id="contact">
     <div class="contact__intro">
-      <h2 class="contact__title split">Let’s discuss on something cool together</h2>
+      <h2 class="contact__title split">Let’s build something cool together</h2>
       <p>Let's start with a quick hello to discuss your project goals, needs, and challenges. I'll answer any questions about my process, and we'll outline the next steps. Looking forward to connecting!</p>
     </div>
     <form class="form" id="contactForm" novalidate>
       <div class="form__row">
         <label class="field"><span>First name</span><input id="f-first" name="first" autocomplete="given-name" placeholder="John" required /></label>
-        <label class="field"><span>last name</span><input id="f-last" name="last" autocomplete="family-name" placeholder="Jackson" /></label>
+        <label class="field"><span>Last name</span><input id="f-last" name="last" autocomplete="family-name" placeholder="Jackson" /></label>
       </div>
-      <label class="field"><span>email</span><input id="f-email" name="email" type="email" autocomplete="email" placeholder="john@studio.com" required /></label>
+      <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" placeholder="john@studio.com" required /></label>
       <fieldset class="field field--chips">
         <legend>Service</legend>
         <div class="chips">
           <label class="chip"><input type="checkbox" id="s-web" name="service" value="Web design" checked /><span>Web design</span></label>
-          <label class="chip"><input type="checkbox" id="s-brand" name="service" value="Branding" /><span>branding</span></label>
-          <label class="chip"><input type="checkbox" id="s-product" name="service" value="Product design" /><span>product design</span></label>
+          <label class="chip"><input type="checkbox" id="s-brand" name="service" value="Branding" /><span>Branding</span></label>
+          <label class="chip"><input type="checkbox" id="s-product" name="service" value="Product design" /><span>Product design</span></label>
+          <label class="chip"><input type="checkbox" id="s-motion" name="service" value="Motion" /><span>Motion</span></label>
         </div>
       </fieldset>
       <label class="field"><span>Budget</span><input id="f-budget" name="budget" placeholder="5000 MAD" /></label>
-      <label class="field"><span>mESSAGE</span><textarea id="f-message" name="message" rows="1" placeholder="Your message" required></textarea></label>
+      <label class="field"><span>Message</span><textarea id="f-message" name="message" rows="1" placeholder="Your message" required></textarea></label>
       <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       <button class="send magnetic" type="submit" data-cursor="Send"><span class="send__body">Send</span><span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span></button>
     </form>
@@ -179,11 +181,10 @@
     <li class="footer__head">Links</li>
     <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
     <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
-    <li><a href="blog.html" class="roll"><span data-t="blog">blog</span></a></li>
     <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
     <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
   </ul>
-  <p class="footer__legal">all rights reserved <b>|</b> TRASART <b>|</b> 2026</p>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
 </footer>
 
 <!-- ============ PROJECT HATCH ============ -->

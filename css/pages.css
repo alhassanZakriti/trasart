@@ -17,7 +17,7 @@ main.page section { position: relative; }
 .crumb { font-family: var(--pop); font-size: 1.4rem; letter-spacing: .12em; text-transform: uppercase; color: var(--w70); margin: 0 0 3rem; display: flex; gap: 1.2rem; align-items: center; }
 .crumb a { color: var(--cyan); transition: color .3s; }
 .crumb a:hover { color: var(--white); }
-.phero__title { margin: 0 0 2.6rem; font-size: clamp(5.4rem, 9vw, 13.6rem); font-weight: 900; line-height: .95; max-width: 13ch; text-wrap: balance; }
+.phero__title { margin: 0 0 2.6rem; font-size: clamp(4.4rem, 7vw, 10.4rem); font-weight: 900; line-height: 1; max-width: 16ch; text-wrap: balance; }
 .phero__sub { margin: 0 auto; max-width: 40ch; font-size: 2.6rem; line-height: 1.22; letter-spacing: -.02em; }
 .phero__depth { position: absolute; right: 5rem; bottom: 6rem; font-family: var(--pop); font-size: 1.3rem; letter-spacing: .14em; color: var(--cyan); text-transform: uppercase; writing-mode: vertical-rl; display: flex; gap: 1.4rem; align-items: center; }
 .phero__depth::after { content: ""; width: 1px; height: 8rem; background: linear-gradient(var(--cyan), transparent); }
@@ -47,7 +47,7 @@ main.page section { position: relative; }
 .pcard__media img, .pcard__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .pcard__art { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--disp); font-stretch: 105%; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; font-size: 7rem; text-align: center; padding: 3rem; line-height: .95; }
 .pcard__art svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
-.pcard__num { position: absolute; left: 2.6rem; top: 2.4rem; font-family: var(--pop); font-weight: 500; font-size: 1.4rem; letter-spacing: .1em; background: rgba(1,1,1,.45); backdrop-filter: blur(6px); padding: .6rem 1.4rem; border-radius: 3rem; z-index: 2; }
+.pcard__num { position: absolute; left: 2.6rem; bottom: 2.4rem; font-family: var(--pop); font-weight: 500; font-size: 1.4rem; letter-spacing: .1em; background: rgba(1,1,1,.45); backdrop-filter: blur(6px); padding: .6rem 1.4rem; border-radius: 3rem; z-index: 2; }
 .pcard__go { position: absolute; right: 2.4rem; bottom: 2.4rem; width: 6rem; height: 6rem; border-radius: 50%; background: var(--cyan); display: grid; place-items: center; z-index: 2; transform: scale(.7); opacity: 0; transition: .5s var(--ease); }
 .pcard__go svg { width: 3rem; height: 3rem; fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .pcard:hover .pcard__go, .pcard:focus-visible .pcard__go { transform: none; opacity: 1; }
@@ -101,7 +101,7 @@ main.page section { position: relative; }
 
 /* ---------- ABOUT ---------- */
 .about-hero { min-height: 100vh; padding: 20rem 5rem 10rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; max-width: 144rem; margin: 0 auto; }
-.about-hero .phero__title { font-size: clamp(5rem, 7.4vw, 11rem); text-align: left; margin-bottom: 3rem; }
+.about-hero .phero__title { font-size: clamp(4.4rem, 6vw, 8.8rem); text-align: left; margin-bottom: 3rem; }
 .about-hero .crumb { justify-content: flex-start; }
 .about-hero .hero__group { position: relative; left: auto; top: auto; transform: none; justify-self: center; }
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; padding: 8rem 0; align-items: start; }
@@ -123,7 +123,7 @@ main.page section { position: relative; }
 
 /* ---------- CONTACT ---------- */
 .contact-page { min-height: 100vh; padding: 20rem 5rem 12rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; max-width: 144rem; margin: 0 auto; align-items: start; }
-.contact-page .phero__title { text-align: left; font-size: clamp(5rem, 7vw, 10.4rem); }
+.contact-page .phero__title { text-align: left; font-size: clamp(4.2rem, 5.6vw, 8rem); }
 .contact-page .crumb { justify-content: flex-start; }
 .contact-page .form { position: relative; left: auto; top: auto; width: auto; padding: 5rem; }
 .contact-page .form__status { position: static; width: auto; }

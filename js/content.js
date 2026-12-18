@@ -16,7 +16,7 @@ window.TRASART_CONTENT = (() => {
       cover: "assets/projects/doed/cover.jpg", gallery: ["assets/projects/doed/01.jpg", "assets/projects/doed/02.jpg"] },
     { slug: "modual", title: "Modual", year: "2026", type: "Website · UI/UX", cats: ["UI/UX", "Web"],
       cover: "assets/projects/modual/cover.jpg", gallery: ["assets/projects/modual/01.jpg", "assets/projects/modual/02.jpg"],
-      desc: "The website of Moduel Tech, a Dutch IT partner for managed hosting, cloud and 24/7 support: a dark interface with a violet-to-coral gradient accent, glowing icon tiles for its areas of expertise and a Dutch/English language switch.",
+      desc: "The website of Modual, a Dutch IT partner for managed hosting, cloud and 24/7 support: a dark interface with a violet-to-coral gradient accent, glowing icon tiles for its areas of expertise and a Dutch/English language switch.",
       tags: ["UI/UX", "Web development", "Bilingual NL/EN"], link: "https://modual.tech" },
     { slug: "codell", title: "Codell", year: "", type: "Website · UI/UX", cats: ["UI/UX", "Web"],
       cover: "assets/projects/codell/cover.jpg", gallery: ["assets/projects/codell/01.jpg", "assets/projects/codell/02.jpg"],
@@ -26,7 +26,7 @@ window.TRASART_CONTENT = (() => {
       cover: "assets/projects/twenty4traffic/cover.jpg", gallery: ["assets/projects/twenty4traffic/01.jpg", "assets/projects/twenty4traffic/02.jpg"],
       desc: "A hub site and a dedicated sub-site for Twenty4Traffic, a Dutch staffing company with two divisions: the hub splits visitors between cleaning services in teal and traffic controllers in orange, and the traffic-controller site leads with a bold condensed headline over on-site photography.",
       tags: ["UI/UX", "Web development"], link: "https://www.twenty4traffic.nl" },
-    { slug: "dar-ddif", title: "Dar ddif", year: "2025", type: "Project", cats: [], desc: "Case study coming soon.", tags: [], link: "" },
+    { slug: "dar-ddif", hidden: true, title: "Dar ddif", year: "2025", type: "Project", cats: [], desc: "", tags: [], link: "" },
     { slug: "its-my-agency", title: "IT’S MY AGENCY", year: "2025", type: "Creative Portfolio Website", cats: ["UI/UX", "Motion"],
       desc: "A modern, visually engaging website concept designed for a creative digital agency — bold typography, fluid layouts and a seamless experience highlighting services, past work and team culture.",
       tags: ["Figma", "Framer Motion", "React", "GSAP"], link: "https://www.itsmyagency.com",
@@ -141,7 +141,7 @@ window.TRASART_CONTENT = (() => {
       gallery: ["assets/projects/operations-research/01.jpg", "assets/projects/operations-research/02.jpg", "assets/projects/operations-research/03.jpg", "assets/projects/operations-research/04.jpg"],
       desc: "Team project (FST Mohammedia, Mathematical & Computer Engineering) implementing classic operations-research algorithms from scratch in Python with NumPy: Dijkstra and Bellman–Ford shortest paths — including negative edge weights and detection of absorbing circuits — a Ford–Fulkerson maximum-flow routine built on Bellman–Ford, the Hungarian method for assignment, and the north-west-corner and least-cost methods for transport problems. On the project's 4×4 assignment example the Hungarian method finds the minimum total cost of 28. Written up in two LaTeX reports with worked examples, iteration tables and code walkthroughs.",
       tags: ["Python", "NumPy", "Graph theory", "Linear programming", "LaTeX"], link: "" },
-    { slug: "stacker-reclaimer", title: "Stacker–Reclaimer Simulation", short: "Stockyard Simulation", year: "2025", type: "Simulation · Python", cats: ["Maths"],
+    { slug: "stacker-reclaimer", title: "Stacker–Reclaimer Simulation", short: "Stacker–Reclaimer", year: "2025", type: "Simulation · Python", cats: ["Maths"],
       cover: "assets/projects/stacker-reclaimer/cover.jpg",
       gallery: ["assets/projects/stacker-reclaimer/01.jpg", "assets/projects/stacker-reclaimer/02.jpg", "assets/projects/stacker-reclaimer/03.jpg"],
       desc: "A day-by-day simulation of a bulk-material stockyard: a stacker builds piles along a lane while a reclaimer, starting a few days later, recovers them. Each machine moves a fixed distance per day, returns to the lane middle at each edge, and every day's pile is offset laterally so the movement patterns of both machines can be read on one chart. Lane length, daily travel, reclaim delay and pile gap are parameters.",
@@ -267,9 +267,10 @@ window.TRASART_CONTENT = (() => {
     p.cover = p.cover || `assets/projects/${p.slug}.jpg`;
     p.video = p.video || "";
     p.gallery = p.gallery || [];
-    if (!p.cs && p.gallery.length) p.cs = { simple: true, sub: p.type, meta: { Type: p.type, Discipline: (p.cats || []).join(" · ") || p.type, Client: p.client || (p.concept ? "Concept" : "") },
+    if (!p.cs && p.gallery.length) p.cs = { simple: true, sub: p.type, meta: { Discipline: (p.cats || []).join(" · ") || p.type, Client: p.client || (p.concept ? "Concept" : "") },
       overview: p.desc, process: [], gallery: 0, videos: [], links: p.link ? [["Visit", p.link]] : [] };
   });
+  for (let k = PROJECTS.length - 1; k >= 0; k--) if (PROJECTS[k].hidden) PROJECTS.splice(k, 1);   // unfinished work stays out of the site
   PROJECTS.forEach(p => { if (p.cs?.meta) for (const k in p.cs.meta) if (!p.cs.meta[k]) delete p.cs.meta[k]; });
   return { PROJECTS, SKILLS, TESTIMONIALS, CONTACT, SERVICES, PROCESS, ABOUT, POSTS };
 })();

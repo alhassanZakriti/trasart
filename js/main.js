@@ -14,6 +14,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const G = typeof gsap !== "undefined";
+  // one short line for list rows: the first sentence or clause, capped
+  const oneLine = t => { let x = String(t || "").split(/(?<=[.!?])\s|:\s| — /)[0].replace(/[.:]$/, ""); return x.length > 96 ? x.slice(0, 93).replace(/\s\S*$/, "") + "…" : x; };
   const arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>';
 
 
@@ -22,11 +24,20 @@
   // home list: only the 5 most recent projects (by year; list order breaks ties) — the full set lives on portfolio.html
   const RECENT = PROJECTS.map((p, i) => [p, i]).sort((a, b) => (+b[0].year || 0) - (+a[0].year || 0) || a[1] - b[1]).slice(0, 5);
   list.insertAdjacentHTML("beforeend", RECENT.map(([p, i], k) => `
-    <div class="row${k === 0 ? " is-active" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-cursor="Open">
-      <div class="row__text"><h3 class="row__name">${esc(p.short || p.title)}</h3><p class="row__desc">${esc(p.desc)}</p></div>
+    <div class="row${k === 0 ? " is-active" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.short || p.title)}" data-cursor="Open">
+      <div class="row__text"><h3 class="row__name">${esc(p.short || p.title)}</h3><p class="row__desc">${esc(oneLine(p.desc))}</p></div>
       <span class="row__year">${esc(p.year)}</span><span class="row__go">${arrow}</span>
     </div>`).join(""));
-  $("#subFallback").innerHTML = PROJECTS.map((p, i) => `<button data-i="${i}">${esc(p.title)}<br><small>${esc(p.year)}</small></button>`).join("");
+  // no-WebGL fallback for the submarine: real project cards (the 8 most recent), then a link to all of them
+  {
+    const recent = PROJECTS.map((p, i) => [p, i]).sort((a, b) => (+b[0].year || 0) - (+a[0].year || 0) || a[1] - b[1]).slice(0, 8);
+    $("#subFallback").innerHTML = recent.map(([p, i], k) => {
+      const inner = `<span class="fcard__media"><img src="${esc(p.cover || "")}" alt="" loading="lazy" onerror="this.remove()"><span class="fcard__num">${String(k + 1).padStart(2, "0")}</span></span>
+        <span class="fcard__meta"><strong>${esc(p.short || p.title)}</strong><span>${esc([p.year, (p.cats || [])[0] || p.type].filter(Boolean).join(" · "))}</span></span>`;
+      return p.cs ? `<a class="fcard" href="project.html?p=${encodeURIComponent(p.slug)}" data-cursor="Case study">${inner}</a>`
+                  : `<button class="fcard" type="button" data-i="${i}" data-cursor="Open">${inner}</button>`;
+    }).join("") + `<a class="fcard fcard--all" href="portfolio.html" data-cursor="Work"><span>All ${PROJECTS.length} projects</span><span class="fcard__go">${arrow}</span></a>`;
+  }
 
   function splitChars(el) {
     const words = el.textContent.trim().split(/\s+/);
@@ -105,7 +116,7 @@
   addEventListener("resize", placeHl);
   document.fonts?.ready.then(placeHl);
   placeHl();
-  $("#subFallback").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openHatch(+b.dataset.i, e); });
+  $("#subFallback").addEventListener("click", e => { const b = e.target.closest("button.fcard"); if (b) openHatch(+b.dataset.i, e); });
 
   /* ============================ hatch ============================ */
   const hatch = $("#hatch"), panel = $("#hatchPanel");
@@ -163,10 +174,10 @@
       $("#skillTitle").textContent = s.title; $("#skillText").textContent = s.text;
       $("#skillGroups").innerHTML = s.groups.map(([h, items], gi) => {
         const chips = items.map(x => `<span>${esc(x)}</span>`).join("");
-        return `<div class="sg"><h4>${esc(h)}</h4><div class="sg__track" style="--dur:${26 + gi * 5}s;${gi % 2 ? "animation-direction:reverse" : ""}">${chips}${chips}</div></div>`;
+        return `<div class="sg"><h4>${esc(h)}</h4><div class="sg__track" style="--dur:${26 + gi * 5}s;${gi % 2 ? "animation-direction:reverse" : ""}">${chips}<span class="sg__dup" aria-hidden="true">${chips}</span></div></div>`;
       }).join("");
       $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`; $("#skillCta").href = `portfolio.html?d=${s.tab.toLowerCase()}`;
-      if (anim && G) gsap.from("#skillTitle, #skillText, .sg", { y: 24, opacity: 0, duration: .7, ease: "expo.out", stagger: .05 });
+      if (anim && G) rev("#skillTitle, #skillText, .sg", { y: 24, opacity: 0 }, { duration: .7, ease: "expo.out", stagger: .05 });
     };
     if (anim && G) gsap.to("#skillTitle, #skillText, .sg", { y: -14, opacity: 0, duration: .22, stagger: .02, onComplete: () => { gsap.set("#skillTitle, #skillText", { clearProps: "all" }); apply(); } });
     else apply();
@@ -179,7 +190,16 @@
   /* ============================ testimonials ============================ */
   const nums = $("#pagerNums");
   nums.innerHTML = TESTIMONIALS.map((_, i) => `<button aria-label="Testimonial ${i + 1}" data-i="${i}">${i + 1}</button>`).join("");
-  let ti = 0, tt;
+  let ti = 0, tt, testiHold = false;
+  { // autoplay pauses while hovered/focused and while the section is off screen
+    const sec = document.getElementById("testimonials"); let hover = false, seen = false;
+    const upd = () => { testiHold = hover || !seen; };
+    if (sec) {
+      sec.addEventListener("pointerenter", () => { hover = true; upd(); }); sec.addEventListener("pointerleave", () => { hover = false; upd(); });
+      sec.addEventListener("focusin", () => { hover = true; upd(); }); sec.addEventListener("focusout", () => { hover = false; upd(); });
+      new IntersectionObserver(es => { seen = es[0].isIntersecting; upd(); }, { threshold: .4 }).observe(sec);
+    }
+  }
   function showT(i, anim = true) {
     ti = (i + TESTIMONIALS.length) % TESTIMONIALS.length; const t = TESTIMONIALS[ti];
     $$("button", nums).forEach((b, k) => b.classList.toggle("is-active", k === ti));
@@ -191,7 +211,7 @@
     if (anim && G) gsap.timeline().to(".testi__photo, .testi__quote", { opacity: 0, y: 16, duration: .3, stagger: .05 }).add(apply)
       .to(".testi__photo, .testi__quote", { opacity: 1, y: 0, duration: .8, ease: "expo.out", stagger: .07 });
     else apply();
-    clearInterval(tt); tt = setInterval(() => showT(ti + 1), 8000);
+    clearInterval(tt); tt = setInterval(() => { if (!testiHold) showT(ti + 1); }, 9000);
   }
   nums.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showT(+b.dataset.i); });
   $$(".pager .circbtn").forEach(b => b.addEventListener("click", () => showT(ti + +b.dataset.dir)));
@@ -223,6 +243,9 @@
   $$("input,textarea", form).forEach(f => f.addEventListener("input", () => f.closest(".field")?.classList.remove("is-error")));
   $("#f-message").addEventListener("input", e => { e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + "px"; });
 
+  function rev(t, from, o = {}) { const els = typeof t === "string" ? $$(t) : t; if (!els.length) return;
+    const to = { ...o }; for (const k in from) to[k] = k === "scale" ? 1 : k === "opacity" ? 1 : 0; return gsap.fromTo(els, from, to); }
+
   /* ============================ 3D submarine ============================ */
   const stage = $("#subStage"), caption = $("#subCaption"), kicker = $("#subKicker");
   let subTrigger = null, subProg = 0;
@@ -239,7 +262,9 @@
   }
   function failSub() {
     stage.classList.add("subscene--fallback");
-    if (subTrigger) { subTrigger.kill(true); subTrigger = null; $("#work").style.height = "auto"; stage.style.height = "auto"; stage.style.minHeight = "100vh"; ScrollTrigger.refresh(); }
+    edgeFades.forEach(t => t.kill()); edgeFades = []; stage.style.setProperty("--ft", "0px"); stage.style.setProperty("--fb", "0px");
+    if (subTrigger) { subTrigger.kill(true); subTrigger = null; $("#work").style.height = "auto"; stage.style.height = "auto"; stage.style.minHeight = "0"; }
+    if (G) ScrollTrigger.refresh();
   }
   addEventListener("subscene:loaded", startSub);
   addEventListener("subscene:failed", failSub);
@@ -249,16 +274,17 @@
   });
 
   /* ============================ GSAP scenes ============================ */
+  // explicit fromTo reveals: gsap.from can record the hidden state as its end after a ScrollTrigger refresh
   if (G) {
     gsap.registerPlugin(ScrollTrigger);
     if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 
     $$(".split").forEach(el => {
       if (el.classList.contains("hero__title")) return;
-      gsap.from($$(".c", el), { yPercent: 115, duration: 1.1, ease: "expo.out", stagger: .016, scrollTrigger: { trigger: el, start: "top 88%" } });
+      rev($$(".c", el), { yPercent: 115 }, { duration: 1.1, ease: "expo.out", stagger: .016, scrollTrigger: { trigger: el, start: "top 88%" } });
     });
     $$(".reveal-words").forEach(el => gsap.to($$(".rw", el), { opacity: 1, stagger: .04, ease: "none",
-      scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 55%", scrub: true } }));
+      scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 75%", scrub: true } }));
 
     // hero: sink as we dive
     gsap.to("#heroGroup", { yPercent: 25, scale: .92, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
@@ -271,14 +297,14 @@
       gsap.to("#diver img", { y: -26, x: 14, rotate: -3, duration: 5.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
     }
     gsap.fromTo("#diver", { y: 120 }, { y: -80, ease: "none", scrollTrigger: { trigger: "#selected", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(".row", { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#workList", start: "top 80%" } });
-    gsap.from(".skills__card", { y: 120, scale: .96, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".skills", start: "top 85%" } });
-    gsap.from(".testi__photo", { scale: .6, opacity: 0, duration: 1.3, ease: "back.out(1.6)", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
-    gsap.from(".testi__q--open", { x: -80, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
-    gsap.from(".testi__q--close", { x: 80, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 70%" } });
-    gsap.from(".form .field, .send", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: .06, scrollTrigger: { trigger: ".form", start: "top 80%" } });
-    gsap.from(".footer__links li", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: .06, scrollTrigger: { trigger: ".footer", start: "top 75%" } });
-    gsap.from(".lockup--big", { y: 60, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".footer", start: "top 85%" } });
+    rev(".row", { y: 40, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#workList", start: "top 80%" } });
+    rev(".skills__card", { y: 120, scale: .96, opacity: 0 }, { duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".skills", start: "top 85%" } });
+    rev(".testi__photo", { scale: .6, opacity: 0 }, { duration: 1.3, ease: "back.out(1.6)", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
+    rev(".testi__q--open", { x: -80, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
+    rev(".testi__q--close", { x: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 70%" } });
+    rev(".form .field, .send", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, scrollTrigger: { trigger: ".form", start: "top 80%" } });
+    rev(".footer__links li", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, scrollTrigger: { trigger: ".footer", start: "top 75%" } });
+    rev(".lockup--big", { y: 60, opacity: 0 }, { duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".footer", start: "top 85%" } });
 
     // pinned 3D submarine
     subTrigger = ScrollTrigger.create({
@@ -293,12 +319,15 @@
     });
   }
 
+  let edgeFades = [];
   if (G && subTrigger) { // soften the edges where the page water meets the submarine section
     const stg = $("#subStage");
-    ScrollTrigger.create({ start: () => subTrigger.start - innerHeight, end: () => subTrigger.start, scrub: true,
-      onUpdate: t => stg.style.setProperty("--ft", (1 - t.progress) * 45 + "vh") });
-    ScrollTrigger.create({ start: () => subTrigger.end, end: () => subTrigger.end + innerHeight, scrub: true,
-      onUpdate: t => stg.style.setProperty("--fb", t.progress * 45 + "vh") });
+    edgeFades = [
+      ScrollTrigger.create({ start: () => subTrigger ? subTrigger.start - innerHeight : 0, end: () => subTrigger ? subTrigger.start : 1, scrub: true,
+        onUpdate: t => stg.style.setProperty("--ft", (1 - t.progress) * 45 + "vh") }),
+      ScrollTrigger.create({ start: () => subTrigger ? subTrigger.end : 0, end: () => subTrigger ? subTrigger.end + innerHeight : 1, scrub: true,
+        onUpdate: t => stg.style.setProperty("--fb", t.progress * 45 + "vh") })
+    ];
     stg.style.setProperty("--ft", "45vh");
   }
 
@@ -335,7 +364,7 @@
   if (G) ScrollTrigger.addEventListener("refresh", () => { computeAnchors(); pushDepth(); });
 
   /* ============================ loader & intro ============================ */
-  const imgs = $$("img").filter(i => !i.complete);
+  const imgs = $$("img").filter(i => !i.complete && i.loading !== "lazy" && i.getBoundingClientRect().top < innerHeight * 1.2);
   let done = 0; const total = imgs.length + 1;
   imgs.forEach(i => { i.addEventListener("load", () => done++, { once: true }); i.addEventListener("error", () => done++, { once: true }); });
   document.fonts?.ready.then(() => done++);
@@ -343,7 +372,7 @@
   (function load() {
     const p = Math.min((performance.now() - t0) / MIN, (done + .2) / total, 1);
     if (window.Intro) Intro.setProgress(p); else { $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100); }
-    if (p < 1 && performance.now() - t0 < 7000) return requestAnimationFrame(load);
+    if (p < 1 && performance.now() - t0 < 2800) return requestAnimationFrame(load);
     (window.Intro ? Intro.finish() : Promise.resolve()).then(reveal);
   })();
   function reveal() {
@@ -360,4 +389,21 @@
       .from(".hero .btn", { y: 30, opacity: 0, duration: 1, ease: "expo.out" }, .95);
   }
   addEventListener("resize", () => G && ScrollTrigger.refresh());
+
+  /* safety net: anything on screen that is still invisible and not animating gets shown (e.g. if a scroll trigger never fired) */
+  if (typeof gsap !== "undefined") setInterval(() => {
+    if (document.body.classList.contains("is-loading")) return;
+    document.querySelectorAll("main *, section *, footer *").forEach(el => {
+      const st = el.style; if (st.opacity === "" && !st.transform) return;
+      if (+st.opacity > .02 && !/translate|scale/.test(st.transform)) return;
+      if (el.closest(".hero, .reveal-words, .sub, .hatch, .loader, .cursor, .principles, .sg, [data-no-net]")) return;
+      const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight * .92 || !r.height) return;
+      if (gsap.isTweening(el)) return;
+      el.__seen = (el.__seen || 0) + 1;
+      if (el.__seen >= 2) gsap.set(el, { opacity: 1, x: 0, y: 0, xPercent: 0, yPercent: 0, scale: 1 });
+    });
+  }, 900);
+
+  /* header backdrop after the first bit of scroll */
+  { const nav = document.getElementById("nav"); const onS = () => nav && nav.classList.toggle("is-scrolled", scrollY > 40); addEventListener("scroll", onS, { passive: true }); onS(); }
 })();
