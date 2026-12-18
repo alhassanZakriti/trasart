@@ -298,7 +298,7 @@ main, .footer { position: relative; z-index: 2; }
 .hatch.is-open { visibility: visible; pointer-events: auto; }
 .hatch__backdrop { position: absolute; inset: 0; background: rgba(0,4,24,.72); backdrop-filter: blur(12px); opacity: 0; transition: opacity .6s; }
 .hatch.is-open .hatch__backdrop { opacity: 1; }
-.hatch__panel { position: relative; width: min(1180px, 92vw); max-height: 88vh; overflow: auto; display: grid; grid-template-columns: 1.25fr 1fr;
+.hatch__panel { position: relative; width: min(1180px, 92vw); max-height: 88vh; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: 1.25fr 1fr;
   border-radius: 40px; background: var(--navy); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 60px 140px rgba(0,0,0,.8);
   clip-path: circle(0% at var(--ox, 50%) var(--oy, 50%)); transition: clip-path .9s var(--ease); }
 .hatch.is-open .hatch__panel { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); }
