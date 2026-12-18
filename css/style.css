@@ -253,7 +253,7 @@ main, .footer { position: relative; z-index: 2; }
 .form { position: absolute; left: 76rem; top: 5.4rem; width: 63rem; display: grid; gap: 2rem; }
 .form__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
 .field { display: grid; position: relative; border: 0; margin: 0; padding: 0; min-width: 0; }
-.field > span, .field legend { font-size: 4rem; font-weight: 900; line-height: 5rem; height: 5.6rem; padding: 0; }
+.field > span, .field legend { font-size: 3.4rem; font-weight: 900; line-height: 5rem; height: 5.6rem; padding: 0; white-space: nowrap; }
 .field input, .field textarea { width: 100%; background: transparent; border: 0; outline: none; color: var(--white); resize: none;
   font-family: var(--pop); font-size: 3rem; line-height: 5rem; letter-spacing: -.02em; padding: 0 0 0 .4rem; height: 4.9rem; overflow: hidden;
   background-image: linear-gradient(90deg, rgba(255,255,255,.5) 55%, transparent 0); background-size: 2.4rem .3rem; background-repeat: repeat-x; background-position: 0 100%; transition: background-image .3s; }
