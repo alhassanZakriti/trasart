@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <mask id="mBig"><rect x="0" y="0" width="500" height="500" fill="#fff"/><circle cx="99.5" cy="306.5" r="92.5" fill="#000"/><circle cx="400" cy="306.5" r="92.5" fill="#000"/><circle cx="250" cy="251" r="36" fill="#000"/></mask>
+    <mask id="mSmall"><rect x="0" y="0" width="500" height="500" fill="#fff"/><circle cx="249.5" cy="249.5" r="149.5" fill="#000"/></mask>
+  </defs>
+  <circle cx="249.5" cy="249.5" r="149.5" fill="#004fff" mask="url(#mBig)"/>
+  <g mask="url(#mSmall)" fill="#00ccff"><circle cx="99.5" cy="306.5" r="92.5"/><circle cx="400" cy="306.5" r="92.5"/></g>
+</svg>
