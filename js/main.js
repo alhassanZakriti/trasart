@@ -249,12 +249,14 @@
   /* ============================ 3D submarine ============================ */
   const stage = $("#subStage"), caption = $("#subCaption"), kicker = $("#subKicker");
   let subTrigger = null, subProg = 0;
+  // the submarine shows only the hand-picked best work (`sub: true` in content.js); the portfolio has everything
+  const SUB = (PROJECTS.some(p => p.sub) ? PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.sub) : PROJECTS.map((p, i) => [p, i])).slice(0, 6);
   function startSub() {
     if (!window.SubScene) return failSub();
     try {
       SubScene.init(stage, {
-        projects: PROJECTS.map(p => ({ title: p.title, year: p.year, type: p.type, cover: p.cover })),
-        onOpen: (i, x, y) => openHatch(i, { clientX: x, clientY: y })
+        projects: SUB.map(([p]) => ({ title: p.title, year: p.year, type: p.type, cover: p.cover })),
+        onOpen: (k, x, y) => openHatch(SUB[k][1], { clientX: x, clientY: y })
       });
     } catch (e) { console.warn(e); return failSub(); }
     if (stage.classList.contains("subscene--fallback")) return failSub();
@@ -269,7 +271,7 @@
   addEventListener("subscene:loaded", startSub);
   addEventListener("subscene:failed", failSub);
   addEventListener("subscene:focus", e => {
-    const i = e.detail?.index, p = PROJECTS[i];
+    const p = SUB[e.detail?.index]?.[0];
     caption.innerHTML = p ? `${esc(p.title)}<small>${esc([p.type, p.year].filter(Boolean).join(" · "))} — click the screen to open</small>` : "";
   });
 

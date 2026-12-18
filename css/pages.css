@@ -252,3 +252,8 @@ main.page section { position: relative; }
 a.pcard { display: block; color: inherit; text-decoration: none; }
 .pcard[hidden] { display: none !important; }
 @media (max-width: 899px) { .fchip { height: 36px; font-size: 13px; padding: 0 14px; } .fsub { margin-bottom: 40px; } }
+
+/* released music videos: one full-width 16:9 YouTube embed */
+.cs-videos:has(.cs-yt) { grid-template-columns: 1fr; }
+.cs-yt { position: relative; aspect-ratio: 16 / 9; border-radius: 2.4rem; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 4rem 10rem rgba(0,0,0,.45); }
+.cs-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -337,6 +337,13 @@
             : `<figure class="${cls}"><img src="${esc(src)}" alt="${esc(p.title)} — image ${k + 1}" loading="lazy"></figure>`;
         }).join("");
       } else $(".cs-gallery-wrap").hidden = true;   // no real images yet: no gallery section at all
+      // YouTube: the released video itself, right under the overview (privacy-enhanced embed, loads on demand)
+      if (p.youtube) {
+        const wrap = $("#csVideosWrap");
+        $(".cs-overview").after(wrap); wrap.hidden = false;
+        $(".kicker", wrap).textContent = "Watch the video";
+        $("#csVideos").innerHTML = `<div class="cs-yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0" title="${esc(p.title)} — video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+      }
       const csList = P.filter(x => x.cs), n = csList[(csList.indexOf(p) + 1) % csList.length];
       $("#csNext").href = `project.html?p=${n.slug}`;
       $("#csNextTitle").textContent = n.title;
