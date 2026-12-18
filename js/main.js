@@ -250,7 +250,7 @@
   const stage = $("#subStage"), caption = $("#subCaption"), kicker = $("#subKicker");
   let subTrigger = null, subProg = 0;
   // the submarine shows only the hand-picked best work (`sub: true` in content.js); the portfolio has everything
-  const SUB = (PROJECTS.some(p => p.sub) ? PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.sub) : PROJECTS.map((p, i) => [p, i])).slice(0, 6);
+  const SUB = (PROJECTS.some(p => p.sub) ? PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.sub).sort((a, b) => a[0].sub - b[0].sub) : PROJECTS.map((p, i) => [p, i])).slice(0, 12);
   function startSub() {
     if (!window.SubScene) return failSub();
     try {
