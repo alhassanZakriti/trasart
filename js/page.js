@@ -375,9 +375,11 @@
         for (let k = 0; k < 3; k++) setTimeout(() => burst(r.left + r.width / 2, r.top), k * 160);
         if (CT.endpoint) {
           status.textContent = "Sending…";
-          try { const res = await fetch(CT.endpoint, { method: "POST", body: d, headers: { Accept: "application/json" } }); if (!res.ok) throw 0;
+          const name = `${d.get("first") || ""} ${d.get("last") || ""}`.trim();
+          const body = { access_key: CT.key, subject: `New project enquiry from ${name}${svc ? " — " + svc : ""}`, from_name: "TRASART website", name, email: d.get("email"), replyto: d.get("email"), services: svc || "—", budget: d.get("budget") || "—", message: d.get("message"), page: location.href, botcheck: d.get("botcheck") || "" };
+          try { const res = await fetch(CT.endpoint, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", Accept: "application/json" } }); const out = await res.json().catch(() => ({})); if (!res.ok || out.success === false) throw 0;
             status.textContent = `Thanks ${d.get("first")} — message received.`; form.reset(); }
-          catch { status.textContent = "Couldn't send — please try again."; }
+          catch { status.textContent = `Couldn't send — please try again, or email ${CT.email}.`; }
         } else if (CT.email) {
           location.href = `mailto:${CT.email}?subject=${encodeURIComponent("New project — " + svc)}&body=${encodeURIComponent(`${d.get("first")} ${d.get("last")} <${d.get("email")}>\nService: ${svc}\nBudget: ${d.get("budget")}\n\n${d.get("message")}`)}`;
           status.textContent = `Opening your mail app — or write to ${CT.email}`;

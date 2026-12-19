@@ -407,3 +407,6 @@ main, .footer { position: relative; z-index: 2; }
 /* touch screens: no custom cursor */
 @media (hover: none) { .cursor { display: none !important; } }
 .sg__dup { display: contents; }
+
+/* spam honeypot for the contact form (Web3Forms botcheck) */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

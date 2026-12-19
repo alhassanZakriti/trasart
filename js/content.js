@@ -107,7 +107,7 @@ window.TRASART_CONTENT = (() => {
   ];
 
   // Set ONE: a form-service POST URL (Formspree, Basin, your API…) or your email address.
-  const CONTACT = { endpoint: "", email: "" };
+  const CONTACT = { endpoint: "https://api.web3forms.com/submit", key: "16a71056-da5c-4ba1-9150-261fb73d10bc", email: "zakriti.alhassan1@gmail.com" };
 
   /* ---------- Services page (built from the Figma skill sets + the form's service chips) ---------- */
   const SERVICES = [
