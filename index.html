@@ -178,12 +178,32 @@
       </div>
       <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" placeholder="john@studio.com" required /></label>
       <fieldset class="field field--chips">
-        <legend>Service</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" id="s-web" name="service" value="Web design" checked /><span>Web design</span></label>
-          <label class="chip"><input type="checkbox" id="s-brand" name="service" value="Branding" /><span>Branding</span></label>
-          <label class="chip"><input type="checkbox" id="s-product" name="service" value="Product design" /><span>Product design</span></label>
-          <label class="chip"><input type="checkbox" id="s-motion" name="service" value="Motion" /><span>Motion</span></label>
+        <legend>Services</legend>
+        <div class="chipgroups">
+          <div class="chipgroup" role="group" aria-label="Design"><span class="chipgroup__t" aria-hidden="true">Design</span><div class="chips">
+            <label class="chip"><input type="checkbox" id="s-ui-ux-design" name="service" value="UI/UX design" /><span>UI/UX design</span></label>
+            <label class="chip"><input type="checkbox" id="s-web-design" name="service" value="Web design" /><span>Web design</span></label>
+            <label class="chip"><input type="checkbox" id="s-product-design" name="service" value="Product design" /><span>Product design</span></label>
+            <label class="chip"><input type="checkbox" id="s-branding-logos" name="service" value="Branding & logos" /><span>Branding & logos</span></label>
+            <label class="chip"><input type="checkbox" id="s-social-media-content" name="service" value="Social media content" /><span>Social media content</span></label>
+            <label class="chip"><input type="checkbox" id="s-illustration-cover-art" name="service" value="Illustration & cover art" /><span>Illustration & cover art</span></label>
+          </div></div>
+          <div class="chipgroup" role="group" aria-label="Code"><span class="chipgroup__t" aria-hidden="true">Code</span><div class="chips">
+            <label class="chip"><input type="checkbox" id="s-web-development" name="service" value="Web development" /><span>Web development</span></label>
+            <label class="chip"><input type="checkbox" id="s-web-apps-dashboards" name="service" value="Web apps & dashboards" /><span>Web apps & dashboards</span></label>
+          </div></div>
+          <div class="chipgroup" role="group" aria-label="Motion"><span class="chipgroup__t" aria-hidden="true">Motion</span><div class="chips">
+            <label class="chip"><input type="checkbox" id="s-motion-graphics" name="service" value="Motion graphics" /><span>Motion graphics</span></label>
+            <label class="chip"><input type="checkbox" id="s-explainer-videos" name="service" value="Explainer videos" /><span>Explainer videos</span></label>
+            <label class="chip"><input type="checkbox" id="s-music-lyric-videos" name="service" value="Music & lyric videos" /><span>Music & lyric videos</span></label>
+            <label class="chip"><input type="checkbox" id="s-logo-animation" name="service" value="Logo animation" /><span>Logo animation</span></label>
+          </div></div>
+          <div class="chipgroup" role="group" aria-label="Maths"><span class="chipgroup__t" aria-hidden="true">Maths</span><div class="chips">
+            <label class="chip"><input type="checkbox" id="s-mathematical-modelling" name="service" value="Mathematical modelling" /><span>Mathematical modelling</span></label>
+            <label class="chip"><input type="checkbox" id="s-optimisation-operations-research" name="service" value="Optimisation & operations research" /><span>Optimisation & operations research</span></label>
+            <label class="chip"><input type="checkbox" id="s-data-analysis-statistics" name="service" value="Data analysis & statistics" /><span>Data analysis & statistics</span></label>
+            <label class="chip"><input type="checkbox" id="s-numerical-simulation" name="service" value="Numerical simulation" /><span>Numerical simulation</span></label>
+          </div></div>
         </div>
       </fieldset>
       <label class="field"><span>Budget</span><input id="f-budget" name="budget" placeholder="5000 MAD" /></label>

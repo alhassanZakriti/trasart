@@ -246,11 +246,11 @@ main, .footer { position: relative; z-index: 2; }
 .pager__nums button:not(.is-active):hover { background: rgba(0,79,255,.35); }
 
 /* ---------- CONTACT (Frame 89 at y 4215) ---------- */
-.contact { position: relative; height: 81.8rem; margin-top: 2.6rem; }
+.contact { position: relative; min-height: 81.8rem; margin-top: 2.6rem; padding-bottom: 6rem; }
 .contact__intro { position: absolute; left: 5rem; top: 11rem; width: 59.9rem; }
 .contact__title { margin: 0 0 3rem; font-size: 6rem; font-weight: 800; line-height: 1.17; }
 .contact__intro p { margin: 0; width: 53.8rem; font-family: "Roboto", var(--body); font-size: 2.619rem; line-height: 2.86rem; letter-spacing: -.02em; color: var(--w70); }
-.form { position: absolute; left: 76rem; top: 5.4rem; width: 63rem; display: grid; gap: 2rem; }
+.form { position: relative; margin: 5.4rem 0 0 76rem; width: 63rem; display: grid; gap: 2rem; }
 .form__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
 .field { display: grid; position: relative; border: 0; margin: 0; padding: 0; min-width: 0; }
 .field > span, .field legend { font-size: 3.4rem; font-weight: 900; line-height: 5rem; height: 5.6rem; padding: 0; white-space: nowrap; }
@@ -268,7 +268,7 @@ main, .footer { position: relative; z-index: 2; }
 .chip:hover span { transform: translateY(-.3rem); }
 .chip input:checked + span { background: var(--white); color: var(--blue); }
 .chip input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 3px; }
-.form__status { position: absolute; left: 0; top: 71.6rem; width: 22rem; margin: 0; font-family: var(--pop); font-size: 1.4rem; color: var(--cyan); }
+.form__status { position: absolute; left: 0; bottom: 1.6rem; width: 22rem; margin: 0; font-family: var(--pop); font-size: 1.4rem; color: var(--cyan); }
 .send { justify-self: start; margin: 1rem 0 0 23.4rem; display: flex; align-items: center; }
 .send__body { height: 5rem; width: 14.1rem; display: grid; place-items: center; border-radius: 3.2rem; background: var(--blue); font-size: 2.95rem; font-weight: 700; line-height: 1; transition: background .35s, color .35s; }
 .send .navpill__icon { margin-left: -1.6rem; }
@@ -359,10 +359,10 @@ main, .footer { position: relative; z-index: 2; }
   .testi__q { width: 10rem; height: auto; }
   .testi__q--close { top: auto; bottom: 0; }
   .contact { height: auto; padding: 10rem 24px; display: grid; gap: 8rem; }
-  .contact__intro, .form { position: relative; left: auto; top: auto; width: auto; }
+  .contact__intro, .form { position: relative; left: auto; top: auto; width: auto; margin: 0; }
   .contact__intro p { width: auto; }
   .form__row { grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .form__status { position: relative; top: auto; width: auto; }
+  .form__status { position: relative; top: auto; bottom: auto; width: auto; }
   .send { margin: 2rem 0 0; }
   .footer { height: auto; padding: 4rem 24px 4rem; display: grid; gap: 6rem; }
   .lockup--big, .footer__claim, .footer__links, .footer__legal { position: relative; left: auto; right: auto; top: auto; transform: none; width: auto; }
@@ -470,3 +470,15 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .menu__cta { font-size: 2.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .menu, .menu.is-open, .menu__link, .menu__foot { transition: none !important; } .menu__ray { animation: none; } }
+
+/* service chips grouped by discipline (contact forms) */
+.chipgroups { display: grid; gap: 1.6rem; margin-top: 1.3rem; }
+.chipgroup { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: start; gap: 1.2rem; }
+.chipgroup__t { font-family: var(--pop); font-size: 1.3rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); padding-top: 1.2rem; }
+.chipgroup .chips { margin-top: 0; gap: .8rem; }
+.chipgroup .chip span { height: 4rem; padding: 0 1.9rem; font-size: 1.65rem; border-radius: 2rem; }
+@media (max-width: 899px) {
+  .chipgroup { grid-template-columns: 1fr; gap: .8rem; }
+  .chipgroup__t { padding-top: 0; }
+  .chipgroup .chip span { height: 3.8rem; font-size: 1.6rem; padding: 0 1.6rem; }
+}

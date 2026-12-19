@@ -125,7 +125,7 @@ main.page section { position: relative; }
 .contact-page { min-height: 100vh; padding: 20rem 5rem 12rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; max-width: 144rem; margin: 0 auto; align-items: start; }
 .contact-page .phero__title { text-align: left; font-size: clamp(4.2rem, 5.6vw, 8rem); }
 .contact-page .crumb { justify-content: flex-start; }
-.contact-page .form { position: relative; left: auto; top: auto; width: auto; padding: 5rem; }
+.contact-page .form { position: relative; left: auto; top: auto; width: auto; margin: 0; padding: 5rem; }
 .contact-page .form__status { position: static; width: auto; }
 .contact-page .field > span, .contact-page .field legend { font-size: clamp(2.4rem, 2.6vw, 3.4rem); }
 .contact-page .send { margin-left: 0; }
