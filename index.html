@@ -260,7 +260,12 @@
 <script src="js/main.js"></script>
 <script type="module" src="js/ocean-app.js"></script>
 <script type="module">
-  import("./js/subscene.js").then(() => window.dispatchEvent(new Event("subscene:loaded")))
+  // the submarine sits far below the fold: load it after the intro has opened, when the page is idle
+  const later = () => new Promise(r => {
+    let ok = false; const go = () => { if (ok) return; ok = true; (window.requestIdleCallback || setTimeout)(r, { timeout: 1500 }); };
+    addEventListener("intro:revealed", go, { once: true }); setTimeout(go, 9000);
+  });
+  later().then(() => import("./js/subscene.js")).then(() => window.dispatchEvent(new Event("subscene:loaded")))
     .catch(e => { console.warn("3D scene unavailable", e); window.dispatchEvent(new Event("subscene:failed")); });
 </script>
 </body>

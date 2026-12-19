@@ -91,7 +91,7 @@
   let revealed = false;
   function reveal() {
     return new Promise(resolve => {
-      if (revealed) return resolve(); revealed = true; loadP = 1; shown.v = 100; countEl.textContent = 100;
+      if (revealed) return resolve(); revealed = true; setTimeout(() => dispatchEvent(new Event("intro:revealed")), 1400); loadP = 1; shown.v = 100; countEl.textContent = 100;
       const tl = gsap.timeline({ onComplete: () => { root.classList.add("is-gone"); window.World?.resume?.(); } });
       if (reduce) { tl.to(root, { autoAlpha: 0, duration: .4 }).add(resolve, 0); return; }
       if (FULL) tl.to(".pl__mark", { yPercent: -30, autoAlpha: 0, duration: .55, ease: "expo.in" }, 0)
@@ -102,6 +102,21 @@
         .to(blue, { scaleY: 0, transformOrigin: "50% 0%", duration: 1, ease: EASE, stagger: .05 }, t0 + .12)
         .add(() => window.World?.resume?.(), t0)
         .add(resolve, t0 + .45);
+    });
+  }
+
+  /* ---------------- wait for the 3D ocean before opening ---------------- */
+  // The ocean boots only once the intro build has finished (see ocean-app.js) so the build
+  // animation never shares the main thread with shader compiling and geometry generation.
+  // Opening waits for it (max 8 s) so the reveal animation runs smoothly too.
+  function worldReady() {
+    const h = document.documentElement;
+    if (!document.querySelector('script[src$="ocean-app.js"]') || h.classList.contains("has-world") || h.classList.contains("world--fallback")) return Promise.resolve();
+    return new Promise(r => {
+      const done = () => requestAnimationFrame(() => requestAnimationFrame(r));
+      addEventListener("world:ready", done, { once: true });
+      addEventListener("world:failed", done, { once: true });
+      setTimeout(r, 8000);
     });
   }
 
@@ -160,6 +175,7 @@
 
   window.Intro = {
     setProgress,
-    finish() { setProgress(1); return minDone.then(() => new Promise(r => setTimeout(r, FULL ? 250 : 0))).then(choose).then(reveal); }
+    built: minDone,
+    finish() { setProgress(1); return minDone.then(() => new Promise(r => setTimeout(r, FULL ? 250 : 0))).then(choose).then(worldReady).then(reveal); }
   };
 })();

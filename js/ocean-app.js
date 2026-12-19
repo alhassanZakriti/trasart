@@ -12,6 +12,8 @@ function fallback(why) {
 
 async function boot() {
   let World;
+  // let the intro's build animation finish first: booting the ocean blocks the main thread
+  try { if (window.Intro?.built) await Promise.race([window.Intro.built, new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
   try {
     const mod = await import("./world.js");
     World = mod.World || mod.default || window.World;
@@ -55,6 +57,8 @@ async function boot() {
     World.setPlaceholderFloor && World.setPlaceholderFloor(false);
   } catch (e) { console.warn("seabed unavailable", e); }
 
+  // compile every shader now, while the screen is still covered, instead of on the first visible frame
+  try { World.renderer && World.renderer.compile(World.scene, World.camera); } catch (e) {}
   window.dispatchEvent(new Event("world:ready"));
 }
 boot();

@@ -400,7 +400,7 @@
     document.querySelectorAll("main *, section *, footer *").forEach(el => {
       const st = el.style; if (st.opacity === "" && !st.transform) return;
       if (+st.opacity > .02 && !/translate|scale/.test(st.transform)) return;
-      if (el.closest(".hero, .reveal-words, .sub, .hatch, .loader, .cursor, .principles, .sg, [data-no-net]")) return;
+      if (el.closest(".hero, .reveal-words, .sub, .hatch, .loader, .cursor, .principles, .sg, .tabs__list, .filters, [data-no-net]")) return;
       const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight * .92 || !r.height) return;
       if (gsap.isTweening(el)) return;
       el.__seen = (el.__seen || 0) + 1;
