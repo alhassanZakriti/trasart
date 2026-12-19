@@ -44,7 +44,7 @@
 
   /* ---------------- smooth scroll + header ---------------- */
   let lenis = null;
-  if (typeof Lenis !== "undefined" && !reduce) { lenis = new Lenis({ duration: 1.25, easing: t => 1 - Math.pow(1 - t, 4) }); }
+  if (typeof Lenis !== "undefined" && !reduce) { lenis = new Lenis({ duration: 1.25, easing: t => 1 - Math.pow(1 - t, 4) }); window.__lenis = lenis; }
   let lastY = 0;
   addEventListener("scroll", () => {
     const y = scrollY, d = y - lastY;

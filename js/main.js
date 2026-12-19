@@ -71,7 +71,7 @@
 
   /* ============================ smooth scroll ============================ */
   let lenis = null;
-  if (typeof Lenis !== "undefined" && !reduce) { lenis = new Lenis({ duration: 1.3, easing: t => 1 - Math.pow(1 - t, 4) }); lenis.stop(); }
+  if (typeof Lenis !== "undefined" && !reduce) { lenis = new Lenis({ duration: 1.3, easing: t => 1 - Math.pow(1 - t, 4) }); window.__lenis = lenis; lenis.stop(); }
   const state = { subStart: null, insideSub: false, navDown: false };
   let lastY = 0;
   function navVis() { $("#nav").classList.toggle("is-hidden", state.insideSub || state.navDown); }
