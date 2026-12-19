@@ -288,59 +288,19 @@ function drawScreen(cnv, proj, i, n, img) {
   const bg = g.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, '#0a55ff'); bg.addColorStop(0.55, '#0222a0'); bg.addColorStop(1, '#000e4e');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // image only: the screens show the project's picture, no text (the title lives in the page UI)
   if (img) {
     const s = Math.max(W / img.width, H / img.height), iw = img.width * s, ih = img.height * s;
     g.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
-    const ov = g.createLinearGradient(0, H * 0.25, 0, H); ov.addColorStop(0, 'rgba(0,14,78,0)'); ov.addColorStop(1, 'rgba(0,8,40,0.9)');
-    g.fillStyle = ov; g.fillRect(0, 0, W, H);
   } else {
     const rg = g.createRadialGradient(W * 0.82, H * 0.15, 0, W * 0.82, H * 0.15, W * 0.6);
     rg.addColorStop(0, 'rgba(0,204,255,0.55)'); rg.addColorStop(1, 'rgba(0,204,255,0)');
     g.fillStyle = rg; g.fillRect(0, 0, W, H);
-    g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 1;
-    for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); g.stroke(); }
-    for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); g.stroke(); }
-    // big ghost index
-    g.fillStyle = 'rgba(255,255,255,0.06)'; g.font = `800 semi-expanded ${H * 0.72}px ${FONT}`; g.textAlign = 'right'; g.textBaseline = 'alphabetic';
-    g.fillText(String(i + 1).padStart(2, '0'), W - 30, H * 0.78);
   }
-  // header
-  g.textAlign = 'left'; g.textBaseline = 'top';
-  g.fillStyle = '#00ccff'; g.font = `600 semi-expanded 26px ${FONT}`;
-  g.fillText(`${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`, 56, 50);
-  g.textAlign = 'right'; g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillText(String(proj.year || ''), W - 56, 50);
-  // title (auto-fit, wrapped)
-  const title = String(proj.title || 'Untitled').toUpperCase();
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#ffffff';
-  let size = 112, lines;
-  const wrap = (sz) => {
-    g.font = `800 semi-expanded ${sz}px ${FONT}`;
-    const words = title.split(/\s+/); const out = []; let cur = '';
-    for (const w of words) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > W - 112 && cur) { out.push(cur); cur = w; } else cur = t; }
-    if (cur) out.push(cur); return out;
-  };
-  for (;;) { lines = wrap(size); const wide = Math.max(...lines.map((l) => g.measureText(l).width)); if ((lines.length <= 3 && wide <= W - 112) || size < 40) break; size -= 6; }
-  const lh = size * 1.02; let y = H - 150 - (lines.length - 1) * lh;
-  g.shadowColor = 'rgba(0,10,60,0.6)'; g.shadowBlur = 24;
-  for (const l of lines) { g.fillText(l, 54, y); y += lh; }
-  g.shadowBlur = 0;
-  // type pill
-  const type = String(proj.type || 'Project').toUpperCase();
-  g.font = `600 semi-expanded 24px ${FONT}`; const tw = g.measureText(type).width;
-  g.strokeStyle = '#00ccff'; g.lineWidth = 2;
-  const px = 56, py = H - 96, ph = 46;
-  g.beginPath(); g.roundRect ? g.roundRect(px, py, tw + 44, ph, 23) : g.rect(px, py, tw + 44, ph); g.stroke();
-  g.fillStyle = '#00ccff'; g.textBaseline = 'middle'; g.fillText(type, px + 22, py + ph / 2 + 1);
-  g.textAlign = 'right'; g.fillStyle = '#ffffff'; g.fillText('OPEN  \u2197', W - 56, py + ph / 2 + 1);
-  // corner brackets
-  g.strokeStyle = 'rgba(0,204,255,0.9)'; g.lineWidth = 4; const b = 34, m = 22;
-  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, yy, sx, sy]) => {
-    g.beginPath(); g.moveTo(x, yy + sy * b); g.lineTo(x, yy); g.lineTo(x + sx * b, yy); g.stroke();
-  });
   // scanlines + vignette
-  g.fillStyle = 'rgba(0,0,0,0.13)'; for (let yy = 0; yy < H; yy += 4) g.fillRect(0, yy, W, 1.5);
+  g.fillStyle = 'rgba(0,0,0,0.06)'; for (let yy = 0; yy < H; yy += 4) g.fillRect(0, yy, W, 1.5);
   const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,20,0.45)');
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,20,0.3)');
   g.fillStyle = vg; g.fillRect(0, 0, W, H);
 }
 
