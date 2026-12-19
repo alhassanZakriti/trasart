@@ -1,0 +1,40 @@
+{
+  "bpm": 140,
+  "bar": 1.7142857,
+  "bars": 4,
+  "loopStart": 0.25,
+  "loopEnd": 7.1071429,
+  "loops": {
+    "surface": {
+      "file": "assets/audio/surface.mp3",
+      "from": 61.7883,
+      "note": "light airy section after drop 1"
+    },
+    "underwater": {
+      "file": "assets/audio/underwater.mp3",
+      "from": 6.9311,
+      "note": "verse groove: kick+bass, no hats"
+    },
+    "submarine": {
+      "file": "assets/audio/submarine.mp3",
+      "from": 89.2168,
+      "note": "drop 2, full energy"
+    },
+    "deep": {
+      "file": "assets/audio/deep.mp3",
+      "from": 116.6454,
+      "note": "darker low-bass section, rhythmic"
+    },
+    "floor": {
+      "file": "assets/audio/floor.mp3",
+      "from": 77.2168,
+      "note": "quietest breakdown, calm"
+    }
+  },
+  "sfx": {
+    "hover": "assets/audio/hover.mp3",
+    "click": "assets/audio/click.mp3",
+    "whoosh": "assets/audio/whoosh.mp3",
+    "splash": "assets/audio/splash.mp3"
+  }
+}

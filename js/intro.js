@@ -105,6 +105,31 @@
     });
   }
 
+  /* ---------------- sound choice (first visit only) ---------------- */
+  // Awwwards-style gate: the visitor picks "with sound" or "without"; the click is also the
+  // gesture the browser needs before audio may play. Remembered, so it is asked once.
+  function choose() {
+    const S = window.TSound;
+    if (!FULL || !S?.needsChoice?.()) return Promise.resolve();
+    return new Promise(resolve => {
+      const box = document.createElement("div");
+      box.className = "pl__choice";
+      box.innerHTML = `<p class="pl__choice-k">Best experienced with sound — music by Al Hassan</p>
+        <div class="pl__choice-row">
+          <button type="button" class="pl__btn pl__btn--on"><span class="pl__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Enter with sound</button>
+          <button type="button" class="pl__btn">Enter without</button>
+        </div>`;
+      root.querySelector(".pl__center").appendChild(box);
+      gsap.to(".pl__count", { autoAlpha: 0, duration: .3 });
+      gsap.from(box.children, { yPercent: 60, autoAlpha: 0, duration: .8, ease: "expo.out", stagger: .08 });
+      const [yes, no] = box.querySelectorAll("button");
+      setTimeout(() => yes.focus({ preventScroll: true }), 300);
+      const pick = v => { S.choose(v); gsap.to(box, { autoAlpha: 0, y: -10, duration: .35, onComplete: () => { box.remove(); resolve(); } }); };
+      yes.addEventListener("click", () => pick(true), { once: true });
+      no.addEventListener("click", () => pick(false), { once: true });
+    });
+  }
+
   /* ---------------- page transitions ---------------- */
   function isInternal(a, e) {
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
@@ -120,6 +145,7 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!isInternal(a, e) || reduce) return;
     e.preventDefault();
+    window.TSound?.leave?.();
     root.classList.remove("is-gone");
     gsap.set(".pl__center, .pl__grid, .pl__foot", { autoAlpha: 0 });
     gsap.timeline({ onComplete: () => { location.href = a.href; } })
@@ -134,6 +160,6 @@
 
   window.Intro = {
     setProgress,
-    finish() { setProgress(1); return minDone.then(() => new Promise(r => setTimeout(r, FULL ? 250 : 0))).then(reveal); }
+    finish() { setProgress(1); return minDone.then(() => new Promise(r => setTimeout(r, FULL ? 250 : 0))).then(choose).then(reveal); }
   };
 })();

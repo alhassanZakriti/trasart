@@ -65,9 +65,12 @@
   function pushDepth() {
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const p = clamp(scrollY / max, 0, 1);
-    window.World?.setDepth?.(lerp(D0, D1, p * p * (3 - 2 * p) * .4 + p * .6));
+    const d = lerp(D0, D1, p * p * (3 - 2 * p) * .4 + p * .6);
+    window.World?.setDepth?.(d); window.TSound?.depth?.(d);
   }
   addEventListener("world:ready", pushDepth);
+  addEventListener("scroll", () => window.TSound?.depth?.(lerp(D0, D1, (q => q * q * (3 - 2 * q) * .4 + q * .6)(clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1)))), { passive: true });
+  window.TSound?.depth?.(D0);
 
   /* ---------------- hatch (project / post viewer) ---------------- */
   const hatch = $("#hatch");

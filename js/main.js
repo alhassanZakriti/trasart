@@ -316,7 +316,7 @@
       onRefresh: self => (state.subStart = self.start + (self.end - self.start) * 0.2),
       onUpdate: self => { subProg = self.progress; window.SubScene?.setProgress?.(subProg);
         const inside = subProg > .25 && subProg < .84;
-        state.insideSub = inside; navVis();
+        state.insideSub = inside; navVis(); window.TSound?.scene?.("submarine", inside);
         kicker.textContent = subProg < .2 ? "Portfolio vessel · TRS-01" : inside ? "Inside the vessel — scroll to walk" : "Back to the deep";
         if (!inside) caption.textContent = ""; },
       onToggle: self => { if (self.isActive) { window.SubScene?.resume?.(); window.World?.pause?.(); } else { window.SubScene?.pause?.(); window.World?.resume?.(); } }
@@ -362,7 +362,7 @@
     }
     return anchors.at(-1)[1];
   }
-  const pushDepth = () => window.World?.setDepth?.(depthAt(scrollY));
+  const pushDepth = () => { const d = depthAt(scrollY); window.World?.setDepth?.(d); window.TSound?.depth?.(d); };
   addEventListener("scroll", pushDepth, { passive: true });
   addEventListener("world:ready", () => { computeAnchors(); pushDepth(); });
   if (G) ScrollTrigger.addEventListener("refresh", () => { computeAnchors(); pushDepth(); });
@@ -377,7 +377,7 @@
     const p = Math.min((performance.now() - t0) / MIN, (done + .2) / total, 1);
     if (window.Intro) Intro.setProgress(p); else { $("#loaderBar").style.width = p * 100 + "%"; $("#loaderCount").textContent = Math.round(p * 100); }
     if (p < 1 && performance.now() - t0 < 2800) return requestAnimationFrame(load);
-    (window.Intro ? Intro.finish() : Promise.resolve()).then(reveal);
+    (window.Intro ? Intro.finish() : Promise.resolve()).then(reveal).then(() => { if (!anchors.length) { computeAnchors(); pushDepth(); } });
   })();
   function reveal() {
     $("#loader").classList.add("is-done"); document.body.classList.remove("is-loading");
