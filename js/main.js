@@ -346,6 +346,7 @@
         fit(); addEventListener("resize", fit);
         skST = ScrollTrigger.create({
           trigger: skCard, start: "center center", end: () => "+=" + innerHeight * .75 * N_SK, pin: ".skills", pinSpacing: true, anticipatePin: 1,
+          refreshPriority: -1,   // measured after the submarine pin above it, which adds 7 screens of scroll
           onUpdate: self => { const k = Math.min(N_SK - 1, Math.floor(self.progress * N_SK)); if (k !== sk) renderSkills(k, true); }
         });
         return () => { skST?.kill(); skST = null; removeEventListener("resize", fit); skCard.style.zoom = ""; };
@@ -369,6 +370,7 @@
         if (!inside) caption.textContent = ""; },
       onToggle: self => { if (self.isActive) { window.SubScene?.resume?.(); window.World?.pause?.(); } else { window.SubScene?.pause?.(); window.World?.resume?.(); } }
     });
+    ScrollTrigger.sort();   // pins were created out of page order (skills before the submarine): refresh them top to bottom
   }
 
   let edgeFades = [];
