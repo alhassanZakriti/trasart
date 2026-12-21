@@ -215,7 +215,7 @@
   let skST = null;
   const skGo = k => {
     k = (k + N_SK) % N_SK;
-    if (skST && lenis) { const y = skST.start + (skST.end - skST.start) * (k + .5) / N_SK; lenis.scrollTo(y, { duration: 1.1 }); }
+    if (skST && lenis) { const y = skST.start + innerHeight * .75 * N_SK * (k + .5) / N_SK; lenis.scrollTo(y, { duration: 1.1 }); }
     else renderSkills(k, true);
   };
   tabs.forEach((t, k) => t.addEventListener("click", () => skGo(k)));
@@ -338,19 +338,36 @@
     }
     gsap.fromTo("#diver", { y: 120 }, { y: -80, ease: "none", scrollTrigger: { trigger: "#selected", start: "top bottom", end: "bottom top", scrub: true } });
     rev(".row", { y: 40, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#workList", start: "top 80%" } });
-    rev(".skills__card", { scale: .94, opacity: 0 }, { duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".skills", start: "top 85%" } });   // no y offset: the card is pinned by its centre
-    // sticky skills: the card holds while each discipline is dealt in turn
+    // sticky skills: the card swings in like a card in 3D, holds while each discipline is dealt in turn, then swings away
     ScrollTrigger.matchMedia({
       "(min-width: 900px)": () => {
         const fit = () => { skCard.style.zoom = ""; const h = skCard.offsetHeight; skCard.style.zoom = Math.min(1, (innerHeight - 40) / h).toFixed(3); };
         fit(); addEventListener("resize", fit);
+        const contentLen = () => innerHeight * .75 * N_SK, outLen = () => innerHeight * .9;
+        // the card's centre in the section, from layout sizes (immune to the card's own 3D transform)
+        const skSec = $(".skills");
+        const cardMid = () => parseFloat(getComputedStyle(skSec).paddingTop) + skCard.offsetHeight * (parseFloat(skCard.style.zoom) || 1) / 2;
+        const atCentre = () => `top+=${Math.round(cardMid() - innerHeight / 2)} top`;
+        gsap.set(".skills", { perspective: 2200 });
+        gsap.set(skCard, { transformOrigin: "50% 50%", force3D: true });
+        // intro: only centre-preserving transforms, so the pin (by the card's centre) stays exact
+        const intro = gsap.fromTo(skCard, { rotateX: 62, rotateY: -16, rotateZ: 4, scale: .8, opacity: .35 },
+          { rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1, opacity: 1, ease: "power2.out",
+            scrollTrigger: { trigger: skSec, start: () => `top+=${Math.round(cardMid() - innerHeight * 1.1)} top`, end: atCentre, scrub: .6, refreshPriority: -1 } });
         skST = ScrollTrigger.create({
-          trigger: skCard, start: "center center", end: () => "+=" + innerHeight * .75 * N_SK, pin: ".skills", pinSpacing: true, anticipatePin: 1,
+          trigger: skSec, start: atCentre, end: () => "+=" + (contentLen() + outLen()), pin: skSec, pinSpacing: true, anticipatePin: 1,
           refreshPriority: -1,   // measured after the submarine pin above it, which adds 7 screens of scroll
-          onUpdate: self => { const k = Math.min(N_SK - 1, Math.floor(self.progress * N_SK)); if (k !== sk) renderSkills(k, true); }
+          onUpdate: self => {
+            const d = self.scroll() - self.start, c = contentLen();
+            const k = Math.min(N_SK - 1, Math.max(0, Math.floor(d / c * N_SK))); if (k !== sk) renderSkills(k, true);
+            const o = Math.min(1, Math.max(0, (d - c) / outLen())), e = o * o * (3 - 2 * o);
+            if (o > 0 || skCard._out) { skCard._out = o > 0;
+              gsap.set(skCard, { rotateX: -62 * e, rotateY: 16 * e, rotateZ: -4 * e, scale: 1 - .2 * e, opacity: 1 - .7 * e }); }
+          }
         });
-        return () => { skST?.kill(); skST = null; removeEventListener("resize", fit); skCard.style.zoom = ""; };
-      }
+        return () => { skST?.kill(); skST = null; intro.scrollTrigger?.kill(); intro.kill(); removeEventListener("resize", fit); gsap.set(skCard, { clearProps: "all" }); skCard.style.zoom = ""; };
+      },
+      "(max-width: 899px)": () => { const t = rev(".skills__card", { y: 60, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".skills", start: "top 85%" } }); return () => t?.kill(); }
     });
     rev(".testi__photo", { scale: .6, opacity: 0 }, { duration: 1.3, ease: "back.out(1.6)", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
     rev(".testi__q--open", { x: -80, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
