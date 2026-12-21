@@ -21,8 +21,8 @@
 
   /* ============================ build ============================ */
   const list = $("#workList");
-  // home list: only the 5 most recent projects (by year; list order breaks ties) — the full set lives on portfolio.html
-  const RECENT = PROJECTS.map((p, i) => [p, i]).sort((a, b) => (+b[0].year || 0) - (+a[0].year || 0) || a[1] - b[1]).slice(0, 5);
+  // home list: the first 5 projects in the portfolio's own order — the full set lives on portfolio.html
+  const RECENT = PROJECTS.map((p, i) => [p, i]).slice(0, 5);
   list.insertAdjacentHTML("beforeend", RECENT.map(([p, i], k) => `
     <div class="row${k === 0 ? " is-active" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.short || p.title)}" data-cursor="Open">
       <div class="row__text"><h3 class="row__name">${esc(p.short || p.title)}</h3><p class="row__desc">${esc(oneLine(p.desc))}</p></div>
@@ -110,8 +110,9 @@
   rows.forEach((r, i) => {
     r.addEventListener("pointerenter", () => setRow(i));
     r.addEventListener("focus", () => setRow(i));
-    r.addEventListener("click", e => openHatch(i, e));
-    r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHatch(i, e); } });
+    const pi = +r.dataset.i;   // the project's own index, not the row's position
+    r.addEventListener("click", e => openHatch(pi, e));
+    r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHatch(pi, e); } });
   });
   addEventListener("resize", placeHl);
   document.fonts?.ready.then(placeHl);
