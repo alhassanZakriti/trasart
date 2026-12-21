@@ -519,3 +519,27 @@ body.is-loading .snd { opacity: 0; }
 .pl__eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
 .pl__eq i { width: 2px; height: 100%; background: currentColor; transform-origin: 50% 100%; animation: sndIdle .9s ease-in-out infinite alternate; }
 .pl__eq i:nth-child(2) { animation-delay: -.4s; } .pl__eq i:nth-child(3) { animation-delay: -.7s; } .pl__eq i:nth-child(4) { animation-delay: -.2s; }
+
+/* ---------------- skills: sticky deck (inspired by card-stack project sliders) ---------------- */
+.skills__card { transition: none; }
+.has-world .skills__card { background: rgba(0,79,255,.9); }
+.skills__card::after { display: none; }
+.skills__card::before { background: radial-gradient(circle, rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, transparent 70%); }
+.sk-stack { display: grid; }
+.sk-stack > * { grid-area: 1 / 1; }
+.sk-titles { overflow: hidden; padding-bottom: .4rem; margin-bottom: 3.5rem; }
+.skills__intro .sk-titles .h55 { margin: 0; }
+.sk-count { display: flex; align-items: flex-start; gap: .8rem; margin: 0 0 2.4rem; height: 2.3rem; overflow: hidden; font-family: var(--pop); font-size: 1.8rem; line-height: 2.3rem; font-weight: 600; letter-spacing: .12em; color: rgba(255,255,255,.75); }
+.sk-count__roll { display: flex; flex-direction: column; transition: transform .95s cubic-bezier(.87,0,.13,1); }
+.sk-count__roll span { display: block; height: 2.3rem; }
+.sk-deck { flex: 1; min-width: 0; align-self: stretch; perspective: 1600px; margin-right: 5rem; }
+.sk-panel { display: grid; gap: 1.1rem; align-content: center; padding: 2.4rem 0 2.4rem 1rem; border-radius: 4rem; background: rgba(0,10,60,.28); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 3rem 6rem rgba(0,0,30,.25); overflow: hidden; backface-visibility: hidden; will-change: transform; }
+.sk-panel .sg { padding-left: 2.6rem; }
+.sk-panel .sg__track span { background: rgba(255,255,255,.14); color: #fff; }
+.sk-panel .sg__track span:hover { background: #fff; color: var(--navy); }
+.skills .tabs__blob { background: rgba(255,255,255,.22); box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset; }
+.skills .circbtn { background: rgba(255,255,255,.2); }
+@media (max-width: 899px) {
+  .sk-deck { margin: 4rem 0 0; }
+  .sk-panel { padding: 2rem 0 2rem .4rem; border-radius: 3rem; }
+}

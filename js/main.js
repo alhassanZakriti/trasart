@@ -164,27 +164,62 @@
   });
 
   /* ============================ skills ============================ */
-  const tabs = $$(".tab"), blob = $("#tabBlob");
-  let sk = 0;
+  // A sticky card that changes colour per discipline while the page scrolls (desktop): the title rolls,
+  // the skill panel deals in from below like a card being flipped onto a deck.
+  const tabs = $$(".tab"), blob = $("#tabBlob"), skCard = $(".skills__card"), N_SK = SKILLS.length;
+  const SK_COL = ["rgba(0,79,255,.9)", "rgba(6,122,160,.92)", "rgba(74,47,214,.9)", "rgba(206,66,56,.9)"];   // design · coding · maths · video
+  let sk = 0, skBusy = null;
   const placeBlob = () => { const t = tabs[sk]; blob.style.width = t.offsetWidth + "px"; blob.style.transform = `translateX(${t.offsetLeft}px)`; };
-  function renderSkills(i, anim) {
-    sk = (i + SKILLS.length) % SKILLS.length; const s = SKILLS[sk];
-    tabs.forEach((t, k) => { t.classList.toggle("is-active", k === sk); t.setAttribute("aria-selected", k === sk); });
-    placeBlob();
-    const apply = () => {
-      $("#skillTitle").textContent = s.title; $("#skillText").textContent = s.text;
-      $("#skillGroups").innerHTML = s.groups.map(([h, items], gi) => {
-        const chips = items.map(x => `<span>${esc(x)}</span>`).join("");
+  {
+    const pad = n => String(n).padStart(2, "0");
+    $(".skills__body").innerHTML = `
+      <div class="skills__intro">
+        <p class="sk-count" aria-hidden="true"><span class="sk-count__roll">${SKILLS.map((_, i) => `<span>${pad(i + 1)}</span>`).join("")}</span><span class="sk-count__tot">/ ${pad(N_SK)}</span></p>
+        <div class="sk-stack sk-titles">${SKILLS.map((x, i) => `<h2 class="h55 sk-title" ${i ? 'aria-hidden="true"' : 'id="skillTitle"'}>${esc(x.title)}</h2>`).join("")}</div>
+        <div class="sk-stack sk-texts">${SKILLS.map(x => `<p class="sk-text">${esc(x.text)}</p>`).join("")}</div>
+      </div>
+      <div class="sk-stack sk-deck">${SKILLS.map((x, i) => `<div class="sk-panel" data-i="${i}">${x.groups.map(([h, items], gi) => {
+        const chips = items.map(c => `<span>${esc(c)}</span>`).join("");
         return `<div class="sg"><h4>${esc(h)}</h4><div class="sg__track" style="--dur:${26 + gi * 5}s;${gi % 2 ? "animation-direction:reverse" : ""}">${chips}<span class="sg__dup" aria-hidden="true">${chips}</span></div></div>`;
-      }).join("");
-      $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`; $("#skillCta").href = `portfolio.html?d=${s.tab.toLowerCase()}`;
-      if (anim && G) rev("#skillTitle, #skillText, .sg", { y: 24, opacity: 0 }, { duration: .7, ease: "expo.out", stagger: .05 });
-    };
-    if (anim && G) gsap.to("#skillTitle, #skillText, .sg", { y: -14, opacity: 0, duration: .22, stagger: .02, onComplete: () => { gsap.set("#skillTitle, #skillText", { clearProps: "all" }); apply(); } });
-    else apply();
+      }).join("")}</div>`).join("")}</div>`;
   }
-  tabs.forEach((t, k) => t.addEventListener("click", () => renderSkills(k, true)));
-  $$(".tabs .circbtn").forEach(b => b.addEventListener("click", () => renderSkills(sk + +b.dataset.dir, true)));
+  const skT = $$(".sk-title"), skP = $$(".sk-text"), skD = $$(".sk-panel"), skRoll = $(".sk-count__roll");
+  function skStatic(i) {   // no animation: show set i
+    skT.forEach((e, k) => { e.style.cssText = k === i ? "" : "visibility:hidden"; });
+    skP.forEach((e, k) => { e.style.cssText = k === i ? "" : "visibility:hidden"; });
+    skD.forEach((e, k) => { e.style.cssText = k === i ? "" : "visibility:hidden"; });
+    skCard.style.backgroundColor = SK_COL[i];
+  }
+  function renderSkills(i, anim) {
+    const prev = sk; sk = (i + N_SK) % N_SK; const s = SKILLS[sk];
+    tabs.forEach((t, k) => { t.classList.toggle("is-active", k === sk); t.setAttribute("aria-selected", k === sk); });
+    placeBlob(); skRoll.style.transform = `translateY(${-sk * 100 / N_SK}%)`;
+    $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`; $("#skillCta").href = `portfolio.html?d=${s.tab.toLowerCase()}`;
+    skT.forEach((e, k) => { e.id = k === sk ? "skillTitle" : ""; e.toggleAttribute("aria-hidden", k !== sk); });
+    if (!anim || !G || reduce || prev === sk) { skStatic(sk); return; }
+    const dir = sk > prev ? 1 : -1, D = .95, E = "expo.inOut";
+    skBusy?.progress(1); skStatic(prev); [skT[sk], skP[sk], skD[sk]].forEach(e => e.style.visibility = "");
+    skBusy = gsap.timeline({ defaults: { duration: D, ease: E }, onComplete: () => { skStatic(sk); skBusy = null; } })
+      .to(skCard, { backgroundColor: SK_COL[sk], ease: "power2.inOut" }, 0)
+      // title and text roll inside their masks
+      .fromTo(skT[prev], { yPercent: 0, opacity: 1 }, { yPercent: -105 * dir, opacity: 0 }, 0)
+      .fromTo(skT[sk], { yPercent: 105 * dir, opacity: 0 }, { yPercent: 0, opacity: 1 }, .08)
+      .fromTo(skP[prev], { y: 0, opacity: 1, filter: "blur(0px)" }, { y: -30 * dir, opacity: 0, filter: "blur(6px)", duration: D * .6 }, 0)
+      .fromTo(skP[sk], { y: 40 * dir, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: D * .8 }, .25)
+      // the deck: the old panel sinks back, the new one flips up into place on top of it
+      .fromTo(skD[prev], { yPercent: 0, scale: 1, rotateX: 0, opacity: 1 }, { yPercent: -6 * dir, scale: .9, rotateX: 8 * dir, opacity: 0, transformPerspective: 1600 }, 0)
+      .fromTo(skD[sk], { yPercent: 110 * dir, rotateX: -38 * dir, scale: 1, opacity: 1, transformPerspective: 1600, transformOrigin: dir > 0 ? "50% 100%" : "50% 0%" },
+                       { yPercent: 0, rotateX: 0, opacity: 1 }, .04);
+  }
+  // tabs / arrows: on desktop they scroll the pinned section to that discipline; elsewhere they switch directly
+  let skST = null;
+  const skGo = k => {
+    k = (k + N_SK) % N_SK;
+    if (skST && lenis) { const y = skST.start + (skST.end - skST.start) * (k + .5) / N_SK; lenis.scrollTo(y, { duration: 1.1 }); }
+    else renderSkills(k, true);
+  };
+  tabs.forEach((t, k) => t.addEventListener("click", () => skGo(k)));
+  $$(".tabs .circbtn").forEach(b => b.addEventListener("click", () => skGo(sk + +b.dataset.dir)));
   renderSkills(0, false);
   addEventListener("resize", placeBlob); document.fonts?.ready.then(placeBlob);
 
@@ -303,7 +338,19 @@
     }
     gsap.fromTo("#diver", { y: 120 }, { y: -80, ease: "none", scrollTrigger: { trigger: "#selected", start: "top bottom", end: "bottom top", scrub: true } });
     rev(".row", { y: 40, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#workList", start: "top 80%" } });
-    rev(".skills__card", { y: 120, scale: .96, opacity: 0 }, { duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".skills", start: "top 85%" } });
+    rev(".skills__card", { scale: .94, opacity: 0 }, { duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".skills", start: "top 85%" } });   // no y offset: the card is pinned by its centre
+    // sticky skills: the card holds while each discipline is dealt in turn
+    ScrollTrigger.matchMedia({
+      "(min-width: 900px)": () => {
+        const fit = () => { skCard.style.zoom = ""; const h = skCard.offsetHeight; skCard.style.zoom = Math.min(1, (innerHeight - 40) / h).toFixed(3); };
+        fit(); addEventListener("resize", fit);
+        skST = ScrollTrigger.create({
+          trigger: skCard, start: "center center", end: () => "+=" + innerHeight * .75 * N_SK, pin: ".skills", pinSpacing: true, anticipatePin: 1,
+          onUpdate: self => { const k = Math.min(N_SK - 1, Math.floor(self.progress * N_SK)); if (k !== sk) renderSkills(k, true); }
+        });
+        return () => { skST?.kill(); skST = null; removeEventListener("resize", fit); skCard.style.zoom = ""; };
+      }
+    });
     rev(".testi__photo", { scale: .6, opacity: 0 }, { duration: 1.3, ease: "back.out(1.6)", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
     rev(".testi__q--open", { x: -80, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 80%" } });
     rev(".testi__q--close", { x: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".testi__stage", start: "top 70%" } });
