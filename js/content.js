@@ -152,7 +152,7 @@ window.TRASART_CONTENT = (() => {
   // newest first. The text of each article is in tools/articles.mjs; run  node tools/build-seo.mjs  after a change
   const POSTS = [
     { slug: "brandisly-the-agency-i-started-at-18", url: "brandisly-the-agency-i-started-at-18.html", cat: "Story", date: "2026-12-25", read: 3, cover: "assets/blog/brandisly/brandisly-cover.jpg",
-      title: "The agency I started at 18", excerpt: "Seven people, one coffee shop and a pandemic: how we built Brandisly, what we made, and why it didn’t last." },
+      title: "The agency I started at 18", excerpt: "Seven students, one coffee shop and a pandemic: how we built Brandisly, what we made, and why it didn’t last." },
     { slug: "building-tabla-restaurant-booking-platform", url: "building-tabla-restaurant-booking-platform.html", cat: "Product", date: "2026-12-25", read: 3, cover: "assets/blog/tabla/tabla-cover.jpg",
       title: "Building Tabla", excerpt: "From notebooks and WhatsApp messages to a booking platform used every day by 15 restaurant groups in Morocco." },
     { slug: "the-story-behind-trasart", url: "the-story-behind-trasart.html", cat: "Story", date: "2026-12-25", read: 3, cover: "assets/blog/trasart-name/trasart-cover.jpg",

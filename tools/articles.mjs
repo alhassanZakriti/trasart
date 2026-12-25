@@ -65,12 +65,12 @@ export const ARTICLES = { "the-story-behind-trasart": {
     "The screens, the brand and the videos are all in <a href=\"work-tabla.html\">the Tabla case study</a>. If you are building a product of your own, see <a href=\"ui-ux-product-design.html\">how I work on UI/UX</a>, or <a href=\"contact.html\">write to me</a>."] },
 "brandisly-the-agency-i-started-at-18": {
   title: "Brandisly: the Creative Agency I Started at 18",
-  desc: "Seven people, one coffee shop and a pandemic: how we built the creative agency Brandisly in Morocco, what we made, and why it didn’t last. By Al Hassan Zakriti.",
+  desc: "Seven students, one coffee shop and a pandemic: how we built the creative agency Brandisly in Morocco, what we made, and why it didn’t last. By Al Hassan Zakriti.",
   keywords: "Brandisly, INNUNIK, creative agency Morocco, student startup, branding, Amazigh music videos, startup failure lessons",
   lead: "I started a creative agency with my friends in my first year at university. It taught me more than it paid me. This is the honest version.",
   body: [
     { h: "A phone call and a coffee shop" },
-    "One day a friend called and told me to come to the coffee shop. I went, and that is how it started: seven of us around a table in a small café, with dreams bigger than our possibilities.",
+    "One day a friend called and told me to come to the coffee shop. I went, and that is how it started: seven students around a table in a small café, with dreams bigger than our possibilities.",
     "I was 18, in my first year at university. None of us had a job. We talked about everything that day, and then we started working on it every day, because we wanted to see results. We called it Brandisly.",
     { h: "Two months later, the world closed" },
     "We had been at it for only two months when Covid arrived. It seemed like the end.",
@@ -93,6 +93,6 @@ export const ARTICLES = { "the-story-behind-trasart": {
     "Then came the miscommunication, and little by little we lost hope. Each of us went to a different city to try to earn some money. Circumstances didn’t help. There was no big ending. It just became quiet.",
     { h: "So, did it fail?" },
     "As a business, yes. I won’t dress it up.",
-    "But seven people with no jobs and no experience built a team, kept it alive through a pandemic, and made things that people still listen to and look at. I learned to design for someone other than myself, to animate, to present an idea and to hear no.",
+    "But seven students with no jobs and no experience built a team, kept it alive through a pandemic, and made things that people still listen to and look at. I learned to design for someone other than myself, to animate, to present an idea and to hear no.",
     "I took all of that with me into the next thing, <a href=\"building-tabla-restaurant-booking-platform.html\">Tabla</a>. It is a product for restaurants, so in a way I went back to knocking on the same doors.",
     "If you are 18 and someone calls you from a coffee shop, go."] } };
