@@ -356,3 +356,6 @@ a.pcard { display: block; color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dg, .dg * { transition: none !important; } }
 @media print { .dg { display: none; } }
+/* project overview: normal sentence case in the light text font, easier to read than the headline style */
+#csOverview { max-width: 100rem; font-family: var(--body); font-stretch: normal; font-weight: 400; text-transform: none; letter-spacing: -.015em; font-size: 2.6rem; line-height: 1.5; color: rgba(255,255,255,.9); }
+@media (max-width: 899px) { #csOverview { font-size: 2.5rem; } }
