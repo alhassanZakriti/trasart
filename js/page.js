@@ -24,7 +24,7 @@
   /* ---------------- split headings ---------------- */
   const splitText = root => $$(".split", root).forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", el.textContent.trim());
+    el.setAttribute("aria-label", el.textContent.trim()); if (el.tagName === "P") el.setAttribute("role", "group");
     el.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="m"><span class="c">${esc(c)}</span></span>`).join("")}</span>`).join(" ");
   });
   splitText(document);
@@ -364,7 +364,7 @@
       $("#svc").innerHTML = C.SERVICES.map(s => `
         <article class="svc__item glass">
           <span class="svc__n">${esc(s.n)}</span>
-          <div><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><p class="svc__for">${esc(s.for)}</p></div>
+          <div><h3><a href="${s.url}" data-cursor="Open">${esc(s.title)}</a></h3><p>${esc(s.lead)}</p><p class="svc__for">${esc(s.for)}</p><a class="svc__more" href="${s.url}">More about ${esc(s.title.toLowerCase())} →</a></div>
           <div class="svc__chips">${s.items.map(x => `<span>${esc(x)}</span>`).join("")}</div>
         </article>`).join("");
       $("#steps").innerHTML = C.PROCESS.map(([t, d], i) => `<div class="step"><span class="step__dot">${i + 1}</span><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join("");
@@ -373,6 +373,16 @@
         gsap.to(".process__line i", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".process__track", start: "top 80%", end: "bottom 50%", scrub: true } });
         rev(".step", { y: 40, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: ".process__track", start: "top 80%" } });
       }
+    },
+
+    // one page per service + the French page: the text is already in the HTML (tools/build-seo.mjs), only the motion is added here
+    service() {
+      if (!G) return;
+      rev(".svc__item", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: ".svc", start: "top 85%" } });
+      $$(".pcard").forEach(el => rev(el, { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
+      gsap.to(".process__line i", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".process__track", start: "top 80%", end: "bottom 50%", scrub: true } });
+      rev(".step", { y: 40, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: ".process__track", start: "top 80%" } });
+      rev(".cs-card", { y: 60, opacity: 0 }, { duration: 1.1, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: ".faq", start: "top 85%" } });
     },
 
     blog() {

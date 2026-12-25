@@ -111,13 +111,13 @@ window.TRASART_CONTENT = (() => {
 
   /* ---------- Services page (built from the Figma skill sets + the form's service chips) ---------- */
   const SERVICES = [
-    { n: "01", title: "Web design", lead: "Websites and web apps designed end to end — from research and flows to a polished, high-standard UI.",
+    { n: "01", title: "Web design", url: "web-design-development.html", lead: "Websites and web apps designed end to end — from research and flows to a polished, high-standard UI.",
       items: DESIGN_GROUPS[1][1], for: "Brands that need a site that is clear, usable and memorable." },
-    { n: "02", title: "Branding", lead: "Visual identities built from the ground up: strategy, naming and voice, logo, colour and type systems, guidelines.",
+    { n: "02", title: "Branding", url: "branding-logo-design.html", lead: "Visual identities built from the ground up: strategy, naming and voice, logo, colour and type systems, guidelines.",
       items: DESIGN_GROUPS[2][1], for: "New ventures and rebrands that need a coherent identity." },
-    { n: "03", title: "Product design", lead: "Digital products for web and mobile, shaped with structure and analytical thinking, then built in clean code.",
+    { n: "03", title: "Product design", url: "ui-ux-product-design.html", lead: "Digital products for web and mobile, shaped with structure and analytical thinking, then built in clean code.",
       items: ["Information architecture", "Interaction design", "Prototyping", "Design systems", "Front-end development", "Usability testing"], for: "Teams turning a complex problem into a clear product." },
-    { n: "04", title: "Motion & video", lead: "Motion graphics that give ideas rhythm and emotion — from storyboard to final composite.",
+    { n: "04", title: "Motion & video", url: "motion-graphics-explainer-videos.html", lead: "Motion graphics that give ideas rhythm and emotion — from storyboard to final composite.",
       items: DESIGN_GROUPS[0][1], for: "Launches, explainers and brand moments that need movement." }
   ];
   // Draft process copy — edit to match how you actually work.

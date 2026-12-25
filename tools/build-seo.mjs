@@ -1,9 +1,11 @@
 /* Writes everything search engines need, from js/content.js. Run after editing content:  node tools/build-seo.mjs
      - work-<slug>.html   one real page per case study (from the project.html template)
      - portfolio / services / about / home: the text that JavaScript would add, already in the HTML
+     - one page per service and the French page (text in tools/service-pages.mjs)
      - titles, descriptions, canonical links, structured data (JSON-LD), sitemap.xml, robots.txt
    No dependencies. Safe to run again and again. */
-import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
+import { SERVICE_PAGES, FRENCH } from "./service-pages.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), SITE = "https://www.trasart.ink";
 const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8"), wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const box = { window: {} }; vm.runInNewContext(rd("js/content.js"), box); const C = box.window.TRASART_CONTENT, P = C.PROJECTS;
@@ -81,8 +83,8 @@ page("portfolio.html", { url: "portfolio.html", title: "Portfolio: UI/UX, Brandi
   s => fill(s, "pgrid", P.map(p => `<a class="pcard has-cs" href="${p.cs ? wurl(p) : "portfolio.html"}"><div class="pcard__media"><img src="${esc(p.cover)}" alt="${esc(`${p.title} — ${p.type}`)}" loading="lazy"></div><div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p>${esc(p.type)}</p></div></a>`).join("\n")));
 page("services.html", { url: "services.html", title: "Web Design, Branding, Product Design & Motion Services | TRASART",
   desc: "Web design, branding, product design and motion graphics by Al Hassan Zakriti (TRASART): from research and strategy to polished interfaces, clean code and animation.",
-  ld: [...C.SERVICES.map(v => ({ "@type": "Service", name: v.title, description: v.lead, serviceType: v.title, provider: { "@id": ME["@id"] } })), { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url }, crumbs(["Home", ""], ["Services", "services.html"])] },
-  s => fill(fill(s, "svc", C.SERVICES.map(v => `<article class="svc__item glass"><div><h3>${esc(v.title)}</h3><p>${esc(v.lead)}</p><p class="svc__for">${esc(v.for)}</p></div><div class="svc__chips">${v.items.map(x => `<span>${esc(x)}</span>`).join(" ")}</div></article>`).join("\n")),
+  ld: [...C.SERVICES.map(v => ({ "@type": "Service", name: v.title, description: v.lead, serviceType: v.title, url: `${SITE}/${v.url}`, provider: { "@id": ME["@id"] } })), { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url }, crumbs(["Home", ""], ["Services", "services.html"])] },
+  s => fill(fill(s, "svc", C.SERVICES.map(v => `<article class="svc__item glass"><div><h3><a href="${v.url}">${esc(v.title)}</a></h3><p>${esc(v.lead)}</p><p class="svc__for">${esc(v.for)}</p><a class="svc__more" href="${v.url}">More about ${esc(v.title.toLowerCase())} →</a></div><div class="svc__chips">${v.items.map(x => `<span>${esc(x)}</span>`).join(" ")}</div></article>`).join("\n")),
     "steps", C.PROCESS.map(([t, d]) => `<div class="step"><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join("")));
 page("about.html", { url: "about.html", title: "About Al Hassan Zakriti — Mathematics, Design, Motion & Code",
   desc: "Al Hassan Zakriti is a multidisciplinary creator from Morocco. A mathematics background, design, motion graphics and code, brought together under the name TRASART.",
@@ -98,9 +100,63 @@ page("resume.html", { url: "resume.html", title: "Resume — Al Hassan Zakriti, 
 const realBlog = C.POSTS.some(p => !p.placeholder);
 page("blog.html", { url: "blog.html", title: "Blog — Al Hassan Zakriti | TRASART", desc: "Notes by Al Hassan Zakriti (TRASART) on design, motion, maths and code.", robots: realBlog ? "" : "noindex, follow" });
 
+/* ---- one page per service + French ---- */
+const alt = [["en", "services.html"], ["fr", FRENCH.url], ["x-default", "services.html"]].map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${u}" />\n`).join("");
+const setAlt = s => s.replace(/<link rel="alternate" hreflang=[^>]*>\n/g, "").replace("<!--/seo-head-->\n", () => "<!--/seo-head-->\n" + alt);
+wr("services.html", setAlt(rd("services.html")));
+const frame = rd("services.html").replace(/<link rel="alternate" hreflang=[^>]*>\n/g, "").replace(/<meta name="claude:search"[^>]*>\n/, "");
+const btn = (href, txt, cls = "btn--sm") => `<a href="${href}" class="btn ${cls} magnetic"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">${txt}</span></span><span class="btn__dot"></span></a>`;
+const item = (n, h, lead, who, chips) => `<article class="svc__item glass"><span class="svc__n" aria-hidden="true">${n}</span><div><h2>${esc(h)}</h2><p>${esc(lead)}</p><p class="svc__for">${esc(who)}</p></div><div class="svc__chips">${chips.map(x => `<span>${esc(x)}</span>`).join(" ")}</div></article>`;
+for (const v of [...SERVICE_PAGES, FRENCH]) {
+  const fr = v.lang === "fr", S = C.SERVICES[v.svc], t = fr
+    ? { work: "Des projets réels", h: "Projets choisis", flow: "Comment se passe un projet", proc: "Le processus", ask: "Questions fréquentes", faq: "Avant de commencer", cta: "Construisons quelque chose ensemble", ctaP: "Un simple bonjour suffit pour parler de vos objectifs et de vos besoins.", go: "Démarrer un projet", band: "Écrivez-moi" }
+    : { work: "Real projects", h: "Selected work", flow: "How a project flows", proc: "The process", ask: "Good to know", faq: "Before we start", cta: "Let’s build something cool together", ctaP: "Let's start with a quick hello to discuss your project goals, needs, and challenges.", go: "Start a project" };
+  const picks = v.work.map(k => { const p = cases.find(x => x.slug === k); if (!p) throw new Error("no case study: " + k); return p; });
+  const others = fr ? "" : `<p class="svc-others">Other services: ${C.SERVICES.filter(x => x !== S).map(x => `<a href="${x.url}">${esc(x.title)}</a>`).join(" ")}</p>`;
+  const main = `<main class="page">
+  <section class="phero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="services.html"${fr ? ' hreflang="en" lang="en"' : ""}>${fr ? "English" : "Services"}</a><span>/</span><span>${esc(v.crumb)}</span></p>
+    <h1 class="phero__title split">${esc(v.h1)}</h1>
+    <p class="phero__sub">${esc(v.sub)}</p>
+    ${btn("contact.html", t.go)}
+  </section>
+  <section class="wrap">
+    <div class="cs-overview glass svc-lead"><p class="story__lead">${esc(v.lead)}</p><div class="story__body">${v.text.map(x => `<p>${esc(x)}</p>`).join("")}</div></div>
+    <div class="svc">${fr ? v.services.map((x, i) => item("0" + (i + 1), ...x)).join("\n") : item(S.n, "What it covers", S.lead, S.for, S.items)}</div>
+    <p class="kicker">${t.work}</p>
+    <h2 class="h55 split">${t.h}</h2>
+    <div class="pgrid pgrid--svc">${picks.map(p => `<a class="pcard has-cs" href="${wurl(p)}"><div class="pcard__media"><img src="${esc(p.cover)}" alt="${esc(`${p.title} — ${p.type}`)}" loading="lazy"></div><div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p${fr ? ' lang="en"' : ""}>${esc(p.type)}</p></div></a>`).join("\n")}</div>
+    <div class="process">
+      <p class="kicker">${t.flow}</p>
+      <h2 class="h55 split">${t.proc}</h2>
+      <div class="process__track"><div class="process__line"><i></i></div>${(v.process || C.PROCESS).map(([a, b], i) => `<div class="step"><span class="step__dot">${i + 1}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("")}</div>
+    </div>
+    <div class="faq">
+      <p class="kicker">${t.ask}</p>
+      <h2 class="h55 split">${t.faq}</h2>
+      <div class="cs-cards">${v.faq.map(([q, a]) => `<article class="cs-card glass"><h3>${esc(q)}</h3><p>${esc(a)}</p></article>`).join("")}</div>
+      ${others}
+    </div>
+  </section>
+  <section class="cta-band"><div class="cta-band__inner glass"><div><h2 class="split">${t.cta}</h2><p>${t.ctaP}</p></div>${btn("contact.html", t.band || t.go, "btn--hero")}</div></section>
+</main>`;
+  let s = head(frame, { title: v.title, desc: v.desc, url: v.url, ld: [
+    ...(fr ? [{ "@type": "WebPage", "@id": `${SITE}/${v.url}`, url: `${SITE}/${v.url}`, name: v.title, description: v.desc, inLanguage: "fr", about: { "@id": ME["@id"] }, isPartOf: { "@id": WEB["@id"] } }]
+      : [{ "@type": "Service", "@id": `${SITE}/${v.url}#service`, name: v.h1, serviceType: S.title, description: v.desc, url: `${SITE}/${v.url}`, provider: { "@id": ME["@id"] } }]),
+    { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url, jobTitle: ME.jobTitle, sameAs: ME.sameAs },
+    fr ? crumbs(["TRASART", ""], [v.h1, v.url]) : crumbs(["Home", ""], ["Services", "services.html"], [v.h1, v.url])] });
+  s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="service"');
+  if (fr) s = s.replace(/<main[\s\S]*<\/main>/, m => m.replace(/ ([?:;!])(?=[\s<])/g, "\u00a0$1"));
+  if (fr) s = setAlt(s).replace('<html lang="en">', '<html lang="fr">').replace('<meta property="og:type"', '<meta property="og:locale" content="fr_FR" />\n<meta property="og:type"');
+  wr(v.url, s);
+}
+
 /* ---- sitemap + robots ---- */
-const today = new Date().toISOString().slice(0, 10), pages = ["", "portfolio.html", "services.html", "about.html", "contact.html", "resume.html", ...(realBlog ? ["blog.html"] : [])];
-const entry = (u, imgs = []) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod>${imgs.map(i => `<image:image><image:loc>${esc(encodeURI(abs(i)))}</image:loc></image:image>`).join("")}</url>`;
+const today = new Date().toISOString().slice(0, 10), pages = ["", "portfolio.html", "services.html", ...SERVICE_PAGES.map(v => v.url), FRENCH.url, "about.html", "contact.html", "resume.html", ...(realBlog ? ["blog.html"] : [])];
+// the real date each page last changed (Google ignores dates that are always "today")
+const git = (...a) => { try { return execFileSync("git", ["-C", ROOT, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
+const dirty = git("status", "--porcelain"), mod = u => { const f = u || "index.html"; return dirty.includes(f) ? today : git("log", "-1", "--format=%cs", "--", f) || today; };
+const entry = (u, imgs = []) => `  <url><loc>${SITE}/${u}</loc><lastmod>${mod(u)}</lastmod>${imgs.map(i => `<image:image><image:loc>${esc(encodeURI(abs(i)))}</image:loc></image:image>`).join("")}</url>`;
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[...pages.map(u => entry(u)), ...cases.map(p => entry(wurl(p), [p.cover, ...(p.gallery || []).filter(g => g !== p.cover && !/\.mp4$/i.test(g))]))].join("\n")}\n</urlset>\n`);
 wr("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${cases.length} case studies, ${pages.length + cases.length} pages in the sitemap, blog ${realBlog ? "indexed" : "kept out (placeholders)"}`);

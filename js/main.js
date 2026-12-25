@@ -41,7 +41,7 @@
 
   function splitChars(el) {
     const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", el.textContent.trim());
+    el.setAttribute("aria-label", el.textContent.trim()); if (el.tagName === "P") el.setAttribute("role", "group");
     el.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="m"><span class="c">${esc(c)}</span></span>`).join("")}</span>`).join(" ");
   }
   $$(".split").forEach(splitChars);
