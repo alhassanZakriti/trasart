@@ -469,6 +469,14 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .menu__go { width: 4rem; height: 4rem; opacity: 1; transform: none; }
   .menu__cta { font-size: 2.4rem; }
 }
+/* seven links have to fit whatever the window height, so sizes also follow the height */
+@media (min-width: 900px) {
+  .menu__inner { padding-top: min(16rem, 19vh); padding-bottom: min(6rem, 6vh); }
+  .menu__link { padding: min(1.4rem, 1vh) 0; }
+  .menu__t { font-size: min(clamp(4.2rem, 6.4vw, 9.6rem), 7.4vh); }
+  .menu__n { padding-top: min(1.6rem, 1vh); }
+  .menu__go { width: min(5.2rem, 6vh); height: min(5.2rem, 6vh); }
+}
 @media (prefers-reduced-motion: reduce) { .menu, .menu.is-open, .menu__link, .menu__foot { transition: none !important; } .menu__ray { animation: none; } }
 
 /* service chips grouped by discipline (contact forms) */

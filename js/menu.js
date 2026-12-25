@@ -3,12 +3,15 @@
   const nav = document.getElementById("nav"), old = nav && nav.querySelector(".navpill--work");
   if (!nav || !old) return;
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
-  const here = page === "" ? "index" : page;
+  // articles belong to Blog, service pages to Services, case studies to Work
+  const section = { article: "blog", service: "services", project: "portfolio" }[document.body.dataset.page];
+  const here = section || page;
   const ITEMS = [
     ["index", "Home", here === "index" ? "#top" : "index.html", "The dive"],
     ["portfolio", "Work", "portfolio.html", "All projects"],
     ["services", "Services", "services.html", "What I do"],
     ["about", "About", "about.html", "Who I am"],
+    ["blog", "Blog", "blog.html", "Notes from the deep"],
     ["contact", "Contact", "contact.html", "Start a project"],
     ["resume", "Resume", "resume.html", "Curriculum vitae"]
   ];
@@ -28,7 +31,7 @@
     <div class="menu__bg" aria-hidden="true"><span class="menu__ray"></span><span class="menu__ray menu__ray--2"></span></div>
     <nav class="menu__inner" aria-label="Main">
       <ol class="menu__list">
-        ${ITEMS.map(([k, label, href, sub], i) => `<li style="--i:${i}"><a class="menu__link${k === here ? " is-current" : ""}" href="${href}"${k === here ? ' aria-current="page"' : ""} data-cursor="${label}">
+        ${ITEMS.map(([k, label, href, sub], i) => `<li style="--i:${i}"><a class="menu__link${k === here ? " is-current" : ""}" href="${href}"${k === here ? ` aria-current="${section ? "true" : "page"}"` : ""} data-cursor="${label}">
           <span class="menu__n">0${i + 1}</span><span class="menu__t">${label}</span><span class="menu__s">${sub}</span><span class="menu__go">${arrow}</span></a></li>`).join("")}
       </ol>
       <div class="menu__foot">
