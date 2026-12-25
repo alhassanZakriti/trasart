@@ -17,8 +17,8 @@ const clip = (s, n = 158) => { s = s.replace(/\s+/g, " ").trim(); if (s.length <
 /* ---- people and site ---- */
 const ME = { "@type": "Person", "@id": `${SITE}/#person`, name: "Al Hassan Zakriti", alternateName: ["Alhassan Zakriti", "TRASART", "ⵃⴰⵙⴰⵏ"],
   url: `${SITE}/`, image: `${SITE}/assets/portrait-2026.png`, jobTitle: "Designer, full-stack developer and motion artist",
-  description: "Multidisciplinary creator from Morocco working across UI/UX and product design, branding, web development, motion graphics and applied mathematics.",
-  address: { "@type": "PostalAddress", addressCountry: "MA" }, alumniOf: { "@type": "CollegeOrUniversity", name: "FST Mohammedia" },
+  description: "Multidisciplinary creator based in Tangier, Morocco, working across UI/UX and product design, branding, web development, motion graphics and applied mathematics.",
+  address: { "@type": "PostalAddress", addressLocality: "Tangier", addressCountry: "MA" }, alumniOf: { "@type": "CollegeOrUniversity", name: "FST Mohammedia" },
   knowsAbout: ["UI/UX design", "Product design", "Branding", "Web development", "React", "Next.js", "Django", "Motion graphics", "Applied mathematics"],
   knowsLanguage: ["en", "ar", "fr"],
   sameAs: ["https://www.linkedin.com/in/alhassan-zakriti", "https://github.com/alhassanZakriti", "https://www.instagram.com/alhassan_zakriti/"] };
@@ -72,8 +72,8 @@ cases.forEach((p, k) => {
 
 /* ---- the other pages ---- */
 const page = (f, meta, edit = s => s) => wr(f, edit(head(rd(f), meta)));
-page("index.html", { url: "", title: "Al Hassan Zakriti — Designer & Developer in Morocco | TRASART",
-  desc: "TRASART is the portfolio of Al Hassan Zakriti, a designer, full-stack developer and motion artist in Morocco: UI/UX, branding, websites, animation and maths.", ld: [ME, WEB] },
+page("index.html", { url: "", title: "Al Hassan Zakriti — Designer & Developer in Tangier, Morocco",
+  desc: "TRASART is the portfolio of Al Hassan Zakriti, a designer, full-stack developer and motion artist in Tangier, Morocco. UI/UX, branding, websites and animation.", ld: [ME, WEB] },
   s => fill(fill(fill(s, "subFallback", cases.map(p => `<a class="fcard" href="${wurl(p)}"><span class="fcard__meta"><strong>${esc(p.title)}</strong> <span>${esc(p.type)}</span></span></a>`).join("\n")),
     "skillText", esc(C.SKILLS[0].text)), "skillGroups", C.SKILLS.map(k => `<h3>${esc(k.title)}</h3><p>${esc(k.text)}</p>${k.groups.map(([h, it]) => `<h4>${esc(h)}</h4><p>${it.map(esc).join(", ")}</p>`).join("")}`).join("\n")));
 page("portfolio.html", { url: "portfolio.html", title: "Portfolio: UI/UX, Branding, Web & Motion — Al Hassan Zakriti",
@@ -87,14 +87,14 @@ page("services.html", { url: "services.html", title: "Web Design, Branding, Prod
   s => fill(fill(s, "svc", C.SERVICES.map(v => `<article class="svc__item glass"><div><h3><a href="${v.url}">${esc(v.title)}</a></h3><p>${esc(v.lead)}</p><p class="svc__for">${esc(v.for)}</p><a class="svc__more" href="${v.url}">More about ${esc(v.title.toLowerCase())} →</a></div><div class="svc__chips">${v.items.map(x => `<span>${esc(x)}</span>`).join(" ")}</div></article>`).join("\n")),
     "steps", C.PROCESS.map(([t, d]) => `<div class="step"><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join("")));
 page("about.html", { url: "about.html", title: "About Al Hassan Zakriti — Mathematics, Design, Motion & Code",
-  desc: "Al Hassan Zakriti is a multidisciplinary creator from Morocco. A mathematics background, design, motion graphics and code, brought together under the name TRASART.",
+  desc: "Al Hassan Zakriti is a multidisciplinary creator based in Tangier, Morocco. A mathematics background, design, motion graphics and code, brought together under the name TRASART.",
   ld: [{ "@type": "ProfilePage", url: `${SITE}/about.html`, mainEntity: ME }, crumbs(["Home", ""], ["About", "about.html"])] },
   s => fill(fill(fill(s, "storyLead", esc(C.ABOUT.lead)), "storyBody", C.ABOUT.body.map(x => `<p>${esc(x)}</p>`).join("")), "roles", C.ABOUT.roles.map(([t, d]) => `<div class="row"><h3 class="row__name">${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")));
 page("contact.html", { url: "contact.html", title: "Contact Al Hassan Zakriti — Start a Project | TRASART",
-  desc: "Start a project with Al Hassan Zakriti (TRASART): web and product design, branding, development, motion graphics or mathematical modelling. Send a message.",
+  desc: "Start a project with Al Hassan Zakriti (TRASART), in Tangier, Morocco: web and product design, branding, development, motion graphics or mathematical modelling. Send a message.",
   ld: [{ "@type": "ContactPage", url: `${SITE}/contact.html`, about: { "@id": ME["@id"] } }, { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url }, crumbs(["Home", ""], ["Contact", "contact.html"])] });
 page("resume.html", { url: "resume.html", title: "Resume — Al Hassan Zakriti, Full-Stack Software Engineer",
-  desc: "Resume of Al Hassan Zakriti, full-stack software engineer in Morocco: React, Next.js and Django, with an engineering degree in Mathematics and Computer Science.",
+  desc: "Resume of Al Hassan Zakriti, full-stack software engineer in Tangier, Morocco: React, Next.js and Django, with an engineering degree in Mathematics and Computer Science.",
   ld: [{ "@type": "ProfilePage", url: `${SITE}/resume.html`, mainEntity: { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url } }, crumbs(["Home", ""], ["Resume", "resume.html"])] });
 // placeholder articles stay out of search until real ones are written
 const realBlog = C.POSTS.some(p => !p.placeholder);
