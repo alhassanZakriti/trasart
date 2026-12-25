@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Analysis — PCA &amp; Correspondence Analysis: Statistics — Al Hassan Zakriti</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/work-data-analysis.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://www.trasart.ink/work-data-analysis.html#work","name":"Data Analysis — PCA & Correspondence Analysis","headline":"Data Analysis — PCA & Correspondence Analysis — Statistics · Excel & R","description":"Two data-analysis studies from my engineering degree (Mathematics & Computer Science). The first is a Principal Component Analysis of students' grades, worked by hand in Excel and in R. The second is a Correspondence Analysis of leisure activities by age group.","url":"https://www.trasart.ink/work-data-analysis.html","inLanguage":"en","image":["https://www.trasart.ink/assets/projects/data-analysis/cover.jpg","https://www.trasart.ink/assets/projects/data-analysis/01.jpg","https://www.trasart.ink/assets/projects/data-analysis/02.jpg","https://www.trasart.ink/assets/projects/data-analysis/03.jpg"],"genre":"Statistics · Excel & R","keywords":"R, FactoMineR, factoextra, Excel, PCA, Correspondence analysis","dateCreated":"2024","author":{"@id":"https://www.trasart.ink/#person"},"creator":{"@id":"https://www.trasart.ink/#person"},"isPartOf":{"@id":"https://www.trasart.ink/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.trasart.ink/portfolio.html"},{"@type":"ListItem","position":3,"name":"Data Analysis — PCA & Correspondence Analysis","item":"https://www.trasart.ink/work-data-analysis.html"}]},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/"}]}</script>
+<!--/seo-head-->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="Data Analysis — PCA &amp; Correspondence Analysis: Statistics — Al Hassan Zakriti" />
+<meta property="og:description" content="Two data-analysis studies from my engineering degree (Mathematics &amp; Computer Science). The first is a Principal Component Analysis of students' grades…" />
+<meta property="og:url" content="https://www.trasart.ink/work-data-analysis.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/projects/data-analysis/cover.jpg" />
+<meta property="og:image:alt" content="Data Analysis — PCA &amp; Correspondence Analysis — Statistics · Excel &amp; R" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Data Analysis — PCA &amp; Correspondence Analysis: Statistics — Al Hassan Zakriti" />
+<meta name="twitter:description" content="Two data-analysis studies from my engineering degree (Mathematics &amp; Computer Science). The first is a Principal Component Analysis of students' grades…" />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/projects/data-analysis/cover.jpg" />
+<meta name="claude:search" content="A case study page from a designer and developer portfolio, set in a 3D underwater world where a scuba diver drifts past. It shows the project title, duration, role and client, a cover image, glass panels for the challenge, solution and outcome, the technology used, a five-step process timeline and a gallery. Deep blue and cyan palette." />
+<meta name="description" content="Two data-analysis studies from my engineering degree (Mathematics &amp; Computer Science). The first is a Principal Component Analysis of students' grades…" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="project" data-slug="data-analysis" data-depth="-6,-36" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero cs-hero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"><!--seo-->Data Analysis — PCA &amp; Correspondence Analysis<!--/seo--></span></p>
+    <figure class="cs-cover ph-frame" id="csCover"><!--seo--><img src="assets/projects/data-analysis/cover.jpg" alt="Data Analysis — PCA &amp; Correspondence Analysis — Statistics · Excel &amp; R"><!--/seo--></figure>
+    <h1 class="phero__title cs-title" id="csTitle"><!--seo-->Data Analysis — PCA &amp; Correspondence Analysis<!--/seo--></h1>
+    <p class="kicker" id="csType"><!--seo-->Statistics · Excel &amp; R<!--/seo--></p>
+    <p class="phero__sub" id="csSub"><!--seo-->Reading structure in small tables: who is good at what, and who does what at which age.<!--/seo--></p>
+    <div class="cs-meta glass" id="csMeta"><!--seo--><div><small>Role</small><strong>Analysis (coursework)</strong></div><div><small>Context</small><strong>Data analysis module · Mathematics &amp; Computer Science engineering, FST Mohammedia</strong></div><div><small>Year</small><strong>2024</strong></div><!--/seo--></div>
+    <div class="cs-links" id="csLinks"><!--seo--><!--/seo--></div>
+  </section>
+  <section class="wrap">
+    <div class="cs-overview">
+      <p class="kicker">Project overview</p>
+      <p class="story__lead" id="csOverview"><!--seo-->In the data-analysis module I worked through the two classic factorial methods on real tables. Each was computed step by step in Excel (centring and scaling, the correlation matrix, eigenvalues and eigenvectors, coordinates, contributions and quality of representation, cos²) and checked in R with FactoMineR, factoextra and corrplot. The charts on this page are recomputed from the original datasets.<!--/seo--></p>
+    </div>
+    <div class="cs-cards" id="csCsCards"><!--seo--><article class="cs-card glass"><h3>The challenge</h3><p>Principal Component Analysis: 9 students graded in 5 subjects (Maths, Sciences, French, Latin, Music). Can two axes summarise who is strong where? Correspondence Analysis: a 7 × 5 table of how often people in five age groups (under 15 up to over 60) choose seven leisure activities (TV, theatre, cinema, reading, restaurants, music, concerts). Which activities belong to which age groups?</p></article><article class="cs-card glass"><h3>The solution</h3><p>For the PCA, the first two axes keep 80.2% of the information (57.2% + 23.0%). Axis 1 is the overall level: every academic subject correlates strongly with it, from French (0.76) to Latin (0.91). Axis 2 separates sciences (Maths and Sciences) from letters (French and Latin). Music is nearly independent of both and mostly carries the third axis (19.7%). Monique and Didier score high overall, Jean is at the opposite end, Pierre and Evelyne lean to letters, and André and Brigitte to sciences. For the CA, the table is strongly structured (χ² ≈ 1110). The first two axes explain 89.5% of the inertia (65.4% + 24.1%). Axis 1 opposes the youngest and oldest (TV, and reading for the over-60s) to people aged 15–39 (cinema, concerts, music, restaurants). Theatre sits with the 40–60 group.</p></article><article class="cs-card glass"><h3>The outcome</h3><p>Two complete, interpreted analyses. Each step is done by hand in Excel to understand the method, then reproduced in R to check it and draw the factor maps.</p></article><!--/seo--></div>
+    <div class="cs-tech">
+      <p class="kicker">Technologies used</p>
+      <div class="svc__chips" id="csTech"><!--seo--><span>R</span> <span>FactoMineR</span> <span>factoextra</span> <span>Excel</span> <span>PCA</span> <span>Correspondence analysis</span><!--/seo--></div>
+    </div>
+    <div class="cs-process">
+      <p class="kicker">Design &amp; development process</p>
+      <h2 class="h55 split">The process</h2>
+      <div class="cs-process__body"><div class="cs-process__line"><i></i></div><ol id="csProcess"><!--seo--><li class="cs-step"><div><h4>Prepare</h4><p class="cs-step__lead">Centre and scale the data, build the matrices.</p><ul><li>Means, standard deviations, Z = (X − x̄)/σ</li><li>Correlation matrix R = Z′Z/n</li></ul></div></li><li class="cs-step"><div><h4>Decompose</h4><p class="cs-step__lead">Eigenvalues, eigenvectors, factors.</p><ul><li>Inertia explained by each axis</li><li>Coordinates of individuals and variables</li></ul></div></li><li class="cs-step"><div><h4>Interpret</h4><p class="cs-step__lead">Contributions, cos² and the factor maps.</p><ul><li>Correlation circle and plane of individuals</li><li>Joint CA map of activities and ages</li></ul></div></li><!--/seo--></ol></div>
+    </div>
+    <div class="cs-gallery-wrap">
+      <p class="kicker">Project gallery</p>
+      <div class="cs-gallery" id="csGallery"><!--seo--><figure class="ph-frame is-real"><img src="assets/projects/data-analysis/01.jpg" alt="Data Analysis — PCA &amp; Correspondence Analysis — image 1" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/data-analysis/02.jpg" alt="Data Analysis — PCA &amp; Correspondence Analysis — image 2" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/data-analysis/03.jpg" alt="Data Analysis — PCA &amp; Correspondence Analysis — image 3" loading="lazy"></figure><!--/seo--></div>
+    </div>
+    <div class="cs-videos-wrap" id="csVideosWrap" hidden>
+      <p class="kicker">Video showcase</p>
+      <div class="cs-videos" id="csVideos"></div>
+    </div>
+    <a class="cs-next glass" id="csNext" href="work-finite-volumes.html" data-cursor="Next">
+      <small>Next case study</small>
+      <strong id="csNextTitle"><!--seo-->Heat Conduction with Finite Volumes<!--/seo--></strong>
+      <span id="csNextType"><!--seo-->Numerical methods · Python<!--/seo--></span>
+      <span class="pcard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+    </a>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s build something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

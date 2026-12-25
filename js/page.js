@@ -110,7 +110,7 @@
      one title travel from the card to their place in the case study (and back with the browser's Back button).
      The picture is a single image, scaled evenly and re-cropped on the way: nothing is stretched or cross-faded.
      If anything is missing (template, image, reduced motion) the link simply opens project.html as usual. */
-  const isCaseURL = () => /\/project(\.html)?$/.test(location.pathname);
+  const caseSlug = () => location.pathname.match(/\/work-([\w-]+?)(?:\.html)?$/)?.[1] || "";
   const bez = (x1, y1, x2, y2) => { const f = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
     return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const t = (lo + hi) / 2; f(x1, x2, t) < x ? lo = t : hi = t; } return f(y1, y2, (lo + hi) / 2); }; };
   function softCase(grid, onReturn) {
@@ -173,7 +173,7 @@
     /* open */
     async function show(card, push) {
       if (pending || open) return; pending = true;
-      const p = P[+card.dataset.i], url = `project.html?p=${encodeURIComponent(p.slug)}`;
+      const p = P[+card.dataset.i], url = `work-${encodeURIComponent(p.slug)}.html`;
       const bail = () => { pending = false; push ? (location.href = url) : location.reload(); };
       const { md, img, h } = parts(card);
       const main = await Promise.race([load(), new Promise(r => setTimeout(r, 1500))]);
@@ -195,7 +195,7 @@
       if (fr.top < innerHeight) { ghost = foot.cloneNode(true); A.appendChild(ghost); }
       pin(A, y, 1); jump(0);
       if (push) { history.scrollRestoration = "manual"; history.pushState({ cs: p.slug }, "", url); }
-      document.title = `${p.title} — Case study — TRASART`;
+      document.title = `${p.title}: ${p.type.split(" · ")[0]} — Al Hassan Zakriti`;
       $$('a[href="portfolio.html"]', B).forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.back(); }));
       const F = flight(card, B), st = { p: 0, h: 1 };
       F.place(0, 1); document.body.appendChild(F.layer); md.style.visibility = h.style.visibility = "hidden";
@@ -249,8 +249,8 @@
       e.preventDefault(); show(a, true);
     }));
     addEventListener("popstate", () => {
-      if (!isCaseURL()) return hide();
-      const slug = new URLSearchParams(location.search).get("p"), card = $$("a.pcard.has-cs", grid).find(a => P[+a.dataset.i].slug === slug);
+      if (!caseSlug()) return hide();
+      const slug = caseSlug(), card = $$("a.pcard.has-cs", grid).find(a => P[+a.dataset.i].slug === slug);
       if (open || pending || !card || card.hidden) return location.reload();
       show(card, false);
     });
@@ -270,13 +270,13 @@
         const inner = `
           <div class="pcard__media" style="${artVars(i)}">
             <div class="pcard__art">${rings(i)}<span>${esc(p.title)}</span></div>
-            <img src="${esc(p.cover)}" alt="" loading="lazy" onerror="this.remove()">
+            <img src="${esc(p.cover)}" alt="${esc(`${p.title} — ${p.type}`)}" loading="lazy" onerror="this.remove()">
             <span class="pcard__num">${String(i + 1).padStart(2, "0")} / ${String(P.length).padStart(2, "0")}</span>
             <span class="pcard__go">${arrow}</span>
           </div>
           <div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p>${esc(p.type)}${p.cs ? ' <em class="pcard__cs">Case study</em>' : ""}</p></div>`;
         return p.cs
-          ? `<a class="pcard has-cs" href="project.html?p=${encodeURIComponent(p.slug)}" data-i="${i}" aria-label="Case study: ${esc(p.title)}" data-cursor="Case study">${inner}</a>`
+          ? `<a class="pcard has-cs" href="work-${encodeURIComponent(p.slug)}.html" data-i="${i}" aria-label="Case study: ${esc(p.title)}" data-cursor="Case study">${inner}</a>`
           : `<article class="pcard" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-cursor="Open">${inner}</article>`;
       };
       grid.innerHTML = P.map(card).join("");
@@ -337,7 +337,7 @@
         $("#hatchTitle").textContent = p.title; $("#hatchDesc").textContent = p.desc;
         $("#hatchTags").innerHTML = p.tags.map(t => `<li>${esc(t)}</li>`).join("");
         const link = $("#hatchLink"); link.href = p.link || "#"; link.style.display = p.link ? "" : "none";
-        const csl = $("#hatchCase"); csl.href = `project.html?p=${p.slug}`; csl.style.display = p.cs ? "" : "none";
+        const csl = $("#hatchCase"); csl.href = `work-${p.slug}.html`; csl.style.display = p.cs ? "" : "none";
         const media = $("#hatchMedia"); media.setAttribute("style", artVars(cur));
         media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" onerror="this.remove()">`;
         if (p.video) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
@@ -455,11 +455,11 @@
     },
 
     project(soft) {   // soft: slug of a case study opened inside the portfolio page
-      const P = C.PROJECTS, slug = soft || new URLSearchParams(location.search).get("p");
+      const P = C.PROJECTS, slug = soft || document.body.dataset.slug || new URLSearchParams(location.search).get("p");
       let i = P.findIndex(p => p.slug === slug && p.cs);
       if (i < 0) { location.replace("portfolio.html"); return; }
       const p = P[i], cs = p.cs;
-      document.title = `${p.title} — Case study — TRASART`;
+      document.title = `${p.title}: ${p.type.split(" · ")[0]} — Al Hassan Zakriti`;
       $("#csCrumb").textContent = p.title;
       $("#csTitle").textContent = p.title;
       $("#csType").textContent = p.type;
@@ -467,7 +467,7 @@
       $("#csMeta").innerHTML = Object.entries(cs.meta).map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("") + (p.year ? `<div><small>Year</small><strong>${esc(p.year)}</strong></div>` : "");
       $("#csLinks").innerHTML = cs.links.map(([t, u]) => `<a class="btn btn--sm magnetic" href="${esc(u)}" target="_blank" rel="noopener" data-cursor="Visit"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">${esc(t)} ↗</span></span><span class="btn__dot"></span></a>`).join("");
       $("#csCover").setAttribute("style", artVars(i));
-      $("#csCover").innerHTML = `<img src="${esc(p.cover)}" alt="${esc(p.title)} cover" onerror="this.closest('figure').hidden = true">`;
+      $("#csCover").innerHTML = `<img src="${esc(p.cover)}" alt="${esc(`${p.title} — ${p.type}`)}" onerror="this.closest('figure').hidden = true">`;
       if (p.video) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
         v.setAttribute("aria-label", `${p.title} — motion excerpt`); v.onloadeddata = () => { $("#csCover").appendChild(v); v.play().catch(() => {}); }; }
       // overview + challenge/solution/outcome only when written
@@ -505,7 +505,7 @@
           : `<div class="cs-yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0" title="${esc(p.title)} — video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
       }
       const csList = P.filter(x => x.cs), n = csList[(csList.indexOf(p) + 1) % csList.length];
-      $("#csNext").href = `project.html?p=${n.slug}`;
+      $("#csNext").href = `work-${n.slug}.html`;
       $("#csNextTitle").textContent = n.title;
       $("#csNextType").textContent = n.type;
       if (G) {

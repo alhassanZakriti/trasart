@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Logofolio 0.1: Logo collection — Al Hassan Zakriti</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/work-logofolio.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://www.trasart.ink/work-logofolio.html#work","name":"Logofolio 0.1","headline":"Logofolio 0.1 — Logo collection · Brandisly","description":"A 2022 collection of logo marks presented by the Brandisly team: Kujira Restaurant, Cron, Artchain, VeaGlobal, LANE, Commune Beni Bouayach, Az Trans Belgium, Upper Express and Half Paint. Each one is reduced to a single-colour mark built on simple geometry.","url":"https://www.trasart.ink/work-logofolio.html","inLanguage":"en","image":["https://www.trasart.ink/assets/projects/logofolio/cover.jpg","https://www.trasart.ink/assets/projects/logofolio/01.jpg","https://www.trasart.ink/assets/projects/logofolio/02.jpg","https://www.trasart.ink/assets/projects/logofolio/03.jpg","https://www.trasart.ink/assets/projects/logofolio/04.jpg","https://www.trasart.ink/assets/projects/logofolio/05.jpg"],"genre":"Logo collection · Brandisly","keywords":"Illustrator, Logo design, Brand identity","dateCreated":"2022","author":{"@id":"https://www.trasart.ink/#person"},"creator":{"@id":"https://www.trasart.ink/#person"},"isPartOf":{"@id":"https://www.trasart.ink/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.trasart.ink/portfolio.html"},{"@type":"ListItem","position":3,"name":"Logofolio 0.1","item":"https://www.trasart.ink/work-logofolio.html"}]},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/"}]}</script>
+<!--/seo-head-->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="Logofolio 0.1: Logo collection — Al Hassan Zakriti" />
+<meta property="og:description" content="A 2022 collection of logo marks presented by the Brandisly team: Kujira Restaurant, Cron, Artchain, VeaGlobal, LANE, Commune Beni Bouayach, Az Trans Belgium…" />
+<meta property="og:url" content="https://www.trasart.ink/work-logofolio.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/projects/logofolio/cover.jpg" />
+<meta property="og:image:alt" content="Logofolio 0.1 — Logo collection · Brandisly" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Logofolio 0.1: Logo collection — Al Hassan Zakriti" />
+<meta name="twitter:description" content="A 2022 collection of logo marks presented by the Brandisly team: Kujira Restaurant, Cron, Artchain, VeaGlobal, LANE, Commune Beni Bouayach, Az Trans Belgium…" />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/projects/logofolio/cover.jpg" />
+<meta name="claude:search" content="A case study page from a designer and developer portfolio, set in a 3D underwater world where a scuba diver drifts past. It shows the project title, duration, role and client, a cover image, glass panels for the challenge, solution and outcome, the technology used, a five-step process timeline and a gallery. Deep blue and cyan palette." />
+<meta name="description" content="A 2022 collection of logo marks presented by the Brandisly team: Kujira Restaurant, Cron, Artchain, VeaGlobal, LANE, Commune Beni Bouayach, Az Trans Belgium…" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="project" data-slug="logofolio" data-depth="-6,-36" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero cs-hero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"><!--seo-->Logofolio 0.1<!--/seo--></span></p>
+    <figure class="cs-cover ph-frame" id="csCover"><!--seo--><img src="assets/projects/logofolio/cover.jpg" alt="Logofolio 0.1 — Logo collection · Brandisly"><!--/seo--></figure>
+    <h1 class="phero__title cs-title" id="csTitle"><!--seo-->Logofolio 0.1<!--/seo--></h1>
+    <p class="kicker" id="csType"><!--seo-->Logo collection · Brandisly<!--/seo--></p>
+    <p class="phero__sub" id="csSub"><!--seo-->Nine marks, one colour, simple geometry.<!--/seo--></p>
+    <div class="cs-meta glass" id="csMeta"><!--seo--><div><small>Role</small><strong>Logo designer</strong></div><div><small>Studio</small><strong>Brandisly (now INNUNIK)</strong></div><div><small>Edition</small><strong>0.1 · 2022</strong></div><div><small>Year</small><strong>2022</strong></div><!--/seo--></div>
+    <div class="cs-links" id="csLinks"><!--seo--><!--/seo--></div>
+  </section>
+  <section class="wrap">
+    <div class="cs-overview">
+      <p class="kicker">Project overview</p>
+      <p class="story__lead" id="csOverview"><!--seo-->Logofolio 0.1 gathers nine logo marks from 2022, presented by the Brandisly team before the studio became INNUNIK. Each mark is shown in a single blue on a quiet grey card with the client's name, so the shapes speak for themselves. The set covers a restaurant, technology, logistics, real estate, paint and a municipal crest.<!--/seo--></p>
+    </div>
+    <div class="cs-cards" id="csCsCards"><!--seo--><article class="cs-card glass"><h3>The challenge</h3><p>Every brief was different: food, transport, blockchain, property, painting and a public institution. Each mark still had to be simple enough to work in one colour and at small sizes, and recognisable on its own.</p></article><article class="cs-card glass"><h3>The solution</h3><p>Kujira Restaurant (kujira means whale in Japanese) uses a whale's tail that also reads as a fan or a wave of rice. Cron is an hourglass set inside a ring, for time. Artchain draws a flowing, chain-like wave. VeaGlobal places a house inside a rounded shield. LANE uses a check mark that doubles as a road marking. Commune Beni Bouayach is a full civic crest with a crown, a shield, mountains and the sea. Az Trans Belgium forms its letters from two people holding up a load. Upper Express stacks upward chevrons. Half Paint joins two Ps into one brush-like mark.</p></article><article class="cs-card glass"><h3>The outcome</h3><p>A compact portfolio of marks that shows a consistent approach: one idea per logo, built from geometry, and readable in a single colour.</p></article><!--/seo--></div>
+    <div class="cs-tech">
+      <p class="kicker">Technologies used</p>
+      <div class="svc__chips" id="csTech"><!--seo--><span>Illustrator</span> <span>Logo design</span> <span>Brand identity</span><!--/seo--></div>
+    </div>
+    <div class="cs-process">
+      <p class="kicker">Design &amp; development process</p>
+      <h2 class="h55 split">The process</h2>
+      <div class="cs-process__body"><div class="cs-process__line"><i></i></div><ol id="csProcess"><!--seo--><li class="cs-step"><div><h4>Brief</h4><p class="cs-step__lead">Find one idea per client.</p><ul><li>Name, sector and the feeling to convey</li></ul></div></li><li class="cs-step"><div><h4>Sketch &amp; construct</h4><p class="cs-step__lead">Geometry first.</p><ul><li>Grids, circles and repeated angles in Illustrator</li></ul></div></li><li class="cs-step"><div><h4>Present</h4><p class="cs-step__lead">Let the marks speak.</p><ul><li>Single blue on grey, with the name and a thin rule</li></ul></div></li><!--/seo--></ol></div>
+    </div>
+    <div class="cs-gallery-wrap">
+      <p class="kicker">Project gallery</p>
+      <div class="cs-gallery" id="csGallery"><!--seo--><figure class="ph-frame is-real"><img src="assets/projects/logofolio/01.jpg" alt="Logofolio 0.1 — image 1" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/02.jpg" alt="Logofolio 0.1 — image 2" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/03.jpg" alt="Logofolio 0.1 — image 3" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/04.jpg" alt="Logofolio 0.1 — image 4" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/05.jpg" alt="Logofolio 0.1 — image 5" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/06.jpg" alt="Logofolio 0.1 — image 6" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/07.jpg" alt="Logofolio 0.1 — image 7" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/08.jpg" alt="Logofolio 0.1 — image 8" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/logofolio/09.jpg" alt="Logofolio 0.1 — image 9" loading="lazy"></figure><!--/seo--></div>
+    </div>
+    <div class="cs-videos-wrap" id="csVideosWrap" hidden>
+      <p class="kicker">Video showcase</p>
+      <div class="cs-videos" id="csVideos"></div>
+    </div>
+    <a class="cs-next glass" id="csNext" href="work-logo-animations.html" data-cursor="Next">
+      <small>Next case study</small>
+      <strong id="csNextTitle"><!--seo-->Logo Animations<!--/seo--></strong>
+      <span id="csNextType"><!--seo-->Motion design · Logo reveals<!--/seo--></span>
+      <span class="pcard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+    </a>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s build something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

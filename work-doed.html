@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DOED: IT services brand &amp; website — Al Hassan Zakriti</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/work-doed.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://www.trasart.ink/work-doed.html#work","name":"DOED","headline":"DOED — IT services brand & website · Branding, UI/UX & development","description":"Branding, UI/UX design and website development for DOED, an IT company that combines Dutch project leadership with engineering teams in Morocco. I created the identity, designed the website and built it.","url":"https://www.trasart.ink/work-doed.html","inLanguage":"en","image":["https://www.trasart.ink/assets/projects/doed/logo.jpg","https://www.trasart.ink/assets/projects/doed/design-home.jpg","https://www.trasart.ink/assets/projects/doed/design-services.jpg","https://www.trasart.ink/assets/projects/doed/design-collaborate.jpg","https://www.trasart.ink/assets/projects/doed/design-about.jpg","https://www.trasart.ink/assets/projects/doed/design-governance.jpg"],"genre":"IT services brand & website · Branding, UI/UX & development","keywords":"Brand identity, Figma, UI/UX design, Web development, Next.js","dateCreated":"2026","author":{"@id":"https://www.trasart.ink/#person"},"creator":{"@id":"https://www.trasart.ink/#person"},"isPartOf":{"@id":"https://www.trasart.ink/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.trasart.ink/portfolio.html"},{"@type":"ListItem","position":3,"name":"DOED","item":"https://www.trasart.ink/work-doed.html"}]},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/"}]}</script>
+<!--/seo-head-->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="DOED: IT services brand &amp; website — Al Hassan Zakriti" />
+<meta property="og:description" content="Branding, UI/UX design and website development for DOED, an IT company that combines Dutch project leadership with engineering teams in Morocco." />
+<meta property="og:url" content="https://www.trasart.ink/work-doed.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/projects/doed/logo.jpg" />
+<meta property="og:image:alt" content="DOED — IT services brand &amp; website · Branding, UI/UX &amp; development" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="DOED: IT services brand &amp; website — Al Hassan Zakriti" />
+<meta name="twitter:description" content="Branding, UI/UX design and website development for DOED, an IT company that combines Dutch project leadership with engineering teams in Morocco." />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/projects/doed/logo.jpg" />
+<meta name="claude:search" content="A case study page from a designer and developer portfolio, set in a 3D underwater world where a scuba diver drifts past. It shows the project title, duration, role and client, a cover image, glass panels for the challenge, solution and outcome, the technology used, a five-step process timeline and a gallery. Deep blue and cyan palette." />
+<meta name="description" content="Branding, UI/UX design and website development for DOED, an IT company that combines Dutch project leadership with engineering teams in Morocco." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="project" data-slug="doed" data-depth="-6,-36" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero cs-hero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"><!--seo-->DOED<!--/seo--></span></p>
+    <figure class="cs-cover ph-frame" id="csCover"><!--seo--><img src="assets/projects/doed/logo.jpg" alt="DOED — IT services brand &amp; website · Branding, UI/UX &amp; development"><!--/seo--></figure>
+    <h1 class="phero__title cs-title" id="csTitle"><!--seo-->DOED<!--/seo--></h1>
+    <p class="kicker" id="csType"><!--seo-->IT services brand &amp; website · Branding, UI/UX &amp; development<!--/seo--></p>
+    <p class="phero__sub" id="csSub"><!--seo-->“Continuity is key”: a brand and a website for a Dutch–Moroccan IT partner.<!--/seo--></p>
+    <div class="cs-meta glass" id="csMeta"><!--seo--><div><small>Role</small><strong>Branding · UI/UX design · web development</strong></div><div><small>Client</small><strong>DOED (Netherlands · Morocco)</strong></div><div><small>Year</small><strong>2026</strong></div><!--/seo--></div>
+    <div class="cs-links" id="csLinks"><!--seo--><!--/seo--></div>
+  </section>
+  <section class="wrap">
+    <div class="cs-overview">
+      <p class="kicker">Project overview</p>
+      <p class="story__lead" id="csOverview"><!--seo-->DOED delivers software, cloud, DevOps, cybersecurity and IT support for companies in the Netherlands. Its model, which it calls Win-Sourcing, gives every client one dedicated contact person in the Netherlands as project manager and quality lead, backed by a team of more than 20 engineers in Morocco. I built the brand from the ground up, designed the website (Home, About and Expertise pages) and developed it.<!--/seo--></p>
+    </div>
+    <div class="cs-cards" id="csCsCards"><!--seo--><article class="cs-card glass"><h3>The challenge</h3><p>Outsourcing has a trust problem: clients worry about communication, quality and control. The brand had to make a hybrid Dutch–Moroccan company feel local, reliable and senior, and the website had to explain a model that is new to most buyers, all without looking like every other IT consultancy.</p></article><article class="cs-card glass"><h3>The solution</h3><p>The identity is built on the DD mark: two mirrored D shapes facing each other, for the Dutch side and the Moroccan side working as one. It is paired with the line “Continuity is key”. The palette is deep navy for trust, with a warm orange accent for action. Across the website I used a signature image shape: photos in containers with one fully rounded corner and a thin orange border. The home page leads with “Your Dedicated Contact Point in the Netherlands.” and a split hero image joined by the DD badge. It then explains why Win-Sourcing works (Dutch project leadership, international capacity, expert squads, optimal value engineering), the services as an expandable list, a five-step collaboration timeline (discovery, analysis, strategy &amp; design, implementation, management &amp; optimisation) and the technology stack. The About page presents “The Global Bridge for IT Governance” and a three-step governance structure: discovery in Amsterdam, then hybrid team assembly, then continuous delivery governed from the Netherlands and executed in Morocco. The Expertise page has a category bar and detailed sections for software &amp; AI, cloud infrastructure and high-velocity DevOps. The site also has an English language switch and a dark mode.</p></article><article class="cs-card glass"><h3>The outcome</h3><p>DOED went to market with a complete identity and a website that explains its model in plain language: one Dutch contact, one expert team and one reliable process. Guido, DOED's CEO, describes the work in the testimonials on this site.</p></article><!--/seo--></div>
+    <div class="cs-tech">
+      <p class="kicker">Technologies used</p>
+      <div class="svc__chips" id="csTech"><!--seo--><span>Brand identity</span> <span>Figma</span> <span>UI/UX design</span> <span>Web development</span> <span>Next.js</span><!--/seo--></div>
+    </div>
+    <div class="cs-process">
+      <p class="kicker">Design &amp; development process</p>
+      <h2 class="h55 split">The process</h2>
+      <div class="cs-process__body"><div class="cs-process__line"><i></i></div><ol id="csProcess"><!--seo--><li class="cs-step"><div><h4>Brand</h4><p class="cs-step__lead">Make a hybrid company feel like one team.</p><ul><li>The DD mark: two mirrored Ds</li><li>“Continuity is key” tagline</li><li>Navy and orange palette</li></ul></div></li><li class="cs-step"><div><h4>UX &amp; content structure</h4><p class="cs-step__lead">Explain Win-Sourcing step by step.</p><ul><li>Home: contact point, why Win-Sourcing, services, process, technologies</li><li>About: the bridge and the governance structure</li><li>Expertise: software &amp; AI, cloud, DevOps</li></ul></div></li><li class="cs-step"><div><h4>UI</h4><p class="cs-step__lead">One recognisable visual system.</p><ul><li>Arc-cornered image shapes with orange borders</li><li>Accordion services list and five-step stepper</li><li>Language switch and dark mode</li></ul></div></li><li class="cs-step"><div><h4>Development</h4><p class="cs-step__lead">From the Figma design to a live website.</p><ul><li>A written build spec covering every page and component</li><li>Responsive front-end built from that spec</li></ul></div></li><!--/seo--></ol></div>
+    </div>
+    <div class="cs-gallery-wrap">
+      <p class="kicker">Project gallery</p>
+      <div class="cs-gallery" id="csGallery"><!--seo--><figure class="ph-frame is-real"><img src="assets/projects/doed/design-home.jpg" alt="DOED — image 1" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/design-services.jpg" alt="DOED — image 2" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/design-collaborate.jpg" alt="DOED — image 3" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/design-about.jpg" alt="DOED — image 4" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/design-governance.jpg" alt="DOED — image 5" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/design-expertise.jpg" alt="DOED — image 6" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/design-devops.jpg" alt="DOED — image 7" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/01.jpg" alt="DOED — image 8" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/doed/02.jpg" alt="DOED — image 9" loading="lazy"></figure><!--/seo--></div>
+    </div>
+    <div class="cs-videos-wrap" id="csVideosWrap" hidden>
+      <p class="kicker">Video showcase</p>
+      <div class="cs-videos" id="csVideos"></div>
+    </div>
+    <a class="cs-next glass" id="csNext" href="work-codell.html" data-cursor="Next">
+      <small>Next case study</small>
+      <strong id="csNextTitle"><!--seo-->Codell<!--/seo--></strong>
+      <span id="csNextType"><!--seo-->Consultancy website · UI/UX &amp; development<!--/seo--></span>
+      <span class="pcard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+    </a>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s build something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

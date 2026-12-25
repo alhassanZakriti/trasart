@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Modual: Website &amp; platform — Al Hassan Zakriti</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/work-modual.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://www.trasart.ink/work-modual.html#work","name":"Modual","headline":"Modual — Website & platform · UI/UX & development","description":"Modual's website, for which I did the UI/UX and the full development. At modual.biz, clients upload their photos and files, describe the website they want by voice or text, and Modual's team builds it, with monthly plans in dirhams.","url":"https://www.trasart.ink/work-modual.html","inLanguage":"en","image":["https://www.trasart.ink/assets/projects/modual/logo.jpg","https://www.trasart.ink/assets/projects/modual/cover.jpg","https://www.trasart.ink/assets/projects/modual/01.jpg","https://www.trasart.ink/assets/projects/modual/02.jpg"],"genre":"Website & platform · UI/UX & development","keywords":"UI/UX design, Web development, Arabic / English, Figma","dateCreated":"2026","author":{"@id":"https://www.trasart.ink/#person"},"creator":{"@id":"https://www.trasart.ink/#person"},"isPartOf":{"@id":"https://www.trasart.ink/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.trasart.ink/portfolio.html"},{"@type":"ListItem","position":3,"name":"Modual","item":"https://www.trasart.ink/work-modual.html"}]},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/"}]}</script>
+<!--/seo-head-->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="Modual: Website &amp; platform — Al Hassan Zakriti" />
+<meta property="og:description" content="Modual's website, for which I did the UI/UX and the full development. At modual.biz, clients upload their photos and files, describe the website they want by…" />
+<meta property="og:url" content="https://www.trasart.ink/work-modual.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/projects/modual/logo.jpg" />
+<meta property="og:image:alt" content="Modual — Website &amp; platform · UI/UX &amp; development" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Modual: Website &amp; platform — Al Hassan Zakriti" />
+<meta name="twitter:description" content="Modual's website, for which I did the UI/UX and the full development. At modual.biz, clients upload their photos and files, describe the website they want by…" />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/projects/modual/logo.jpg" />
+<meta name="claude:search" content="A case study page from a designer and developer portfolio, set in a 3D underwater world where a scuba diver drifts past. It shows the project title, duration, role and client, a cover image, glass panels for the challenge, solution and outcome, the technology used, a five-step process timeline and a gallery. Deep blue and cyan palette." />
+<meta name="description" content="Modual's website, for which I did the UI/UX and the full development. At modual.biz, clients upload their photos and files, describe the website they want by…" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="project" data-slug="modual" data-depth="-6,-36" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero cs-hero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"><!--seo-->Modual<!--/seo--></span></p>
+    <figure class="cs-cover ph-frame" id="csCover"><!--seo--><img src="assets/projects/modual/logo.jpg" alt="Modual — Website &amp; platform · UI/UX &amp; development"><!--/seo--></figure>
+    <h1 class="phero__title cs-title" id="csTitle"><!--seo-->Modual<!--/seo--></h1>
+    <p class="kicker" id="csType"><!--seo-->Website &amp; platform · UI/UX &amp; development<!--/seo--></p>
+    <p class="phero__sub" id="csSub"><!--seo-->“Let Modual build your dream website”: designed and developed end to end.<!--/seo--></p>
+    <div class="cs-meta glass" id="csMeta"><!--seo--><div><small>Role</small><strong>UI/UX designer &amp; developer (full development)</strong></div><div><small>Client</small><strong>Modual</strong></div><div><small>Year</small><strong>2026</strong></div><!--/seo--></div>
+    <div class="cs-links" id="csLinks"><!--seo--><a href="https://modual.biz/en" target="_blank" rel="noopener">Visit modual.biz</a><!--/seo--></div>
+  </section>
+  <section class="wrap">
+    <div class="cs-overview">
+      <p class="kicker">Project overview</p>
+      <p class="story__lead" id="csOverview"><!--seo-->Modual builds websites for businesses that do not want to build them themselves. I designed the UI/UX of Modual's website and handled its whole development. On modual.biz, a client creates an account, starts a project, uploads photos, logos and documents, and shares their ideas by speaking or typing. Modual's developers then build the site. The website runs in Arabic and English. A sister site, shown in the gallery, presents Modual's IT services in the Netherlands in Dutch and English.<!--/seo--></p>
+    </div>
+    <div class="cs-cards" id="csCsCards"><!--seo--><article class="cs-card glass"><h3>The challenge</h3><p>Most site builders ask small businesses to do the work themselves. Modual's promise is the opposite: tell us, and we build it. The website had to make that promise feel effortless and trustworthy, in two languages, one of them right-to-left, and turn visitors into projects.</p></article><article class="cs-card glass"><h3>The solution</h3><p>I designed the experience around four steps: create an account, start a project, share your vision, done. The upload area keeps every file for a project in one place, and the voice option lets clients describe the style and features they want. Pricing is short and transparent: a Basic website, E-commerce (the most popular plan) and custom extra services. The visual identity uses the Modual mark, an M drawn as a single folded line in a coral-to-violet gradient. I developed the whole website, including the Arabic and English versions.</p></article><article class="cs-card glass"><h3>The outcome</h3><p>The website is live at modual.biz, with sign-up, project creation, file uploads and plans. The same design language carries over to Modual's Dutch site.</p></article><!--/seo--></div>
+    <div class="cs-tech">
+      <p class="kicker">Technologies used</p>
+      <div class="svc__chips" id="csTech"><!--seo--><span>UI/UX design</span> <span>Web development</span> <span>Arabic / English</span> <span>Figma</span><!--/seo--></div>
+    </div>
+    <div class="cs-process">
+      <p class="kicker">Design &amp; development process</p>
+      <h2 class="h55 split">The process</h2>
+      <div class="cs-process__body"><div class="cs-process__line"><i></i></div><ol id="csProcess"><!--seo--><li class="cs-step"><div><h4>UX</h4><p class="cs-step__lead">Make a done-for-you service feel effortless.</p><ul><li>Four-step journey from account to finished site</li><li>File uploads and voice briefs in one project</li></ul></div></li><li class="cs-step"><div><h4>UI</h4><p class="cs-step__lead">A clear, friendly interface.</p><ul><li>Coral-to-violet gradient identity</li><li>Plans and pricing at a glance</li></ul></div></li><li class="cs-step"><div><h4>Development</h4><p class="cs-step__lead">Build and ship the whole website.</p><ul><li>Arabic (RTL) and English versions</li><li>Accounts, projects and uploads</li></ul></div></li><!--/seo--></ol></div>
+    </div>
+    <div class="cs-gallery-wrap">
+      <p class="kicker">Project gallery</p>
+      <div class="cs-gallery" id="csGallery"><!--seo--><figure class="ph-frame is-real"><img src="assets/projects/modual/cover.jpg" alt="Modual — image 1" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/modual/01.jpg" alt="Modual — image 2" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/modual/02.jpg" alt="Modual — image 3" loading="lazy"></figure><!--/seo--></div>
+    </div>
+    <div class="cs-videos-wrap" id="csVideosWrap" hidden>
+      <p class="kicker">Video showcase</p>
+      <div class="cs-videos" id="csVideos"></div>
+    </div>
+    <a class="cs-next glass" id="csNext" href="work-phoenix.html" data-cursor="Next">
+      <small>Next case study</small>
+      <strong id="csNextTitle"><!--seo-->Phoenix Fulfillment<!--/seo--></strong>
+      <span id="csNextType"><!--seo-->Animated explainer video<!--/seo--></span>
+      <span class="pcard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+    </a>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s build something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

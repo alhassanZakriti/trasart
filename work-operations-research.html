@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Operations Research Algorithms: Applied mathematics — Al Hassan Zakriti</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/work-operations-research.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://www.trasart.ink/work-operations-research.html#work","name":"Operations Research Algorithms","headline":"Operations Research Algorithms — Applied mathematics · Python","description":"A team project at FST Mohammedia (Mathematics & Computer Science engineering), with Achraf Tsouli and Ayoub Brahim Hennani, supervised by Prof. Jalil Abouir. We implemented classic operations-research algorithms from scratch in Python: Dijkstra, Bellman–Ford, Ford–Fulkerson, the Hungarian method, and the north-west-corner and least-cost methods.","url":"https://www.trasart.ink/work-operations-research.html","inLanguage":"en","image":["https://www.trasart.ink/assets/projects/operations-research/cover.jpg","https://www.trasart.ink/assets/projects/operations-research/01.jpg","https://www.trasart.ink/assets/projects/operations-research/02.jpg","https://www.trasart.ink/assets/projects/operations-research/03.jpg","https://www.trasart.ink/assets/projects/operations-research/04.jpg"],"genre":"Applied mathematics · Python","keywords":"Python, NumPy, Graph theory, Linear programming, LaTeX","dateCreated":"2024","author":{"@id":"https://www.trasart.ink/#person"},"creator":{"@id":"https://www.trasart.ink/#person"},"isPartOf":{"@id":"https://www.trasart.ink/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.trasart.ink/portfolio.html"},{"@type":"ListItem","position":3,"name":"Operations Research Algorithms","item":"https://www.trasart.ink/work-operations-research.html"}]},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/"}]}</script>
+<!--/seo-head-->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="Operations Research Algorithms: Applied mathematics — Al Hassan Zakriti" />
+<meta property="og:description" content="A team project at FST Mohammedia (Mathematics &amp; Computer Science engineering), with Achraf Tsouli and Ayoub Brahim Hennani, supervised by Prof. Jalil Abouir." />
+<meta property="og:url" content="https://www.trasart.ink/work-operations-research.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/projects/operations-research/cover.jpg" />
+<meta property="og:image:alt" content="Operations Research Algorithms — Applied mathematics · Python" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Operations Research Algorithms: Applied mathematics — Al Hassan Zakriti" />
+<meta name="twitter:description" content="A team project at FST Mohammedia (Mathematics &amp; Computer Science engineering), with Achraf Tsouli and Ayoub Brahim Hennani, supervised by Prof. Jalil Abouir." />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/projects/operations-research/cover.jpg" />
+<meta name="claude:search" content="A case study page from a designer and developer portfolio, set in a 3D underwater world where a scuba diver drifts past. It shows the project title, duration, role and client, a cover image, glass panels for the challenge, solution and outcome, the technology used, a five-step process timeline and a gallery. Deep blue and cyan palette." />
+<meta name="description" content="A team project at FST Mohammedia (Mathematics &amp; Computer Science engineering), with Achraf Tsouli and Ayoub Brahim Hennani, supervised by Prof. Jalil Abouir." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="project" data-slug="operations-research" data-depth="-6,-36" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero cs-hero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"><!--seo-->Operations Research Algorithms<!--/seo--></span></p>
+    <figure class="cs-cover ph-frame" id="csCover"><!--seo--><img src="assets/projects/operations-research/cover.jpg" alt="Operations Research Algorithms — Applied mathematics · Python"><!--/seo--></figure>
+    <h1 class="phero__title cs-title" id="csTitle"><!--seo-->Operations Research Algorithms<!--/seo--></h1>
+    <p class="kicker" id="csType"><!--seo-->Applied mathematics · Python<!--/seo--></p>
+    <p class="phero__sub" id="csSub"><!--seo-->Shortest paths, maximum flows, assignments and transport, coded from scratch.<!--/seo--></p>
+    <div class="cs-meta glass" id="csMeta"><!--seo--><div><small>Role</small><strong>Algorithms &amp; implementation</strong></div><div><small>Team</small><strong>Al Hassan Zakriti, Achraf Tsouli, Ayoub Brahim Hennani</strong></div><div><small>Supervisor</small><strong>Prof. Jalil Abouir · FST Mohammedia</strong></div><div><small>Year</small><strong>2024</strong></div><!--/seo--></div>
+    <div class="cs-links" id="csLinks"><!--seo--><!--/seo--></div>
+  </section>
+  <section class="wrap">
+    <div class="cs-overview">
+      <p class="kicker">Project overview</p>
+      <p class="story__lead" id="csOverview"><!--seo-->In the Operations Research module, our team of three implemented the core algorithms of graph theory and linear optimisation without any optimisation library, using only Python and NumPy. We documented them in two LaTeX reports: one on graph theory (Dijkstra and Bellman–Ford), and one on assignment and transport problems.<!--/seo--></p>
+    </div>
+    <div class="cs-cards" id="csCsCards"><!--seo--><article class="cs-card glass"><h3>The challenge</h3><p>Knowing an algorithm on paper is different from making it correct on any input: infinite costs, negative edges, absorbing (negative) cycles, unbalanced matrices. Each function had to return readable results, such as distances, predecessors and the full path, so the reports could show every step.</p></article><article class="cs-card glass"><h3>The solution</h3><p>Dijkstra takes an adjacency matrix and returns, for every vertex, the distance and the shortest path. On our 7-vertex example from A, the results are A–B (2), A–C (4), A–B–D (5), A–B–D–E (15), A–B–D–G (17) and A–B–D–F (19). Bellman–Ford handles negative weights (for example, it reaches D at a cost of −2 through B) and was tested on a graph with an absorbing circuit. Ford–Fulkerson builds the residual graph at each step and uses Bellman–Ford to find augmenting paths. For assignment, our Hungarian method marks zeros row by row and covers them with the fewest lines; on the 4 × 4 example it finds the minimum total cost of 28. For transport, the north-west-corner and least-cost methods build a first feasible solution.</p></article><article class="cs-card glass"><h3>The outcome</h3><p>Two reports with worked examples, iteration tables and code walkthroughs, and a set of tested Python functions. The charts on this page redraw the graphs and the optimal assignment from our examples.</p></article><!--/seo--></div>
+    <div class="cs-tech">
+      <p class="kicker">Technologies used</p>
+      <div class="svc__chips" id="csTech"><!--seo--><span>Python</span> <span>NumPy</span> <span>Graph theory</span> <span>Linear programming</span> <span>LaTeX</span><!--/seo--></div>
+    </div>
+    <div class="cs-process">
+      <p class="kicker">Design &amp; development process</p>
+      <h2 class="h55 split">The process</h2>
+      <div class="cs-process__body"><div class="cs-process__line"><i></i></div><ol id="csProcess"><!--seo--><li class="cs-step"><div><h4>Model</h4><p class="cs-step__lead">From problem to matrix.</p><ul><li>Adjacency and cost matrices with ∞ for missing edges</li></ul></div></li><li class="cs-step"><div><h4>Implement</h4><p class="cs-step__lead">Plain Python and NumPy.</p><ul><li>Dijkstra, Bellman–Ford, Ford–Fulkerson</li><li>Hungarian method, north-west corner, least cost</li></ul></div></li><li class="cs-step"><div><h4>Verify &amp; report</h4><p class="cs-step__lead">Worked examples in LaTeX.</p><ul><li>Iteration tables and paths</li><li>Edge cases: negative weights, absorbing circuits</li></ul></div></li><!--/seo--></ol></div>
+    </div>
+    <div class="cs-gallery-wrap">
+      <p class="kicker">Project gallery</p>
+      <div class="cs-gallery" id="csGallery"><!--seo--><figure class="ph-frame is-real"><img src="assets/projects/operations-research/01.jpg" alt="Operations Research Algorithms — image 1" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/operations-research/02.jpg" alt="Operations Research Algorithms — image 2" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/operations-research/03.jpg" alt="Operations Research Algorithms — image 3" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/operations-research/04.jpg" alt="Operations Research Algorithms — image 4" loading="lazy"></figure><!--/seo--></div>
+    </div>
+    <div class="cs-videos-wrap" id="csVideosWrap" hidden>
+      <p class="kicker">Video showcase</p>
+      <div class="cs-videos" id="csVideos"></div>
+    </div>
+    <a class="cs-next glass" id="csNext" href="work-error-correcting-codes.html" data-cursor="Next">
+      <small>Next case study</small>
+      <strong id="csNextTitle"><!--seo-->Error-Correcting Codes<!--/seo--></strong>
+      <span id="csNextType"><!--seo-->Coding theory · Python<!--/seo--></span>
+      <span class="pcard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+    </a>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s build something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

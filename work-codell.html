@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Codell: Consultancy website — Al Hassan Zakriti</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/work-codell.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://www.trasart.ink/work-codell.html#work","name":"Codell","headline":"Codell — Consultancy website · UI/UX & development","description":"UI/UX design and development of the website for Codell, a Dutch consultancy that helps home-care and youth-care organisations build quality systems and get HKZ or ISO 9001 certification.","url":"https://www.trasart.ink/work-codell.html","inLanguage":"en","image":["https://www.trasart.ink/assets/projects/codell/logo.jpg","https://www.trasart.ink/assets/projects/codell/cover.jpg","https://www.trasart.ink/assets/projects/codell/01.jpg","https://www.trasart.ink/assets/projects/codell/02.jpg"],"genre":"Consultancy website · UI/UX & development","keywords":"UI/UX design, Web development, Next.js, Dutch","dateCreated":"2026","author":{"@id":"https://www.trasart.ink/#person"},"creator":{"@id":"https://www.trasart.ink/#person"},"isPartOf":{"@id":"https://www.trasart.ink/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://www.trasart.ink/portfolio.html"},{"@type":"ListItem","position":3,"name":"Codell","item":"https://www.trasart.ink/work-codell.html"}]},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/"}]}</script>
+<!--/seo-head-->
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="Codell: Consultancy website — Al Hassan Zakriti" />
+<meta property="og:description" content="UI/UX design and development of the website for Codell, a Dutch consultancy that helps home-care and youth-care organisations build quality systems and get…" />
+<meta property="og:url" content="https://www.trasart.ink/work-codell.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/projects/codell/logo.jpg" />
+<meta property="og:image:alt" content="Codell — Consultancy website · UI/UX &amp; development" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Codell: Consultancy website — Al Hassan Zakriti" />
+<meta name="twitter:description" content="UI/UX design and development of the website for Codell, a Dutch consultancy that helps home-care and youth-care organisations build quality systems and get…" />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/projects/codell/logo.jpg" />
+<meta name="claude:search" content="A case study page from a designer and developer portfolio, set in a 3D underwater world where a scuba diver drifts past. It shows the project title, duration, role and client, a cover image, glass panels for the challenge, solution and outcome, the technology used, a five-step process timeline and a gallery. Deep blue and cyan palette." />
+<meta name="description" content="UI/UX design and development of the website for Codell, a Dutch consultancy that helps home-care and youth-care organisations build quality systems and get…" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="project" data-slug="codell" data-depth="-6,-36" data-actors="diver">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero cs-hero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"><!--seo-->Codell<!--/seo--></span></p>
+    <figure class="cs-cover ph-frame" id="csCover"><!--seo--><img src="assets/projects/codell/logo.jpg" alt="Codell — Consultancy website · UI/UX &amp; development"><!--/seo--></figure>
+    <h1 class="phero__title cs-title" id="csTitle"><!--seo-->Codell<!--/seo--></h1>
+    <p class="kicker" id="csType"><!--seo-->Consultancy website · UI/UX &amp; development<!--/seo--></p>
+    <p class="phero__sub" id="csSub"><!--seo-->Quality management with a business-economics vision, presented with calm confidence.<!--/seo--></p>
+    <div class="cs-meta glass" id="csMeta"><!--seo--><div><small>Role</small><strong>UI/UX design · web development</strong></div><div><small>Client</small><strong>Codell (Netherlands)</strong></div><div><small>Language</small><strong>Dutch</strong></div><div><small>Year</small><strong>2026</strong></div><!--/seo--></div>
+    <div class="cs-links" id="csLinks"><!--seo--><a href="https://codell.nl" target="_blank" rel="noopener">Visit codell.nl</a><!--/seo--></div>
+  </section>
+  <section class="wrap">
+    <div class="cs-overview">
+      <p class="kicker">Project overview</p>
+      <p class="story__lead" id="csOverview"><!--seo-->Codell guides healthcare entrepreneurs in home care (thuiszorg) and youth care (jeugdzorg). It sets up quality-management systems, prepares organisations for HKZ and ISO 9001 certification, and advises on strategy, governance and interim management. The founder is both a healthcare entrepreneur and a business economist. Starting from the content the client supplied, I designed the website and developed it in Next.js.<!--/seo--></p>
+    </div>
+    <div class="cs-cards" id="csCsCards"><!--seo--><article class="cs-card glass"><h3>The challenge</h3><p>Healthcare owners see quality management as paperwork imposed by regulators. The website had to present it as something that also improves the business, appeal both to start-ups and to established organisations, and look as trustworthy as an advisor who will sit on their supervisory board.</p></article><article class="cs-card glass"><h3>The solution</h3><p>I chose a deep navy and soft gold palette with the Codell diamond mark and a serif wordmark, so the site feels established and discreet. The hero states the positioning (“Quality management with a business economics vision”), and key figures follow right below it. The pages are structured around the client's three pillars: start-up and scale-up, HKZ / ISO 9001 certification, and strategic consultancy. Each pillar lists concrete deliverables, such as a gap analysis, internal audits and audit support. A three-step method (getting acquainted and analysis, a KPI-driven action plan, then implementation and optimisation) makes the engagement predictable. Separate pages cover Management &amp; Supervision, Services, Method and Contact. A WhatsApp button and a “Plan een kennismaking” (book an introduction) call to action keep the next step one click away.</p></article><article class="cs-card glass"><h3>The outcome</h3><p>The website is live at codell.nl in Dutch, with home, management &amp; supervision, services, method and contact pages, privacy and terms pages, and a direct line to book an introduction.</p></article><!--/seo--></div>
+    <div class="cs-tech">
+      <p class="kicker">Technologies used</p>
+      <div class="svc__chips" id="csTech"><!--seo--><span>UI/UX design</span> <span>Web development</span> <span>Next.js</span> <span>Dutch</span><!--/seo--></div>
+    </div>
+    <div class="cs-process">
+      <p class="kicker">Design &amp; development process</p>
+      <h2 class="h55 split">The process</h2>
+      <div class="cs-process__body"><div class="cs-process__line"><i></i></div><ol id="csProcess"><!--seo--><li class="cs-step"><div><h4>Content</h4><p class="cs-step__lead">Turn the client's text into a clear structure.</p><ul><li>Three pillars with concrete deliverables</li><li>Separate page for management &amp; supervision</li></ul></div></li><li class="cs-step"><div><h4>Design</h4><p class="cs-step__lead">Quiet authority.</p><ul><li>Navy and gold palette, diamond mark, serif wordmark</li><li>Key figures and checklists for quick scanning</li></ul></div></li><li class="cs-step"><div><h4>Build</h4><p class="cs-step__lead">A fast, maintainable site.</p><ul><li>Developed in Next.js</li><li>Booking and WhatsApp calls to action on every page</li></ul></div></li><!--/seo--></ol></div>
+    </div>
+    <div class="cs-gallery-wrap">
+      <p class="kicker">Project gallery</p>
+      <div class="cs-gallery" id="csGallery"><!--seo--><figure class="ph-frame is-real"><img src="assets/projects/codell/cover.jpg" alt="Codell — image 1" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/codell/01.jpg" alt="Codell — image 2" loading="lazy"></figure><figure class="ph-frame is-real"><img src="assets/projects/codell/02.jpg" alt="Codell — image 3" loading="lazy"></figure><!--/seo--></div>
+    </div>
+    <div class="cs-videos-wrap" id="csVideosWrap" hidden>
+      <p class="kicker">Video showcase</p>
+      <div class="cs-videos" id="csVideos"></div>
+    </div>
+    <a class="cs-next glass" id="csNext" href="work-twenty4traffic.html" data-cursor="Next">
+      <small>Next case study</small>
+      <strong id="csNextTitle"><!--seo-->Twenty4Traffic<!--/seo--></strong>
+      <span id="csNextType"><!--seo-->Three websites · UI/UX &amp; development<!--/seo--></span>
+      <span class="pcard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+    </a>
+  </section>
+  <section class="cta-band">
+    <div class="cta-band__inner glass">
+      <div>
+        <h2 class="split">Let’s build something cool together</h2>
+        <p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p>
+      </div>
+      <a href="contact.html" class="btn btn--hero magnetic" data-cursor="Write"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>
