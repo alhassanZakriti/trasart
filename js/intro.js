@@ -176,6 +176,11 @@
   window.Intro = {
     setProgress,
     built: minDone,
-    finish() { setProgress(1); return minDone.then(() => new Promise(r => setTimeout(r, FULL ? 250 : 0))).then(choose).then(worldReady).then(reveal); }
+    finish() {
+      if (document.documentElement.classList.contains("vt-in")) {   // arriving through the card morph: no curtain
+        revealed = true; root.classList.add("is-gone"); gsap.set([...ink, ...blue], { scaleY: 0 }); window.World?.resume?.();
+        setTimeout(() => dispatchEvent(new Event("intro:revealed")), 600); return Promise.resolve();
+      }
+      setProgress(1); return minDone.then(() => new Promise(r => setTimeout(r, FULL ? 250 : 0))).then(choose).then(worldReady).then(reveal); }
   };
 })();

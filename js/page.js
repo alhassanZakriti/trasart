@@ -128,6 +128,23 @@
       grid.innerHTML = P.map(card).join("");
       const cards = $$(".pcard", grid);
 
+      /* card → case study: the card's picture grows into the case study's cover and its title flies into the
+         page title, like an app opening from a store list (cross-document View Transitions; other browsers keep the curtain) */
+      if ("PageSwapEvent" in window && !reduce) $$("a.pcard.has-cs", grid).forEach(a => a.addEventListener("click", e => {
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const md = $(".pcard__media", a), h = $(".pcard__meta h3", a);
+        md.style.transform = ""; md.style.viewTransitionName = "cs-media"; h.style.viewTransitionName = "cs-title";
+        document.documentElement.classList.add("vt-out");
+        try { sessionStorage.setItem("trasart-vt", P[+a.dataset.i].slug); } catch (_) {}
+        window.TSound?.sfx?.("whoosh", .35);
+        location.href = a.href;
+      }));
+      addEventListener("pageshow", () => {   // back from the case study: leave the cards as they were
+        document.documentElement.classList.remove("vt-out");
+        $$(".pcard__media, .pcard__meta h3", grid).forEach(el => el.style.viewTransitionName = "");
+      });
+
       /* ---- filters: discipline row + category chips ---- */
       const list = $("#filterList"), blob = $("#filterBlob"), sub = $("#filterSub");
       const discs = ["All", ...Object.keys(DISC).filter(d => P.some(p => inDisc(p, d)))];
