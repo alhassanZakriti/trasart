@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Story Behind TRASART: a Name, a Logo and an Ocean</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/the-story-behind-trasart.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.trasart.ink/the-story-behind-trasart.html#article","headline":"The Story Behind TRASART: a Name, a Logo and an Ocean","description":"How a Tifinagh name became a palindrome, why the logo is three circles, and why my portfolio dives under the ocean. By Al Hassan Zakriti.","keywords":"TRASART, Tifinagh, Amazigh, logo design, wordmark, symmetry, portfolio design, Three.js","url":"https://www.trasart.ink/the-story-behind-trasart.html","mainEntityOfPage":"https://www.trasart.ink/the-story-behind-trasart.html","inLanguage":"en","datePublished":"2026-12-25","dateModified":"2026-12-25","image":["https://www.trasart.ink/assets/blog/trasart-name/cover.jpg","https://www.trasart.ink/assets/blog/trasart-name/name.jpg","https://www.trasart.ink/assets/blog/trasart-name/logo.jpg","https://www.trasart.ink/assets/blog/trasart-name/submarine.jpg","https://www.trasart.ink/assets/blog/trasart-name/corridor.jpg","https://www.trasart.ink/assets/blog/trasart-name/octopus.jpg"],"author":{"@id":"https://www.trasart.ink/#person"},"publisher":{"@id":"https://www.trasart.ink/#person"}},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/","jobTitle":"Designer, full-stack developer and motion artist","sameAs":["https://www.linkedin.com/in/alhassan-zakriti/","https://www.behance.net/Alhassan-Zakriti","https://github.com/alhassanZakriti","https://www.instagram.com/trasart.ink/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.trasart.ink/blog.html"},{"@type":"ListItem","position":3,"name":"The story behind TRASART","item":"https://www.trasart.ink/the-story-behind-trasart.html"}]}]}</script>
+<!--/seo-head-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="The Story Behind TRASART: a Name, a Logo and an Ocean" />
+<meta property="og:description" content="How a Tifinagh name became a palindrome, why the logo is three circles, and why my portfolio dives under the ocean. By Al Hassan Zakriti." />
+<meta property="og:url" content="https://www.trasart.ink/the-story-behind-trasart.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/blog/trasart-name/cover.jpg" />
+<meta property="og:image:alt" content="The Story Behind TRASART: a Name, a Logo and an Ocean" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Story Behind TRASART: a Name, a Logo and an Ocean" />
+<meta name="twitter:description" content="How a Tifinagh name became a palindrome, why the logo is three circles, and why my portfolio dives under the ocean. By Al Hassan Zakriti." />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/blog/trasart-name/cover.jpg" />
+<meta name="description" content="How a Tifinagh name became a palindrome, why the logo is three circles, and why my portfolio dives under the ocean. By Al Hassan Zakriti." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="article" data-depth="1.4,-26" data-actors="">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="blog.html">Blog</a></p>
+    <h1 class="phero__title split">The story behind TRASART</h1>
+    <p class="phero__sub">A Tifinagh name, a mirror, three circles and a submarine: where the name, the logo and the ocean come from.</p>
+    <p class="post-meta art-meta"><span>Story</span><b><time datetime="2026-12-25">25 December 2026</time></b><b>3 min read</b></p>
+  </section>
+  <section class="wrap">
+    <article class="art glass">
+      <p class="art__lead">TRASART is my own name, with some art added and a mirror in the middle.</p>
+      <h2>It starts with ⵃⴰⵙⴰⵏ</h2>
+      <p>My first name in Tifinagh, the alphabet of the Amazigh languages, is written ⵃⴰⵙⴰⵏ. Five letters: ḥ, a, s, a, n. The interesting part is in the middle.</p>
+      <p>Take away the first and last letters and you have ⴰⵙⴰ: a small circle, a larger circle with a dot in it, and another small circle. It is already symmetrical. In Latin letters it reads <em>asa</em>, which is the same in both directions.</p>
+      <h2>Then came the mirror</h2>
+      <p>I joined <em>asa</em> with <em>art</em>, and they shared the last A: <em>asart</em>. It said who I was and what I did, but it leaned to one side.</p>
+      <p>I have an obsession with symmetry, so I reflected the end of the word onto the beginning, around the S. R and T became T and R, and the word closed on itself: TRASART.</p>
+      <figure><img src="assets/blog/trasart-name/name.jpg" alt="Four steps of the name: ⵃⴰⵙⴰⵏ in Tifinagh, ASA, ASART, and TRASART mirrored around the S" width="1600" height="400" loading="lazy"><figcaption>From ⵃⴰⵙⴰⵏ to TRASART, in four steps.</figcaption></figure>
+      <p>You can read it from the left or from the right. In the wordmark, the second R is turned around, so the mirror is something you see as well as something you read.</p>
+      <h2>Three circles</h2>
+      <p>Look at the symbol above the wordmark and you will find ⴰⵙⴰ again: a large circle with a dot in the centre, between two smaller ones. The letters became the logo. Where the circles meet, they cut into each other, and that is what holds them together as one shape.</p>
+      <figure><img src="assets/blog/trasart-name/logo.jpg" alt="The TRASART logo: a large blue circle with a dot, between two smaller cyan circles, above the wordmark" width="1600" height="900" loading="lazy"><figcaption>The symbol is built from the same three shapes as ⴰⵙⴰ.</figcaption></figure>
+      <h2>Why an ocean</h2>
+      <p>Most people look to the sky for the strange. For me, the strangest world is under the ocean. It is on our own planet, and it still feels like somewhere else.</p>
+      <p>The Beatles have a song called “Octopus’s Garden”. That title gave me the picture I needed: a place at the bottom of the sea where someone is quietly at home. I wanted my portfolio to feel like the journey there.</p>
+      <p>So the site begins above the water, at night, and every scroll takes you deeper. The light changes, a diver passes, and the sound changes with the depth. The music is my own track, called MORPHING.</p>
+      <h2>A submarine that carries the work</h2>
+      <p>A submarine is built to explore a place that people can’t reach on their own. That felt like a good description of a portfolio, so I gave mine one. You go in through the porthole and walk down the corridor, and every screen on the walls is a project. Click one and it opens.</p>
+      <figure><img src="assets/blog/trasart-name/submarine.jpg" alt="The 3D submarine of the TRASART portfolio, with a glowing porthole and a row of lit windows" width="1600" height="900" loading="lazy"><figcaption>The vessel. The way in is the round porthole.</figcaption></figure>
+      <figure><img src="assets/blog/trasart-name/corridor.jpg" alt="Inside the submarine: a metal corridor with project screens, including Tabla and IT’S MY AGENCY" width="1600" height="900" loading="lazy"><figcaption>Inside, every screen is a project.</figcaption></figure>
+      <p>Keep going and you reach the sea floor. There is an octopus there, sitting on a half-open treasure chest. You know where that comes from now.</p>
+      <figure><img src="assets/blog/trasart-name/octopus.jpg" alt="The sea floor at the end of the home page, with an octopus on an open treasure chest under a beam of light" width="1600" height="900" loading="lazy"><figcaption>The end of the dive.</figcaption></figure>
+      <h2>Order out of complexity</h2>
+      <p>The line on my home page is “Designing order out of complexity”. The name is a small example of it: five letters, one rule, and everything else follows. That is how I like to work on <a href="branding-logo-design.html">a brand</a>, <a href="ui-ux-product-design.html">a product</a> or <a href="web-design-development.html">a website</a>. I look for the rule first.</p>
+      <p>If you haven’t taken the dive yet, <a href="index.html">start at the surface</a>. And if you have something that needs order, <a href="contact.html">write to me</a>.</p>
+    </article>
+  </section>
+  <section class="cta-band"><div class="cta-band__inner glass"><div><h2 class="split">Let’s build something cool together</h2><p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p></div><a href="contact.html" class="btn btn--hero magnetic"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a></div></section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="blog.html" class="roll"><span data-t="Blog">Blog</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

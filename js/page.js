@@ -389,37 +389,9 @@
       const posts = [...C.POSTS].sort((a, b) => b.date.localeCompare(a.date));
       const [f, ...rest] = posts;
       const meta = p => `<p class="post-meta"><span>${esc(p.cat)}</span><b>${fmtDate(p.date)}</b><b>${p.read} min read</b></p>`;
-      $("#feat").innerHTML = `<div class="feat__media" style="${artVars(0)}"><div class="pcard__art">${rings(0)}<span>${esc(f.cat)}</span></div></div>
-        <div class="feat__body">${meta(f)}<h2>${esc(f.title)}</h2><p>${esc(f.excerpt)}</p><span class="bcard__more">Read ${arrow.replace("<svg", '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"')}</span></div>`;
-      $("#feat").dataset.slug = f.slug;
-      $("#bgrid").innerHTML = rest.map(p => `<article class="bcard glass" data-slug="${esc(p.slug)}" data-cat="${esc(p.cat)}" tabindex="0" role="button" data-cursor="Read">${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="bcard__more">Read →</span></article>`).join("");
-      const cats = ["All", ...new Set(posts.map(p => p.cat))];
-      const list = $("#filterList"), blob = $("#filterBlob");
-      list.insertAdjacentHTML("beforeend", cats.map((c, i) => `<button class="tab${i ? "" : " is-active"}" role="tab" aria-selected="${!i}" data-cat="${esc(c)}">${esc(c)}</button>`).join(""));
-      const place = () => { const t = $(".tab.is-active", list); blob.style.width = t.offsetWidth + "px"; blob.style.transform = `translateX(${t.offsetLeft}px)`; blob.style.top = t.offsetTop + "px"; blob.style.height = t.offsetHeight + "px"; };
-      list.addEventListener("click", e => {
-        const b = e.target.closest(".tab"); if (!b) return;
-        $$(".tab", list).forEach(t => { t.classList.toggle("is-active", t === b); t.setAttribute("aria-selected", t === b); });
-        place(); const c = b.dataset.cat;
-        $("#feat").style.display = c === "All" || c === f.cat ? "" : "none";
-        $$(".bcard").forEach(card => card.classList.toggle("is-out", c !== "All" && card.dataset.cat !== c));
-      });
-      addEventListener("resize", place); document.fonts?.ready.then(place); setTimeout(place, 50);
-      let cur = 0;
-      const fill = i => {
-        cur = (i + posts.length) % posts.length; const p = posts[cur];
-        $("#hatchMedia").setAttribute("style", artVars(cur));
-        $("#hatchMedia").innerHTML = `<div class="pcard__art">${rings(cur)}<span>${esc(p.cat)}</span></div>`;
-        $("#readerBody").innerHTML = `${meta(p)}<h3>${esc(p.title)}</h3>${p.body.map(x => `<p>${esc(x)}</p>`).join("")}`;
-      };
-      const nav = d => fill(cur + d);
-      $$("[data-slug]").forEach(card => {
-        const go = e => openHatch(() => fill(posts.findIndex(p => p.slug === card.dataset.slug)), e, nav);
-        card.addEventListener("click", go);
-        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
-      });
-      $("#hatchPrev").addEventListener("click", () => nav(-1));
-      $("#hatchNext").addEventListener("click", () => nav(1));
+      $("#feat").innerHTML = `<a class="feat__media" href="${f.url}" tabindex="-1" aria-hidden="true"><img src="${esc(f.cover)}" alt=""></a>
+        <div class="feat__body">${meta(f)}<h2><a href="${f.url}">${esc(f.title)}</a></h2><p>${esc(f.excerpt)}</p><span class="bcard__more">Read ${arrow.replace("<svg", '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"')}</span></div>`;
+      $("#bgrid").innerHTML = rest.map(p => `<article class="bcard glass" data-cursor="Read">${meta(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><span class="bcard__more">Read →</span></article>`).join("");
       if (G) rev(".feat, .bcard", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#feat", start: "top 85%" } });
     },
 

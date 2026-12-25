@@ -149,12 +149,11 @@ window.TRASART_CONTENT = (() => {
 
   /* ---------- Blog (SAMPLE posts — replace with your own) ---------- */
   // PLACEHOLDER posts — replace with your own articles (slug, cat, date YYYY-MM-DD, read minutes, title, excerpt, body paragraphs).
-  const PH = "Placeholder text — your article goes here.";
-  const POSTS = [1, 2, 3, 4, 5].map(i => ({
-    slug: `article-${i}`, cat: "Category", date: `2026-0${6 - i}-01`, read: 5, placeholder: true,
-    title: `Article title ${i}`, excerpt: "Placeholder excerpt — a one- or two-line summary of the article.",
-    body: [PH, PH, PH]
-  }));
+  // newest first. The text of each article is in tools/articles.mjs; run  node tools/build-seo.mjs  after a change
+  const POSTS = [
+    { slug: "the-story-behind-trasart", url: "the-story-behind-trasart.html", cat: "Story", date: "2026-12-25", read: 3, cover: "assets/blog/trasart-name/cover.jpg",
+      title: "The story behind TRASART", excerpt: "A Tifinagh name, a mirror, three circles and a submarine: where the name, the logo and the ocean come from." }
+  ];
 
   // normalise media: cover / looping video paths, and a simple case study for projects that have real images but no write-up
   PROJECTS.forEach(p => {

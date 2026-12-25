@@ -1,0 +1,32 @@
+/* Blog articles. Title, date, excerpt and cover also go in POSTS (js/content.js), which feeds the blog page.
+   Blocks: string = paragraph, { h } = heading, { img, alt, cap, w, h2 } = picture. <a> links are allowed in paragraphs. */
+export const ARTICLES = { "the-story-behind-trasart": {
+  title: "The Story Behind TRASART: a Name, a Logo and an Ocean",
+  desc: "How a Tifinagh name became a palindrome, why the logo is three circles, and why my portfolio dives under the ocean. By Al Hassan Zakriti.",
+  keywords: "TRASART, Tifinagh, Amazigh, logo design, wordmark, symmetry, portfolio design, Three.js",
+  lead: "TRASART is my own name, with some art added and a mirror in the middle.",
+  body: [
+    { h: "It starts with ⵃⴰⵙⴰⵏ" },
+    "My first name in Tifinagh, the alphabet of the Amazigh languages, is written ⵃⴰⵙⴰⵏ. Five letters: ḥ, a, s, a, n. The interesting part is in the middle.",
+    "Take away the first and last letters and you have ⴰⵙⴰ: a small circle, a larger circle with a dot in it, and another small circle. It is already symmetrical. In Latin letters it reads <em>asa</em>, which is the same in both directions.",
+    { h: "Then came the mirror" },
+    "I joined <em>asa</em> with <em>art</em>, and they shared the last A: <em>asart</em>. It said who I was and what I did, but it leaned to one side.",
+    "I have an obsession with symmetry, so I reflected the end of the word onto the beginning, around the S. R and T became T and R, and the word closed on itself: TRASART.",
+    { img: "name.jpg", w: 1600, hh: 400, alt: "Four steps of the name: ⵃⴰⵙⴰⵏ in Tifinagh, ASA, ASART, and TRASART mirrored around the S", cap: "From ⵃⴰⵙⴰⵏ to TRASART, in four steps." },
+    "You can read it from the left or from the right. In the wordmark, the second R is turned around, so the mirror is something you see as well as something you read.",
+    { h: "Three circles" },
+    "Look at the symbol above the wordmark and you will find ⴰⵙⴰ again: a large circle with a dot in the centre, between two smaller ones. The letters became the logo. Where the circles meet, they cut into each other, and that is what holds them together as one shape.",
+    { img: "logo.jpg", w: 1600, hh: 900, alt: "The TRASART logo: a large blue circle with a dot, between two smaller cyan circles, above the wordmark", cap: "The symbol is built from the same three shapes as ⴰⵙⴰ." },
+    { h: "Why an ocean" },
+    "Most people look to the sky for the strange. For me, the strangest world is under the ocean. It is on our own planet, and it still feels like somewhere else.",
+    "The Beatles have a song called “Octopus’s Garden”. That title gave me the picture I needed: a place at the bottom of the sea where someone is quietly at home. I wanted my portfolio to feel like the journey there.",
+    "So the site begins above the water, at night, and every scroll takes you deeper. The light changes, a diver passes, and the sound changes with the depth. The music is my own track, called MORPHING.",
+    { h: "A submarine that carries the work" },
+    "A submarine is built to explore a place that people can’t reach on their own. That felt like a good description of a portfolio, so I gave mine one. You go in through the porthole and walk down the corridor, and every screen on the walls is a project. Click one and it opens.",
+    { img: "submarine.jpg", w: 1600, hh: 900, alt: "The 3D submarine of the TRASART portfolio, with a glowing porthole and a row of lit windows", cap: "The vessel. The way in is the round porthole." },
+    { img: "corridor.jpg", w: 1600, hh: 900, alt: "Inside the submarine: a metal corridor with project screens, including Tabla and IT’S MY AGENCY", cap: "Inside, every screen is a project." },
+    "Keep going and you reach the sea floor. There is an octopus there, sitting on a half-open treasure chest. You know where that comes from now.",
+    { img: "octopus.jpg", w: 1600, hh: 900, alt: "The sea floor at the end of the home page, with an octopus on an open treasure chest under a beam of light", cap: "The end of the dive." },
+    { h: "Order out of complexity" },
+    "The line on my home page is “Designing order out of complexity”. The name is a small example of it: five letters, one rule, and everything else follows. That is how I like to work on <a href=\"branding-logo-design.html\">a brand</a>, <a href=\"ui-ux-product-design.html\">a product</a> or <a href=\"web-design-development.html\">a website</a>. I look for the rule first.",
+    "If you haven’t taken the dive yet, <a href=\"index.html\">start at the surface</a>. And if you have something that needs order, <a href=\"contact.html\">write to me</a>." ] } };

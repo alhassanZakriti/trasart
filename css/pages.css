@@ -84,7 +84,7 @@ main.page section { position: relative; }
 .feat__body { padding: 6rem 5rem; display: grid; align-content: center; gap: 2rem; }
 .post-meta { font-family: var(--pop); font-weight: 500; font-size: 1.4rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); display: flex; gap: 1.6rem; flex-wrap: wrap; }
 .post-meta b { font-weight: 500; color: var(--w70); }
-.feat h2, .bcard h3 { margin: 0; font-family: var(--disp); font-stretch: 105%; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: 1.02; }
+.feat h2, .bcard h2, .bcard h3 { margin: 0; font-family: var(--disp); font-stretch: 105%; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: 1.02; }
 .feat h2 { font-size: 5.4rem; }
 .feat p, .bcard p { margin: 0; font-size: 2rem; line-height: 1.35; color: var(--w70); }
 .bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; padding-bottom: 6rem; }
@@ -297,3 +297,27 @@ a.pcard { display: block; color: inherit; text-decoration: none; }
 .svc-lead .story__body { max-width: 100rem; }
 .svc-lead .story__body p:last-child { margin-bottom: 0; }
 @media (max-width: 899px) { .svc-lead { padding: 3.6rem; } }
+
+/* ---------------- articles ---------------- */
+.feat, .bcard { position: relative; }
+.feat h2 a, .bcard h2 a { color: inherit; text-decoration: none; }
+.feat h2 a::after, .bcard h2 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.feat__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.feat__media { overflow: hidden; }
+.feat:hover .feat__media img { transform: scale(1.04); }
+.art-meta { justify-content: center; margin: 3rem 0 0; }
+.art { max-width: 104rem; margin: 0 auto 8rem; padding: 7rem 9rem; }
+.art__lead { margin: 0 0 5rem; font-family: var(--disp); font-stretch: 105%; font-weight: 800; letter-spacing: -.02em; font-size: 3.4rem; line-height: 1.15; }
+.art h2 { margin: 6.4rem 0 2rem; font-family: var(--disp); font-stretch: 105%; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; font-size: 3.6rem; line-height: 1.05; }
+.art p:not(.art__lead) { margin: 0 0 2.4rem; font-size: 2.1rem; line-height: 1.55; color: rgba(255,255,255,.88); }
+.art p a { color: var(--cyan); text-underline-offset: .2em; }
+.art p a:hover { color: var(--white); }
+.art figure { margin: 4.4rem -4rem; }
+.art figure img { display: block; width: 100%; height: auto; border-radius: 2rem; }
+.art figcaption { margin-top: 1.4rem; text-align: center; font-family: var(--pop); font-size: 1.4rem; color: var(--w70); }
+@media (max-width: 899px) {
+  .art { padding: 3.6rem 2.4rem; }
+  .art figure { margin: 3.2rem 0; }
+  .art__lead { font-size: 2.8rem; }
+  .art h2 { font-size: 3rem; margin-top: 4.8rem; }
+}

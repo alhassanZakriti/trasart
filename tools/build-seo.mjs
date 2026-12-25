@@ -2,10 +2,11 @@
      - work-<slug>.html   one real page per case study (from the project.html template)
      - portfolio / services / about / home: the text that JavaScript would add, already in the HTML
      - one page per service and the French page (text in tools/service-pages.mjs)
+     - one page per article (text in tools/articles.mjs)
      - titles, descriptions, canonical links, structured data (JSON-LD), sitemap.xml, robots.txt
    No dependencies. Safe to run again and again. */
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
-import { SERVICE_PAGES, FRENCH } from "./service-pages.mjs";
+import { SERVICE_PAGES, FRENCH } from "./service-pages.mjs"; import { ARTICLES } from "./articles.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), SITE = "https://www.trasart.ink";
 const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8"), wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const box = { window: {} }; vm.runInNewContext(rd("js/content.js"), box); const C = box.window.TRASART_CONTENT, P = C.PROJECTS;
@@ -96,9 +97,13 @@ page("contact.html", { url: "contact.html", title: "Contact Al Hassan Zakriti �
 page("resume.html", { url: "resume.html", title: "Resume — Al Hassan Zakriti, Full-Stack Software Engineer",
   desc: "Resume of Al Hassan Zakriti, full-stack software engineer in Tangier, Morocco: React, Next.js and Django, with an engineering degree in Mathematics and Computer Science.",
   ld: [{ "@type": "ProfilePage", url: `${SITE}/resume.html`, mainEntity: { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url } }, crumbs(["Home", ""], ["Resume", "resume.html"])] });
-// placeholder articles stay out of search until real ones are written
-const realBlog = C.POSTS.some(p => !p.placeholder);
-page("blog.html", { url: "blog.html", title: "Blog — Al Hassan Zakriti | TRASART", desc: "Notes by Al Hassan Zakriti (TRASART) on design, motion, maths and code.", robots: realBlog ? "" : "noindex, follow" });
+const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const postMeta = (p, c = "") => `<p class="post-meta${c}"><span>${esc(p.cat)}</span><b><time datetime="${p.date}">${day(p.date)}</time></b><b>${p.read} min read</b></p>`;
+page("blog.html", { url: "blog.html", title: "Blog: Notes on Design, Motion, Maths & Code — Al Hassan Zakriti", desc: "Notes from the deep: articles by Al Hassan Zakriti (TRASART) on design, branding, motion, mathematics and code, starting with the story behind the name.",
+  ld: [{ "@type": "Blog", "@id": `${SITE}/blog.html#blog`, url: `${SITE}/blog.html`, name: "Notes from the deep", author: { "@id": ME["@id"] }, blogPost: C.POSTS.map(p => ({ "@type": "BlogPosting", headline: ARTICLES[p.slug].title, url: `${SITE}/${p.url}`, datePublished: p.date })) },
+    { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url }, crumbs(["Home", ""], ["Blog", "blog.html"])] },
+  s => { const [f, ...rest] = C.POSTS; return fill(fill(s, "feat", `<div class="feat__media"><img src="${f.cover}" alt=""></div><div class="feat__body">${postMeta(f)}<h2><a href="${f.url}">${esc(f.title)}</a></h2><p>${esc(f.excerpt)}</p></div>`),
+    "bgrid", rest.map(p => `<article class="bcard glass">${postMeta(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p></article>`).join("")); });
 
 /* ---- one page per service + French ---- */
 const alt = [["en", "services.html"], ["fr", FRENCH.url], ["x-default", "services.html"]].map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${u}" />\n`).join("");
@@ -151,12 +156,38 @@ for (const v of [...SERVICE_PAGES, FRENCH]) {
   wr(v.url, s);
 }
 
+/* ---- articles ---- */
+for (const p of C.POSTS) {
+  const a = ARTICLES[p.slug], dir = p.cover.replace(/[^/]+$/, "");
+  const main = `<main class="page">
+  <section class="phero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="blog.html">Blog</a></p>
+    <h1 class="phero__title split">${esc(p.title)}</h1>
+    <p class="phero__sub">${esc(p.excerpt)}</p>
+    ${postMeta(p, " art-meta")}
+  </section>
+  <section class="wrap">
+    <article class="art glass">
+      <p class="art__lead">${esc(a.lead)}</p>
+      ${a.body.map(b => typeof b === "string" ? `<p>${b}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : `<figure><img src="${dir}${b.img}" alt="${esc(b.alt)}" width="${b.w}" height="${b.hh}" loading="lazy"><figcaption>${esc(b.cap)}</figcaption></figure>`).join("\n      ")}
+    </article>
+  </section>
+  <section class="cta-band"><div class="cta-band__inner glass"><div><h2 class="split">Let’s build something cool together</h2><p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p></div>${btn("contact.html", "Start a project", "btn--hero")}</div></section>
+</main>`;
+  let s = head(frame, { title: a.title, desc: a.desc, url: p.url, image: [p.cover, a.title], ld: [
+    { "@type": "BlogPosting", "@id": `${SITE}/${p.url}#article`, headline: a.title, description: a.desc, keywords: a.keywords, url: `${SITE}/${p.url}`, mainEntityOfPage: `${SITE}/${p.url}`, inLanguage: "en", datePublished: p.date, dateModified: p.updated || p.date,
+      image: [p.cover, ...a.body.filter(b => b.img).map(b => dir + b.img)].map(abs), author: { "@id": ME["@id"] }, publisher: { "@id": ME["@id"] } },
+    { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url, jobTitle: ME.jobTitle, sameAs: ME.sameAs }, crumbs(["Home", ""], ["Blog", "blog.html"], [p.title, p.url])] });
+  s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="article"').replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
+  wr(p.url, s);
+}
+
 /* ---- sitemap + robots ---- */
-const today = new Date().toISOString().slice(0, 10), pages = ["", "portfolio.html", "services.html", ...SERVICE_PAGES.map(v => v.url), FRENCH.url, "about.html", "contact.html", "resume.html", ...(realBlog ? ["blog.html"] : [])];
+const today = new Date().toISOString().slice(0, 10), pages = ["", "portfolio.html", "services.html", ...SERVICE_PAGES.map(v => v.url), FRENCH.url, "about.html", "contact.html", "resume.html", "blog.html", ...C.POSTS.map(p => p.url)];
 // the real date each page last changed (Google ignores dates that are always "today")
 const git = (...a) => { try { return execFileSync("git", ["-C", ROOT, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
 const dirty = git("status", "--porcelain"), mod = u => { const f = u || "index.html"; return dirty.includes(f) ? today : git("log", "-1", "--format=%cs", "--", f) || today; };
 const entry = (u, imgs = []) => `  <url><loc>${SITE}/${u}</loc><lastmod>${mod(u)}</lastmod>${imgs.map(i => `<image:image><image:loc>${esc(encodeURI(abs(i)))}</image:loc></image:image>`).join("")}</url>`;
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[...pages.map(u => entry(u)), ...cases.map(p => entry(wurl(p), [p.cover, ...(p.gallery || []).filter(g => g !== p.cover && !/\.mp4$/i.test(g))]))].join("\n")}\n</urlset>\n`);
 wr("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`${cases.length} case studies, ${pages.length + cases.length} pages in the sitemap, blog ${realBlog ? "indexed" : "kept out (placeholders)"}`);
+console.log(`${cases.length} case studies, ${pages.length + cases.length} pages in the sitemap, ${C.POSTS.length} article(s)`);
