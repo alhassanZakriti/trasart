@@ -1,5 +1,5 @@
 /* Blog articles. Title, date, excerpt and cover also go in POSTS (js/content.js), which feeds the blog page.
-   Blocks: string = paragraph, { h } = heading, { img, alt, cap, w, h2 } = picture. <a> links are allowed in paragraphs. */
+   Blocks: string = paragraph, { h } = heading, { img, alt, cap, w, hh } = picture (width, height). <a> links are allowed in paragraphs. */
 export const ARTICLES = { "the-story-behind-trasart": {
   title: "The Story Behind TRASART: a Name, a Logo and an Ocean",
   desc: "How a Tifinagh name became a palindrome, why the logo is three circles, and why my portfolio dives under the ocean. By Al Hassan Zakriti.",
@@ -30,4 +30,36 @@ export const ARTICLES = { "the-story-behind-trasart": {
     { img: "octopus.jpg", w: 1600, hh: 900, alt: "The sea floor at the end of the home page, with an octopus on an open treasure chest under a beam of light", cap: "The end of the dive." },
     { h: "Order out of complexity" },
     "The line on my home page is “Designing order out of complexity”. The name is a small example of it: five letters, one rule, and everything else follows. That is how I like to work on <a href=\"branding-logo-design.html\">a brand</a>, <a href=\"ui-ux-product-design.html\">a product</a> or <a href=\"web-design-development.html\">a website</a>. I look for the rule first.",
-    "If you haven’t taken the dive yet, <a href=\"index.html\">start at the surface</a>. And if you have something that needs order, <a href=\"contact.html\">write to me</a>." ] } };
+    "If you haven’t taken the dive yet, <a href=\"index.html\">start at the surface</a>. And if you have something that needs order, <a href=\"contact.html\">write to me</a>." ] },
+"building-tabla-restaurant-booking-platform": {
+  title: "Building Tabla: a Restaurant Booking Platform in Morocco",
+  desc: "How Tabla grew from scattered notebooks and WhatsApp messages into a booking platform used daily by 15 restaurant groups in Morocco. By Al Hassan Zakriti.",
+  keywords: "Tabla, restaurant booking platform Morocco, reservation management, UI/UX design, onboarding, product design, startup story",
+  lead: "Since 2021 I have worked on one product. I designed it, wrote its interface, drew its logo and made its videos. This is what that looked like.",
+  body: [
+    { h: "The problem was already in the room" },
+    "Ask where a restaurant keeps its reservations and the answer is usually “everywhere”. A notebook by the phone. An Excel file. WhatsApp, Instagram messages, email. Nothing is in one place, and when someone doesn’t show up, the table stays empty.",
+    "Tabla began as an answer to that: one place where a restaurant in Morocco can take its bookings and run them. I joined in 2021 as a freelance software engineer. I’m still here, now as a shareholder.",
+    { h: "Designing for a busy service" },
+    "The person using Tabla is not sitting quietly at a desk. They are standing, the phone is ringing and guests are at the door. That one fact decided most of the design.",
+    "So the app follows the restaurant’s day. The home screen sums up today’s reservations. A list shows who is coming. A grid places each booking on a table, hour by hour. Each client has a profile, with notes and tags, so the team can recognise a regular.",
+    { img: "tabla-app.jpg", w: 1599, hh: 948, alt: "Three screens of the Tabla app: the reservations list, the day-by-day table grid and the clients page", cap: "The reservations list, the table grid and the client file." },
+    "Guests see almost none of this. They get one link, or a widget on the restaurant’s own website, and they book.",
+    { h: "The first ten minutes" },
+    "A new restaurant has to set up its hours, its floors and its tables before anything works, and that is where a tired owner can give up. I designed the setup as six short steps, and tried to remove typing wherever I could.",
+    "The second step does most of the work. You search for your restaurant, and Tabla brings in the name, the address, the phone number and the opening hours from Google. The hours are then split into lunch and dinner, because that is how a kitchen thinks.",
+    { img: "tabla-onboarding.jpg", w: 1600, hh: 1000, alt: "Tabla onboarding step two: importing a restaurant’s details from Google", cap: "Step two of six: import the restaurant instead of typing it." },
+    { h: "The brand grew up too" },
+    "Our first logo was an ornament with a promise under it: “Taste Morocco’s best”. It was pretty, and it talked to diners. But the people who choose Tabla are restaurant owners, and they need to trust it with their evenings.",
+    "The identity became quieter: a white T with a deep green behind it, simple enough for an app icon.",
+    { img: "tabla-identity.jpg", w: 1600, hh: 600, alt: "The first ornamental Tabla logo beside the current white T monogram on green", cap: "From the first mark to the T of today." },
+    { h: "Explaining it where owners already are" },
+    "I also made the posts and the videos. The Instagram series is in French, and each post starts from a problem that an owner already knows: bookings scattered everywhere, tables left empty by no-shows. The product only comes in after that.",
+    { img: "tabla-instagram.jpg", w: 1600, hh: 800, alt: "Two French Instagram posts for Tabla about scattered bookings", cap: "The problem comes first, then the product." },
+    { h: "Where it is now" },
+    "Tabla runs on the web, on iOS and on Android. Fifteen restaurant groups use it every day, in Casablanca, Rabat, Marrakech, Agadir and Essaouira. We found them through direct sales, with no advertising budget.",
+    "It followed me through my studies as well: in 2025 it became the subject of my engineering final-year project.",
+    { h: "What it taught me" },
+    "Working on one product for years is different from delivering a project. You live with your decisions. You see the button nobody presses, and you are the one who has to fix it.",
+    "It also changed how I see my own job. I drew the screens, wrote the interface, designed the logo and animated the videos, and in the end they were one job: making a restaurant’s evening a little calmer.",
+    "The screens, the brand and the videos are all in <a href=\"work-tabla.html\">the Tabla case study</a>. If you are building a product of your own, see <a href=\"ui-ux-product-design.html\">how I work on UI/UX</a>, or <a href=\"contact.html\">write to me</a>."] } };

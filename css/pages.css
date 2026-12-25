@@ -321,3 +321,6 @@ a.pcard { display: block; color: inherit; text-decoration: none; }
   .art__lead { font-size: 2.8rem; }
   .art h2 { font-size: 3rem; margin-top: 4.8rem; }
 }
+#bgrid { grid-template-columns: 1fr; gap: 0; }
+.feat p.post-meta { font-size: 1.4rem; }
+#feat { margin-bottom: 4rem; } #bgrid .feat { margin-bottom: 4rem; }

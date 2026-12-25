@@ -102,8 +102,8 @@ const postMeta = (p, c = "") => `<p class="post-meta${c}"><span>${esc(p.cat)}</s
 page("blog.html", { url: "blog.html", title: "Blog: Notes on Design, Motion, Maths & Code — Al Hassan Zakriti", desc: "Notes from the deep: articles by Al Hassan Zakriti (TRASART) on design, branding, motion, mathematics and code, starting with the story behind the name.",
   ld: [{ "@type": "Blog", "@id": `${SITE}/blog.html#blog`, url: `${SITE}/blog.html`, name: "Notes from the deep", author: { "@id": ME["@id"] }, blogPost: C.POSTS.map(p => ({ "@type": "BlogPosting", headline: ARTICLES[p.slug].title, url: `${SITE}/${p.url}`, datePublished: p.date })) },
     { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url }, crumbs(["Home", ""], ["Blog", "blog.html"])] },
-  s => { const [f, ...rest] = C.POSTS; return fill(fill(s, "feat", `<div class="feat__media"><img src="${f.cover}" alt=""></div><div class="feat__body">${postMeta(f)}<h2><a href="${f.url}">${esc(f.title)}</a></h2><p>${esc(f.excerpt)}</p></div>`),
-    "bgrid", rest.map(p => `<article class="bcard glass">${postMeta(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p></article>`).join("")); });
+  s => { const [f, ...rest] = C.POSTS, card = p => `<div class="feat__media"><img src="${p.cover}" alt=""></div><div class="feat__body">${postMeta(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p></div>`;
+    return fill(fill(s, "feat", card(f)), "bgrid", rest.map(p => `<article class="feat glass">${card(p)}</article>`).join("")); });
 
 /* ---- one page per service + French ---- */
 const alt = [["en", "services.html"], ["fr", FRENCH.url], ["x-default", "services.html"]].map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${u}" />\n`).join("");

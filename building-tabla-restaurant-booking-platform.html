@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building Tabla: a Restaurant Booking Platform in Morocco</title>
+<meta name="theme-color" content="#000e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.trasart.ink/building-tabla-restaurant-booking-platform.html" />
+<!--seo-head-->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.trasart.ink/building-tabla-restaurant-booking-platform.html#article","headline":"Building Tabla: a Restaurant Booking Platform in Morocco","description":"How Tabla grew from scattered notebooks and WhatsApp messages into a booking platform used daily by 15 restaurant groups in Morocco. By Al Hassan Zakriti.","keywords":"Tabla, restaurant booking platform Morocco, reservation management, UI/UX design, onboarding, product design, startup story","url":"https://www.trasart.ink/building-tabla-restaurant-booking-platform.html","mainEntityOfPage":"https://www.trasart.ink/building-tabla-restaurant-booking-platform.html","inLanguage":"en","datePublished":"2026-12-25","dateModified":"2026-12-25","image":["https://www.trasart.ink/assets/blog/tabla/tabla-cover.jpg","https://www.trasart.ink/assets/blog/tabla/tabla-app.jpg","https://www.trasart.ink/assets/blog/tabla/tabla-onboarding.jpg","https://www.trasart.ink/assets/blog/tabla/tabla-identity.jpg","https://www.trasart.ink/assets/blog/tabla/tabla-instagram.jpg"],"author":{"@id":"https://www.trasart.ink/#person"},"publisher":{"@id":"https://www.trasart.ink/#person"}},{"@type":"Person","@id":"https://www.trasart.ink/#person","name":"Al Hassan Zakriti","url":"https://www.trasart.ink/","jobTitle":"Designer, full-stack developer and motion artist","sameAs":["https://www.linkedin.com/in/alhassan-zakriti/","https://www.behance.net/Alhassan-Zakriti","https://github.com/alhassanZakriti","https://www.instagram.com/trasart.ink/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.trasart.ink/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.trasart.ink/blog.html"},{"@type":"ListItem","position":3,"name":"Building Tabla","item":"https://www.trasart.ink/building-tabla-restaurant-booking-platform.html"}]}]}</script>
+<!--/seo-head-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="TRASART" />
+<meta property="og:title" content="Building Tabla: a Restaurant Booking Platform in Morocco" />
+<meta property="og:description" content="How Tabla grew from scattered notebooks and WhatsApp messages into a booking platform used daily by 15 restaurant groups in Morocco. By Al Hassan Zakriti." />
+<meta property="og:url" content="https://www.trasart.ink/building-tabla-restaurant-booking-platform.html" />
+<meta property="og:image" content="https://www.trasart.ink/assets/blog/tabla/tabla-cover.jpg" />
+<meta property="og:image:alt" content="Building Tabla: a Restaurant Booking Platform in Morocco" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Building Tabla: a Restaurant Booking Platform in Morocco" />
+<meta name="twitter:description" content="How Tabla grew from scattered notebooks and WhatsApp messages into a booking platform used daily by 15 restaurant groups in Morocco. By Al Hassan Zakriti." />
+<meta name="twitter:image" content="https://www.trasart.ink/assets/blog/tabla/tabla-cover.jpg" />
+<meta name="description" content="How Tabla grew from scattered notebooks and WhatsApp messages into a booking platform used daily by 15 restaurant groups in Morocco. By Al Hassan Zakriti." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.5/500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.2.5/400.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/pages.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading" data-page="article" data-depth="1.4,-26" data-actors="">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<div class="bgimg bgimg--top" id="bgTop" aria-hidden="true"></div>
+<div class="bgimg bgimg--bottom" id="bgBottom" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-lockup.png" alt="" class="loader__logo" />
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <p class="loader__count"><span id="loaderCount">0</span>%</p>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<header class="nav" id="nav">
+  <a href="portfolio.html" class="navpill navpill--work magnetic" data-cursor="Work">
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M17 17 7 7m0 0v9m0-9h9"/></svg></span>
+    <span class="navpill__label">Work</span>
+  </a>
+  <a href="index.html" class="lockup" aria-label="TRASART — home" data-cursor="Home">
+    <img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" />
+  </a>
+  <a href="resume.html" class="navpill navpill--resume magnetic" data-cursor="Open">
+    <span class="navpill__label">Resume</span>
+    <span class="navpill__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="phero" id="top">
+    <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="blog.html">Blog</a></p>
+    <h1 class="phero__title split">Building Tabla</h1>
+    <p class="phero__sub">From notebooks and WhatsApp messages to a booking platform used every day by 15 restaurant groups in Morocco.</p>
+    <p class="post-meta art-meta"><span>Product</span><b><time datetime="2026-12-25">25 December 2026</time></b><b>3 min read</b></p>
+  </section>
+  <section class="wrap">
+    <article class="art glass">
+      <p class="art__lead">Since 2021 I have worked on one product. I designed it, wrote its interface, drew its logo and made its videos. This is what that looked like.</p>
+      <h2>The problem was already in the room</h2>
+      <p>Ask where a restaurant keeps its reservations and the answer is usually “everywhere”. A notebook by the phone. An Excel file. WhatsApp, Instagram messages, email. Nothing is in one place, and when someone doesn’t show up, the table stays empty.</p>
+      <p>Tabla began as an answer to that: one place where a restaurant in Morocco can take its bookings and run them. I joined in 2021 as a freelance software engineer. I’m still here, now as a shareholder.</p>
+      <h2>Designing for a busy service</h2>
+      <p>The person using Tabla is not sitting quietly at a desk. They are standing, the phone is ringing and guests are at the door. That one fact decided most of the design.</p>
+      <p>So the app follows the restaurant’s day. The home screen sums up today’s reservations. A list shows who is coming. A grid places each booking on a table, hour by hour. Each client has a profile, with notes and tags, so the team can recognise a regular.</p>
+      <figure><img src="assets/blog/tabla/tabla-app.jpg" alt="Three screens of the Tabla app: the reservations list, the day-by-day table grid and the clients page" width="1599" height="948" loading="lazy"><figcaption>The reservations list, the table grid and the client file.</figcaption></figure>
+      <p>Guests see almost none of this. They get one link, or a widget on the restaurant’s own website, and they book.</p>
+      <h2>The first ten minutes</h2>
+      <p>A new restaurant has to set up its hours, its floors and its tables before anything works, and that is where a tired owner can give up. I designed the setup as six short steps, and tried to remove typing wherever I could.</p>
+      <p>The second step does most of the work. You search for your restaurant, and Tabla brings in the name, the address, the phone number and the opening hours from Google. The hours are then split into lunch and dinner, because that is how a kitchen thinks.</p>
+      <figure><img src="assets/blog/tabla/tabla-onboarding.jpg" alt="Tabla onboarding step two: importing a restaurant’s details from Google" width="1600" height="1000" loading="lazy"><figcaption>Step two of six: import the restaurant instead of typing it.</figcaption></figure>
+      <h2>The brand grew up too</h2>
+      <p>Our first logo was an ornament with a promise under it: “Taste Morocco’s best”. It was pretty, and it talked to diners. But the people who choose Tabla are restaurant owners, and they need to trust it with their evenings.</p>
+      <p>The identity became quieter: a white T with a deep green behind it, simple enough for an app icon.</p>
+      <figure><img src="assets/blog/tabla/tabla-identity.jpg" alt="The first ornamental Tabla logo beside the current white T monogram on green" width="1600" height="600" loading="lazy"><figcaption>From the first mark to the T of today.</figcaption></figure>
+      <h2>Explaining it where owners already are</h2>
+      <p>I also made the posts and the videos. The Instagram series is in French, and each post starts from a problem that an owner already knows: bookings scattered everywhere, tables left empty by no-shows. The product only comes in after that.</p>
+      <figure><img src="assets/blog/tabla/tabla-instagram.jpg" alt="Two French Instagram posts for Tabla about scattered bookings" width="1600" height="800" loading="lazy"><figcaption>The problem comes first, then the product.</figcaption></figure>
+      <h2>Where it is now</h2>
+      <p>Tabla runs on the web, on iOS and on Android. Fifteen restaurant groups use it every day, in Casablanca, Rabat, Marrakech, Agadir and Essaouira. We found them through direct sales, with no advertising budget.</p>
+      <p>It followed me through my studies as well: in 2025 it became the subject of my engineering final-year project.</p>
+      <h2>What it taught me</h2>
+      <p>Working on one product for years is different from delivering a project. You live with your decisions. You see the button nobody presses, and you are the one who has to fix it.</p>
+      <p>It also changed how I see my own job. I drew the screens, wrote the interface, designed the logo and animated the videos, and in the end they were one job: making a restaurant’s evening a little calmer.</p>
+      <p>The screens, the brand and the videos are all in <a href="work-tabla.html">the Tabla case study</a>. If you are building a product of your own, see <a href="ui-ux-product-design.html">how I work on UI/UX</a>, or <a href="contact.html">write to me</a>.</p>
+    </article>
+  </section>
+  <section class="cta-band"><div class="cta-band__inner glass"><div><h2 class="split">Let’s build something cool together</h2><p>Let's start with a quick hello to discuss your project goals, needs, and challenges.</p></div><a href="contact.html" class="btn btn--hero magnetic"><span class="btn__dot"></span><span class="btn__body"><span class="btn__txt">Start a project</span></span><span class="btn__dot"></span></a></div></section>
+</main>
+
+<!-- ============ FOOTER (Frame 90) ============ -->
+<footer class="footer" id="footer">
+  <a href="index.html" class="lockup lockup--big" aria-label="Back to top" data-cursor="Ascend"><img src="assets/logo-lockup.png" alt="TRASART" width="219" height="154" /></a>
+  <p class="footer__claim split">Let’s explore the ocean floor, and bring gems together.</p>
+  <ul class="footer__links">
+    <li class="footer__head">Links</li>
+    <li><a href="portfolio.html" class="roll"><span data-t="Portfolio">Portfolio</span></a></li>
+    <li><a href="services.html" class="roll"><span data-t="Services">Services</span></a></li>
+    <li><a href="about.html" class="roll"><span data-t="About me">About me</span></a></li>
+    <li><a href="blog.html" class="roll"><span data-t="Blog">Blog</span></a></li>
+    <li><a href="contact.html" class="roll"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <p class="footer__legal">© 2026 TRASART. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/water.js"></script>
+<script src="js/content.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/ocean-app.js"></script>
+</body>
+</html>

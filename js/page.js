@@ -388,11 +388,11 @@
     blog() {
       const posts = [...C.POSTS].sort((a, b) => b.date.localeCompare(a.date));
       const [f, ...rest] = posts;
-      const meta = p => `<p class="post-meta"><span>${esc(p.cat)}</span><b>${fmtDate(p.date)}</b><b>${p.read} min read</b></p>`;
-      $("#feat").innerHTML = `<a class="feat__media" href="${f.url}" tabindex="-1" aria-hidden="true"><img src="${esc(f.cover)}" alt=""></a>
-        <div class="feat__body">${meta(f)}<h2><a href="${f.url}">${esc(f.title)}</a></h2><p>${esc(f.excerpt)}</p><span class="bcard__more">Read ${arrow.replace("<svg", '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"')}</span></div>`;
-      $("#bgrid").innerHTML = rest.map(p => `<article class="bcard glass" data-cursor="Read">${meta(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><span class="bcard__more">Read →</span></article>`).join("");
-      if (G) rev(".feat, .bcard", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#feat", start: "top 85%" } });
+      const card = p => `<a class="feat__media" href="${p.url}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt=""></a>
+        <div class="feat__body"><p class="post-meta"><span>${esc(p.cat)}</span><b>${fmtDate(p.date)}</b><b>${p.read} min read</b></p><h2><a href="${p.url}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><span class="bcard__more">Read ${arrow.replace("<svg", '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"')}</span></div>`;
+      $("#feat").innerHTML = card(f);
+      $("#bgrid").innerHTML = rest.map(p => `<article class="feat glass" data-cursor="Read">${card(p)}</article>`).join("");
+      if (G) rev(".feat", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#feat", start: "top 85%" } });
     },
 
     about() {
