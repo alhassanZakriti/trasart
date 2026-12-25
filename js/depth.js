@@ -17,13 +17,14 @@
 
   const topOf = n => n.getBoundingClientRect().top + scrollY;
   function content() {   // what is being read, and where it ends
+    if ($(".is-flying")) return null;
     const art = $(".art"); if (art) return { stop: topOf(art) + art.offsetHeight, list: $$("h2", art).map(h => [h, h.textContent.trim()]) };
-    const next = $("#csNext"); if (!next || !next.offsetParent || $(".is-flying")) return null;
+    const next = $("#csNext"); if (!next || !next.offsetParent ) return null;
     const names = { "cs-overview": "Overview", "cs-videos-wrap": "Video", "cs-cards": "Challenge and solution", "cs-process": "Process", "cs-gallery-wrap": "Gallery" };
     return { stop: topOf(next), list: Object.keys(names).map(k => [$("." + k), names[k]]).filter(([n]) => n && n.offsetHeight > 40) };
   }
-  function sync() {
-    const c = content(); max = c ? c.stop - innerHeight : 0;
+  function sync(on) {   // sync(false): the page is closing, hide straight away
+    const c = on === false ? null : content(); max = c ? c.stop - innerHeight : 0;
     el.classList.toggle("is-on", max > innerHeight * .5);
     if (!(max > 0)) return;
     total = Math.max(1, Math.round(-window.TDepth(max))); end.textContent = `−${total} m`;
@@ -49,7 +50,7 @@
   marks.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const y = sec[+b.dataset.i].y;
     window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); });
   addEventListener("scroll", () => { draw(); el.classList.add("is-moving"); clearTimeout(idle); idle = setTimeout(() => el.classList.remove("is-moving"), 1100); }, { passive: true });
-  addEventListener("resize", sync); addEventListener("load", sync);
-  new ResizeObserver(sync).observe($("main.page") || document.body);   // pictures loading in, sections appearing
+  addEventListener("resize", () => sync()); addEventListener("load", () => sync());
+  new ResizeObserver(() => sync()).observe($("main.page") || document.body);   // pictures loading in, sections appearing
   window.DepthGauge = { sync }; sync();
 })();

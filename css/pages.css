@@ -359,3 +359,9 @@ a.pcard { display: block; color: inherit; text-decoration: none; }
 /* project overview: normal sentence case in the light text font, easier to read than the headline style */
 #csOverview { max-width: 100rem; font-family: var(--body); font-stretch: normal; font-weight: 400; text-transform: none; letter-spacing: -.015em; font-size: 2.6rem; line-height: 1.5; color: rgba(255,255,255,.9); }
 @media (max-width: 899px) { #csOverview { font-size: 2.5rem; } }
+
+/* articles share the case study hero, and the blog cards open into it (js/page.js softCase) */
+.art-hero .phero__sub { margin-top: .6rem; }
+.art-hero .cs-title { max-width: 22ch; }
+.feat__media { border-radius: 3.9rem 0 0 3.9rem; }
+@media (max-width: 899px) { .feat__media { border-radius: 3.9rem 3.9rem 0 0; } }

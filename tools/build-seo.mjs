@@ -169,9 +169,10 @@ for (const v of [...SERVICE_PAGES, FRENCH]) {
 for (const p of C.POSTS) {
   const a = ARTICLES[p.slug], dir = p.cover.replace(/[^/]+$/, "");
   const main = `<main class="page">
-  <section class="phero" id="top">
+  <section class="phero cs-hero art-hero" id="top">
     <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="blog.html">Blog</a></p>
-    <h1 class="phero__title split">${esc(p.title)}</h1>
+    <figure class="cs-cover ph-frame" id="csCover"><img src="${p.cover}" alt="${esc(p.title)}" fetchpriority="high"></figure>
+    <h1 class="phero__title cs-title" id="csTitle">${esc(p.title)}</h1>
     <p class="phero__sub">${esc(p.excerpt)}</p>
     ${postMeta(p, " art-meta")}
   </section>
@@ -187,7 +188,7 @@ for (const p of C.POSTS) {
     { "@type": "BlogPosting", "@id": `${SITE}/${p.url}#article`, headline: a.title, description: a.desc, keywords: a.keywords, url: `${SITE}/${p.url}`, mainEntityOfPage: `${SITE}/${p.url}`, inLanguage: "en", datePublished: p.date, dateModified: p.updated || p.date,
       image: [p.cover, ...a.body.filter(b => b.img).map(b => dir + b.img)].map(abs), author: { "@id": ME["@id"] }, publisher: { "@id": ME["@id"] } },
     { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url, jobTitle: ME.jobTitle, sameAs: ME.sameAs }, crumbs(["Home", ""], ["Blog", "blog.html"], [p.title, p.url])] });
-  s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="article"').replace('<script src="js/page.js"></script>\n', '<script src="js/page.js"></script>\n<script src="js/depth.js"></script>\n').replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
+  s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="article"').replace(/data-depth="[^"]*"/, 'data-depth="-18,-46"').replace('<script src="js/page.js"></script>\n', '<script src="js/page.js"></script>\n<script src="js/depth.js"></script>\n').replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
   wr(p.url, s);
 }
 
