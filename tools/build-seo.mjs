@@ -47,6 +47,15 @@ const hide = (s, cls) => s.replace(`<div class="${cls}">`, `<div class="${cls}" 
 const wurl = p => `work-${p.slug}.html`;
 const cases = P.filter(p => p.cs);
 
+/* ---- picture sizes, so pages don't shift while pictures load (js/sizes.js) ---- */
+function sizeOf(f) { const b = fs.readFileSync(path.join(ROOT, f));
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.readUInt16BE(0) === 0xffd8) for (let i = 2; i < b.length;) { const m = b[i + 1]; if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); }
+  throw new Error("unknown picture type: " + f); }
+const SIZES = Object.fromEntries([...new Set(cases.flatMap(p => p.gallery || []))].filter(g => !/\.mp4$/i.test(g)).map(g => [g, sizeOf(g)]));
+const wh = g => SIZES[g] ? ` width="${SIZES[g][0]}" height="${SIZES[g][1]}"` : "";
+wr("js/sizes.js", `/* made by tools/build-seo.mjs: [width, height] of the case study pictures */\nwindow.TRASART_SIZES = ${JSON.stringify(SIZES)};\n`);
+
 /* ---- case studies ---- */
 const tpl = rd("project.html");
 for (const f of fs.readdirSync(ROOT)) if (/^work-.*\.html$/.test(f)) fs.unlinkSync(path.join(ROOT, f));
@@ -66,7 +75,7 @@ cases.forEach((p, k) => {
   s = fill(s, "csCsCards", [["The challenge", cs.challenge], ["The solution", cs.solution], ["The outcome", cs.outcome]].filter(x => x[1]).map(([h, t]) => `<article class="cs-card glass"><h3>${h}</h3><p>${esc(t)}</p></article>`).join(""));
   s = fill(s, "csTech", (p.tags || []).map(t => `<span>${esc(t)}</span>`).join(" "));
   if (cs.process.length) s = fill(s, "csProcess", cs.process.map(([t, d, pts]) => `<li class="cs-step"><div><h4>${esc(t)}</h4><p class="cs-step__lead">${esc(d)}</p><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`).join("")); else s = hide(s, "cs-process");
-  if (gal.length) s = fill(s, "csGallery", gal.map((g, i) => `<figure class="ph-frame is-real"><img src="${esc(g)}" alt="${esc(p.title)} — image ${i + 1}" loading="lazy"></figure>`).join("")); else s = hide(s, "cs-gallery-wrap");
+  if (gal.length) s = fill(s, "csGallery", gal.map((g, i) => `<figure class="ph-frame is-real"><img src="${esc(g)}" alt="${esc(p.title)} — image ${i + 1}"${wh(g)} loading="lazy"></figure>`).join("")); else s = hide(s, "cs-gallery-wrap");
   s = s.replace('id="csNext" href="#"', `id="csNext" href="${wurl(n)}"`); s = fill(s, "csNextTitle", esc(n.title)); s = fill(s, "csNextType", esc(n.type));
   wr(wurl(p), s);
 });
@@ -178,7 +187,7 @@ for (const p of C.POSTS) {
     { "@type": "BlogPosting", "@id": `${SITE}/${p.url}#article`, headline: a.title, description: a.desc, keywords: a.keywords, url: `${SITE}/${p.url}`, mainEntityOfPage: `${SITE}/${p.url}`, inLanguage: "en", datePublished: p.date, dateModified: p.updated || p.date,
       image: [p.cover, ...a.body.filter(b => b.img).map(b => dir + b.img)].map(abs), author: { "@id": ME["@id"] }, publisher: { "@id": ME["@id"] } },
     { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url, jobTitle: ME.jobTitle, sameAs: ME.sameAs }, crumbs(["Home", ""], ["Blog", "blog.html"], [p.title, p.url])] });
-  s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="article"').replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
+  s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="article"').replace('<script src="js/page.js"></script>\n', '<script src="js/page.js"></script>\n<script src="js/depth.js"></script>\n').replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
   wr(p.url, s);
 }
 

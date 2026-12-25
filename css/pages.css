@@ -324,3 +324,35 @@ a.pcard { display: block; color: inherit; text-decoration: none; }
 #bgrid { grid-template-columns: 1fr; gap: 0; }
 .feat p.post-meta { font-size: 1.4rem; }
 #feat { margin-bottom: 4rem; } #bgrid .feat { margin-bottom: 4rem; }
+
+/* ---------------- depth gauge (js/depth.js) ---------------- */
+.dg { position: fixed; z-index: 40; right: 2.4rem; top: 50%; height: min(48vh, 52rem); transform: translateY(-44%); display: flex; flex-direction: column; align-items: flex-end; gap: 1.2rem; font-family: var(--pop); font-weight: 500; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.dg.is-on { opacity: 1; visibility: visible; transition: opacity .5s; }
+.dg.is-on.is-done, .menu-open .dg, .is-loading .dg { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.dg__cap { font-size: 1.2rem; line-height: 1; color: var(--w70); text-shadow: 0 0 1rem #000e4e; white-space: nowrap; }
+.dg__track { position: relative; flex: 1; width: 1.4rem;
+  background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)) right / 2px 100% no-repeat, repeating-linear-gradient(rgba(255,255,255,.4) 0 1px, transparent 1px 10%) right / .8rem 100% no-repeat; }
+.dg__fill { position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--cyan); box-shadow: 0 0 1.2rem var(--cyan); transform: scaleY(0); transform-origin: top; }
+.dg__marks button { position: absolute; right: -1.1rem; width: 24px; height: 24px; margin-top: -12px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dg__marks button::before { content: ""; position: absolute; right: calc(1.1rem + 1px - 4px); top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #0a1a6b; border: 1.5px solid rgba(255,255,255,.75); box-sizing: border-box; transition: background .3s, border-color .3s, transform .3s; }
+.dg__marks button.is-past::before { background: var(--cyan); border-color: var(--cyan); }
+.dg__marks button:hover::before, .dg__marks button:focus-visible::before { transform: scale(1.5); }
+.dg__marks button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 0; border-radius: 6px; }
+.dg__marks span { position: absolute; z-index: 2; right: calc(100% + .8rem); top: 50%; transform: translate(.8rem, -50%); padding: .7rem 1.4rem; border-radius: 3rem; background: var(--blue); color: var(--white); font: 500 1.4rem/1.2 var(--pop); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s var(--ease); }
+.dg__marks button:hover span, .dg__marks button:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+.dg__now { position: absolute; right: 1.6rem; top: 0; transform: translateY(-50%); display: grid; justify-items: end; gap: .2rem; pointer-events: none; white-space: nowrap; line-height: 1.1; text-shadow: 0 0 1rem #000e4e, 0 0 .4rem #000e4e; transition: opacity .25s; }
+.dg__now::after { content: ""; position: absolute; right: -2.3rem; top: 50%; width: 1.6rem; height: 1.6rem; margin-top: -.8rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 .5rem rgba(0,204,255,.22), 0 0 2rem var(--cyan); }
+.dg__now b { font-weight: 500; font-size: 1.5rem; color: var(--white); }
+.dg__now small { font-size: 1.1rem; color: var(--cyan); }
+.dg__marks:has(button:hover) ~ .dg__now b, .dg__marks:has(button:hover) ~ .dg__now small { opacity: 0; }
+@media (max-width: 899px) {   /* phones: a thin line at the edge; the numbers show while you scroll */
+  .dg { right: 7px; height: 44vh; }
+  .dg__cap, .dg__marks { display: none; }
+  .dg__track { width: 6px; background-size: 2px 100%, 0 0; }
+  .dg__now { right: 14px; padding: 6px 12px; border-radius: 20px; background: rgba(0,14,78,.9); }
+  .dg__now b, .dg__now small { font-size: 11px; }
+  .dg__now { opacity: 0; } .dg.is-moving .dg__now { opacity: 1; }
+  .dg__now::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dg, .dg * { transition: none !important; } }
+@media print { .dg { display: none; } }

@@ -63,10 +63,11 @@
 
   /* ---------------- scroll -> ocean depth ---------------- */
   let [D0, D1] = (document.body.dataset.depth || "-6,-30").split(",").map(Number);
+  // ocean depth at a given scroll position (also read by js/depth.js)
+  const depthAt = y => { const p = clamp(y / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1); return lerp(D0, D1, p * p * (3 - 2 * p) * .4 + p * .6); };
+  window.TDepth = depthAt;
   function pushDepth() {
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const p = clamp(scrollY / max, 0, 1);
-    const d = lerp(D0, D1, p * p * (3 - 2 * p) * .4 + p * .6);
+    const d = depthAt(scrollY);
     window.World?.setDepth?.(d); window.TSound?.depth?.(d);
   }
   addEventListener("world:ready", pushDepth);
@@ -202,14 +203,14 @@
       const rest = [...$$(".crumb, #csType, #csSub, #csMeta, #csLinks", B), ...$$(":scope > section:not(.phero)", B)];
       gsap.set(rest, { opacity: 0, y: 26 });
       open = { card, B, ctx, y };
-      [D0, D1] = [-6, -36]; pushDepth();
+      [D0, D1] = [-6, -36]; pushDepth(); window.DepthGauge?.sync();
       await Promise.all([frames(), F.pic.decode().catch(() => {}), F.cov.decode().catch(() => {})]);   // all the heavy work is done before the first moving frame
       const D = .9;
       tl = gsap.timeline({ onComplete: () => {
         F.place(1); B.classList.remove("is-flying"); F.layer.remove(); ghost?.remove();
         A.style.display = "none"; unpin(A); md.style.visibility = h.style.visibility = ""; md.style.transform = "";
         gsap.set(small(card), { clearProps: "opacity" }); gsap.set(rest, { clearProps: "opacity,transform" });
-        tl = null; pending = false; lenis?.resize(); lenis?.start(); ScrollTrigger.refresh(); pushDepth();
+        tl = null; pending = false; lenis?.resize(); lenis?.start(); ScrollTrigger.refresh(); pushDepth(); window.DepthGauge?.sync();
         const t = $("#csTitle"); t.tabIndex = -1; t.focus({ preventScroll: true });
       } })
         .to(st, { h: 0, duration: .35, ease: "power2.out" }, 0)
@@ -226,7 +227,7 @@
       const { card, B, ctx, y } = open, { md, h } = parts(card); pending = true;
       cur.classList.remove("is-hover"); curL.textContent = ""; lenis?.stop();
       const yB = scrollY; pin(B, yB, 3); A.style.display = ""; A.style.opacity = 0; jump(y);
-      document.title = baseTitle; onReturn(); [D0, D1] = baseDepth; pushDepth();
+      document.title = baseTitle; onReturn(); [D0, D1] = baseDepth; pushDepth(); window.DepthGauge?.sync();
       const fly = $("#csCover", B).getBoundingClientRect().bottom > 60 && !card.hidden;
       const F = fly ? flight(card, B) : null, st = { p: 1 };
       if (F) { F.badges.forEach(b => (b.style.opacity = 0)); F.place(1); document.body.appendChild(F.layer); B.classList.add("is-flying"); md.style.visibility = h.style.visibility = "hidden"; }
@@ -237,7 +238,7 @@
         if (F) $$(".pcard__num, .pcard__go", md).forEach(b => b.animate([{ opacity: 0 }, {}], { duration: 280 }));
         ctx.revert(); B.remove(); unpin(A);
         open = null; tl = null; pending = false; history.scrollRestoration = "auto";
-        lenis?.resize(); lenis?.start(); ScrollTrigger.refresh(); pushDepth(); card.focus({ preventScroll: true });
+        lenis?.resize(); lenis?.start(); ScrollTrigger.refresh(); pushDepth(); window.DepthGauge?.sync(); card.focus({ preventScroll: true });
       } });
       if (F) tl.to(rest, { opacity: 0, duration: .22, ease: "none" }, 0).to(st, { p: 0, duration: .75, ease: EASE, onUpdate: () => F.place(st.p) }, 0).to(A, { opacity: 1, duration: .45, ease: "power1.out" }, .22)
         .fromTo(small(card), { opacity: 0 }, { opacity: 1, duration: .3, ease: "none", clearProps: "opacity" }, .5);
@@ -474,7 +475,7 @@
           const cls = `ph-frame is-real${wide && k === 0 ? " is-wide" : ""}`;
           return /\.mp4$/i.test(src)
             ? `<figure class="${cls}"><video src="${esc(src)}" muted loop playsinline autoplay preload="metadata"></video></figure>`
-            : `<figure class="${cls}"><img src="${esc(src)}" alt="${esc(p.title)} — image ${k + 1}" loading="lazy"></figure>`;
+            : `<figure class="${cls}"><img src="${esc(src)}" alt="${esc(p.title)} — image ${k + 1}"${(z => z ? ` width="${z[0]}" height="${z[1]}"` : "")(window.TRASART_SIZES?.[src])} loading="lazy"></figure>`;
         }).join("");
       } else $(".cs-gallery-wrap").hidden = true;   // no real images yet: no gallery section at all
       // YouTube: the released video itself, right under the overview (privacy-enhanced embed, loads on demand)
