@@ -16,7 +16,7 @@ export const ARTICLES = { "the-story-behind-trasart": {
     "You can read it from the left or from the right. In the wordmark, the second R is turned around, so the mirror is something you see as well as something you read.",
     { h: "Three circles" },
     "Look at the symbol above the wordmark and you will find ⴰⵙⴰ again: a large circle with a dot in the centre, between two smaller ones. The letters became the logo. Where the circles meet, they cut into each other, and that is what holds them together as one shape.",
-    { img: "logo.jpg", w: 1600, hh: 900, alt: "The TRASART logo: a large blue circle with a dot, between two smaller cyan circles, above the wordmark", cap: "The symbol is built from the same three shapes as ⴰⵙⴰ." },
+    { img: "trasart-logo.jpg", w: 1600, hh: 900, alt: "The TRASART logo: a large blue circle with a dot, between two smaller cyan circles, above the wordmark", cap: "The symbol is built from the same three shapes as ⴰⵙⴰ." },
     { h: "Why an ocean" },
     "Most people look to the sky for the strange. For me, the strangest world is under the ocean. It is on our own planet, and it still feels like somewhere else.",
     "The Beatles have a song called “Octopus’s Garden”. That title gave me the picture I needed: a place at the bottom of the sea where someone is quietly at home. I wanted my portfolio to feel like the journey there.",

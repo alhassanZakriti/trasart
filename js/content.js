@@ -151,7 +151,7 @@ window.TRASART_CONTENT = (() => {
   // PLACEHOLDER posts — replace with your own articles (slug, cat, date YYYY-MM-DD, read minutes, title, excerpt, body paragraphs).
   // newest first. The text of each article is in tools/articles.mjs; run  node tools/build-seo.mjs  after a change
   const POSTS = [
-    { slug: "the-story-behind-trasart", url: "the-story-behind-trasart.html", cat: "Story", date: "2026-12-25", read: 3, cover: "assets/blog/trasart-name/cover.jpg",
+    { slug: "the-story-behind-trasart", url: "the-story-behind-trasart.html", cat: "Story", date: "2026-12-25", read: 3, cover: "assets/blog/trasart-name/trasart-cover.jpg",
       title: "The story behind TRASART", excerpt: "A Tifinagh name, a mirror, three circles and a submarine: where the name, the logo and the ocean come from." }
   ];
 
