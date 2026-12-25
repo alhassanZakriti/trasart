@@ -310,7 +310,7 @@ a.pcard { display: block; color: inherit; text-decoration: none; }
 .art__lead { margin: 0 0 5rem; font-family: var(--disp); font-stretch: 105%; font-weight: 800; letter-spacing: -.02em; font-size: 3.4rem; line-height: 1.15; }
 .art h2 { margin: 6.4rem 0 2rem; font-family: var(--disp); font-stretch: 105%; font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; font-size: 3.6rem; line-height: 1.05; }
 .art p:not(.art__lead) { margin: 0 0 2.4rem; font-size: 2.1rem; line-height: 1.55; color: rgba(255,255,255,.88); }
-.art p a { color: var(--cyan); text-underline-offset: .2em; }
+.art p a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
 .art p a:hover { color: var(--white); }
 .art figure { margin: 4.4rem -4rem; }
 .art figure img { display: block; width: 100%; height: auto; border-radius: 2rem; }
