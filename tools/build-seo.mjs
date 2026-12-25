@@ -21,7 +21,7 @@ const ME = { "@type": "Person", "@id": `${SITE}/#person`, name: "Al Hassan Zakri
   address: { "@type": "PostalAddress", addressLocality: "Tangier", addressCountry: "MA" }, alumniOf: { "@type": "CollegeOrUniversity", name: "FST Mohammedia" },
   knowsAbout: ["UI/UX design", "Product design", "Branding", "Web development", "React", "Next.js", "Django", "Motion graphics", "Applied mathematics"],
   knowsLanguage: ["en", "ar", "fr"],
-  sameAs: ["https://www.linkedin.com/in/alhassan-zakriti", "https://github.com/alhassanZakriti", "https://www.instagram.com/alhassan_zakriti/"] };
+  sameAs: ["https://www.linkedin.com/in/alhassan-zakriti/", "https://www.behance.net/Alhassan-Zakriti", "https://github.com/alhassanZakriti", "https://www.instagram.com/trasart.ink/"] };
 const WEB = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "TRASART", alternateName: ["TRASART — Al Hassan Zakriti", "trasart.ink"], inLanguage: "en", publisher: { "@id": ME["@id"] } };
 const crumbs = (...l) => ({ "@type": "BreadcrumbList", itemListElement: l.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}/${u}` })) });
 

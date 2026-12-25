@@ -35,9 +35,10 @@
         <p class="menu__cta">Let’s build something cool together</p>
         <a class="menu__mail" href="mailto:zakriti.alhassan1@gmail.com">zakriti.alhassan1@gmail.com</a>
         <ul class="menu__social">
-          <li><a href="https://linkedin.com/in/alhassan-zakriti" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/alhassanZakriti" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.instagram.com/alhassan_zakriti/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/alhassan-zakriti/" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/Alhassan-Zakriti" target="_blank" rel="me noopener">Behance</a></li>
+          <li><a href="https://github.com/alhassanZakriti" target="_blank" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/trasart.ink/" target="_blank" rel="me noopener">Instagram</a></li>
         </ul>
       </div>
     </nav>`;
