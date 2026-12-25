@@ -72,14 +72,6 @@
     </div>
   </header>
 
-  <!-- ================= numbers (all from the summary / Tabla experience) ================= -->
-  <section class="stats" aria-label="Key facts">
-    <div class="stat"><strong data-count="6" data-suffix="+" id="statYears">6+</strong><span>years designing &amp; building, since 2020</span></div>
-    <div class="stat"><strong data-count="20" id="statProjects">20</strong><span>projects in my <a href="portfolio.html">portfolio</a></span></div>
-    <div class="stat"><strong data-count="2">2</strong><span>degrees in Mathematics &amp; Computer Science</span></div>
-    <div class="stat"><strong data-count="3">3</strong><span>languages: English, Arabic, French</span></div>
-  </section>
-
   <div class="body">
     <!-- ================= summary ================= -->
     <section class="sec" id="summary">
@@ -200,25 +192,13 @@
   </footer>
 </main>
 
-<script src="js/content.js"></script>
 <script>
 (() => {
-  // facts that stay true: years since 2020 (Brandisly), and the number of projects on the site
-  const yrs = new Date().getFullYear() - 2020, ye = document.getElementById("statYears");
-  ye.dataset.count = yrs; ye.textContent = yrs + "+";
-  const np = window.TRASART_CONTENT?.PROJECTS?.length, pe = document.getElementById("statProjects");
-  if (np) { pe.dataset.count = np; pe.textContent = np; }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("printBtn").addEventListener("click", () => print());
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".sec, .job, .stat, .edu__item, .proj, .lang, .sk").forEach(el => { el.classList.add("rv"); io.observe(el); });
-  // count up the numbers
-  if (!reduce) document.querySelectorAll("[data-count]").forEach(el => {
-    const to = +el.dataset.count, suf = el.dataset.suffix || "";
-    const run = () => { const t0 = performance.now(); (function f(t) { const p = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(f); })(t0); };
-    const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .6 }); o.observe(el);
-  });
+  document.querySelectorAll(".sec, .job, .edu__item, .proj, .lang, .sk").forEach(el => { el.classList.add("rv"); io.observe(el); });
   // ripple on click, like the site's water
   addEventListener("pointerdown", e => {
     if (reduce || e.target.closest("a,button")) return;
