@@ -21,7 +21,7 @@
 
   /* ============================ build ============================ */
   const list = $("#workList");
-  // home list: the first 5 projects in the portfolio's own order — the full set lives on portfolio.html
+  // home list: the first 5 projects in the portfolio's own order — the full set lives on the portfolio page
   const RECENT = PROJECTS.map((p, i) => [p, i]).slice(0, 5);
   list.insertAdjacentHTML("beforeend", RECENT.map(([p, i], k) => `
     <div class="row${k === 0 ? " is-active" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.short || p.title)}" data-cursor="Open">
@@ -34,9 +34,9 @@
     $("#subFallback").innerHTML = recent.map(([p, i], k) => {
       const inner = `<span class="fcard__media"><img src="${esc(p.cover || "")}" alt="" loading="lazy" onerror="this.remove()"><span class="fcard__num">${String(k + 1).padStart(2, "0")}</span></span>
         <span class="fcard__meta"><strong>${esc(p.short || p.title)}</strong><span>${esc([p.year, (p.cats || [])[0] || p.type].filter(Boolean).join(" · "))}</span></span>`;
-      return p.cs ? `<a class="fcard" href="work-${encodeURIComponent(p.slug)}.html" data-cursor="Case study">${inner}</a>`
+      return p.cs ? `<a class="fcard" href="work-${encodeURIComponent(p.slug)}" data-cursor="Case study">${inner}</a>`
                   : `<button class="fcard" type="button" data-i="${i}" data-cursor="Open">${inner}</button>`;
-    }).join("") + `<a class="fcard fcard--all" href="portfolio.html" data-cursor="Work"><span>All ${PROJECTS.length} projects</span><span class="fcard__go">${arrow}</span></a>`;
+    }).join("") + `<a class="fcard fcard--all" href="portfolio" data-cursor="Work"><span>All ${PROJECTS.length} projects</span><span class="fcard__go">${arrow}</span></a>`;
   }
 
   function splitChars(el) {
@@ -129,7 +129,7 @@
     $("#hatchDesc").textContent = p.desc;
     $("#hatchTags").innerHTML = p.tags.map(t => `<li>${esc(t)}</li>`).join("");
     const link = $("#hatchLink"); link.href = p.link || "#"; link.style.display = p.link ? "" : "none";
-    const cs = $("#hatchCase"); if (cs) { cs.href = `work-${p.slug}.html`; cs.style.display = p.cs ? "" : "none"; }
+    const cs = $("#hatchCase"); if (cs) { cs.href = `work-${p.slug}`; cs.style.display = p.cs ? "" : "none"; }
     const media = $("#hatchMedia");
     media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" onerror="this.remove()">`;
     if (p.video) { const v = document.createElement("video");
@@ -194,7 +194,7 @@
     const prev = sk; sk = (i + N_SK) % N_SK; const s = SKILLS[sk];
     tabs.forEach((t, k) => { t.classList.toggle("is-active", k === sk); t.setAttribute("aria-selected", k === sk); });
     placeBlob(); skRoll.style.transform = `translateY(${-sk * 100 / N_SK}%)`;
-    $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`; $("#skillCta").href = `portfolio.html?d=${s.tab.toLowerCase()}`;
+    $("#skillCta .btn__txt").textContent = `View ${s.tab} portfolio`; $("#skillCta").href = `portfolio?d=${s.tab.toLowerCase()}`;
     skT.forEach((e, k) => { e.id = k === sk ? "skillTitle" : ""; e.toggleAttribute("aria-hidden", k !== sk); });
     if (!anim || !G || reduce || prev === sk) { skStatic(sk); return; }
     const dir = sk > prev ? 1 : -1, D = .95, E = "expo.inOut";

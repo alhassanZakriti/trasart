@@ -21,8 +21,24 @@
           "value": "(?<slug>[a-z0-9-]+)"
         }
       ],
-      "destination": "/work-:slug.html",
+      "destination": "/work-:slug",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page((?!google)[a-z0-9-]+).html",
+      "destination": "/:page",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:page([a-z0-9-]+)",
+      "destination": "/:page.html"
     }
   ]
 }

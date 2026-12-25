@@ -16,4 +16,4 @@ All text lives in `js/content.js`: projects and case studies, skills, testimonia
 Run `node tools/build-seo.mjs`. It rebuilds the case-study pages, the text inside the HTML, titles, descriptions, structured data, `sitemap.xml` and `robots.txt` from `js/content.js`.
 
 ## Running locally
-Serve the folder with any static server, for example `python3 -m http.server`, then open http://localhost:8000.
+Run `node tools/serve.mjs`, then open http://localhost:8126. It uses the same addresses as Vercel: pages have no `.html` (`/blog` is served from `blog.html`, old `.html` links redirect).

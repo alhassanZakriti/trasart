@@ -7,13 +7,13 @@
   const section = { article: "blog", service: "services", project: "portfolio" }[document.body.dataset.page];
   const here = section || page;
   const ITEMS = [
-    ["index", "Home", here === "index" ? "#top" : "index.html", "The dive"],
-    ["portfolio", "Work", "portfolio.html", "All projects"],
-    ["services", "Services", "services.html", "What I do"],
-    ["about", "About", "about.html", "Who I am"],
-    ["blog", "Blog", "blog.html", "Notes from the deep"],
-    ["contact", "Contact", "contact.html", "Start a project"],
-    ["resume", "Resume", "resume.html", "Curriculum vitae"]
+    ["index", "Home", here === "index" ? "#top" : "/", "The dive"],
+    ["portfolio", "Work", "portfolio", "All projects"],
+    ["services", "Services", "services", "What I do"],
+    ["about", "About", "about", "Who I am"],
+    ["blog", "Blog", "blog", "Notes from the deep"],
+    ["contact", "Contact", "contact", "Start a project"],
+    ["resume", "Resume", "resume", "Curriculum vitae"]
   ];
   const arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>';
 

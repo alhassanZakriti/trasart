@@ -155,7 +155,7 @@
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return false;
     if (u.pathname === location.pathname && u.search === location.search) return false;
-    return /(\.html$|\/$)/.test(u.pathname);
+    return /(\/|\/[\w-]+|\.html)$/.test(u.pathname);
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!isInternal(a, e) || reduce) return;

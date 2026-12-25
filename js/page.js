@@ -59,7 +59,7 @@
     else if (id.length > 1) lenis ? lenis.scrollTo(id, { duration: 2 }) : $(id)?.scrollIntoView({ behavior: "smooth" });
   });
   // mark the current page in the footer
-  $$(".footer__links a").forEach(a => { if (a.getAttribute("href") === (PAGE === "project" ? "portfolio.html" : location.pathname.split("/").pop())) a.setAttribute("aria-current", "page"); });
+  $$(".footer__links a").forEach(a => { if (a.getAttribute("href") === ({ project: "portfolio", article: "blog", service: "services" }[PAGE] || location.pathname.split("/").pop().replace(/\.html$/, ""))) a.setAttribute("aria-current", "page"); });
 
   /* ---------------- scroll -> ocean depth ---------------- */
   let [D0, D1] = (document.body.dataset.depth || "-6,-30").split(",").map(Number);
@@ -110,7 +110,7 @@
      The case study is built inside the portfolio page, so the ocean and the music never stop. One picture and
      one title travel from the card to their place in the case study (and back with the browser's Back button).
      The picture is a single image, scaled evenly and re-cropped on the way: nothing is stretched or cross-faded.
-     If anything is missing (template, image, reduced motion) the link simply opens project.html as usual. */
+     If anything is missing (template, image, reduced motion) the link simply opens the page as usual. */
   const bez = (x1, y1, x2, y2) => { const f = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
     return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const t = (lo + hi) / 2; f(x1, x2, t) < x ? lo = t : hi = t; } return f(y1, y2, (lo + hi) / 2); }; };
   /* One transition for both lists. K says what differs between the portfolio (cards → case studies) and the blog (cards → articles). */
@@ -256,8 +256,8 @@
       e.preventDefault(); show(a, true);
     }));
     addEventListener("popstate", () => {
-      const here = location.pathname.split("/").pop().replace(/\.html$/, ""), card = cardsAll.find(a => K.url(K.item(a)).replace(/\.html$/, "") === here);
-      if (!card && here === K.home.replace(/\.html$/, "")) return hide();
+      const here = location.pathname.split("/").pop().replace(/\.html$/, ""), card = cardsAll.find(a => K.url(K.item(a)) === here);
+      if (!card && here === K.home) return hide();
       if (open || pending || !card || card.hidden) return location.reload();
       show(card, false);
     });
@@ -283,7 +283,7 @@
           </div>
           <div class="pcard__meta"><h3>${esc(p.title)}</h3><span>${esc(p.year)}</span><p>${esc(p.type)}${p.cs ? ' <em class="pcard__cs">Case study</em>' : ""}</p></div>`;
         return p.cs
-          ? `<a class="pcard has-cs" href="work-${encodeURIComponent(p.slug)}.html" data-i="${i}" aria-label="Case study: ${esc(p.title)}" data-cursor="Case study">${inner}</a>`
+          ? `<a class="pcard has-cs" href="work-${encodeURIComponent(p.slug)}" data-i="${i}" aria-label="Case study: ${esc(p.title)}" data-cursor="Case study">${inner}</a>`
           : `<article class="pcard" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-cursor="Open">${inner}</article>`;
       };
       grid.innerHTML = P.map(card).join("");
@@ -344,7 +344,7 @@
         $("#hatchTitle").textContent = p.title; $("#hatchDesc").textContent = p.desc;
         $("#hatchTags").innerHTML = p.tags.map(t => `<li>${esc(t)}</li>`).join("");
         const link = $("#hatchLink"); link.href = p.link || "#"; link.style.display = p.link ? "" : "none";
-        const csl = $("#hatchCase"); csl.href = `work-${p.slug}.html`; csl.style.display = p.cs ? "" : "none";
+        const csl = $("#hatchCase"); csl.href = `work-${p.slug}`; csl.style.display = p.cs ? "" : "none";
         const media = $("#hatchMedia"); media.setAttribute("style", artVars(cur));
         media.innerHTML = `<span class="art">${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" onerror="this.remove()">`;
         if (p.video) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: p.video });
@@ -365,8 +365,8 @@
       $("#hatchNext").addEventListener("click", () => nav(1));
       if (G) revealTween = rev(cards.filter(el => !el.hidden), { y: 120, opacity: 0 }, { duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#pgrid", start: "top 85%" } });
       if (G && !reduce) softCase(grid, { card: "a.pcard.has-cs", media: ".pcard__media", title: ".pcard__meta h3", small: ".pcard__meta > span, .pcard__meta > p", rest: ".crumb, #csType, #csSub, #csMeta, #csLinks",
-        item: c => P[+c.dataset.i], src: () => "project.html", url: p => `work-${encodeURIComponent(p.slug)}.html`, build: p => pages.project(p.slug),
-        pageTitle: p => `${p.title}: ${p.type.split(" · ")[0]} — Al Hassan Zakriti`, home: "portfolio.html", depth: [-6, -36], onReturn: place });
+        item: c => P[+c.dataset.i], src: () => "project", url: p => `work-${encodeURIComponent(p.slug)}`, build: p => pages.project(p.slug),
+        pageTitle: p => `${p.title}: ${p.type.split(" · ")[0]} — Al Hassan Zakriti`, home: "portfolio", depth: [-6, -36], onReturn: place });
     },
 
     services() {
@@ -404,7 +404,7 @@
       if (G) rev(".feat", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#feat", start: "top 85%" } });
       $$(".feat").forEach((c, i) => (c.dataset.i = i));
       if (G && !reduce) softCase($("#feat").parentElement, { card: ".feat", media: ".feat__media", title: ".feat__body h2 a", small: ".feat__body .post-meta, .feat__body > p, .bcard__more", rest: ".crumb, .phero__sub, .post-meta",
-        item: c => posts[+c.dataset.i], src: p => p.url, url: p => p.url, pageTitle: (p, doc) => doc.title, home: "blog.html", dip: true, depth: [-18, -46], focus: "h2 a" });
+        item: c => posts[+c.dataset.i], src: p => p.url, url: p => p.url, pageTitle: (p, doc) => doc.title, home: "blog", dip: true, depth: [-18, -46], focus: "h2 a" });
     },
 
     about() {
@@ -451,7 +451,7 @@
     project(soft) {   // soft: slug of a case study opened inside the portfolio page
       const P = C.PROJECTS, slug = soft || document.body.dataset.slug || new URLSearchParams(location.search).get("p");
       let i = P.findIndex(p => p.slug === slug && p.cs);
-      if (i < 0) { location.replace("portfolio.html"); return; }
+      if (i < 0) { location.replace("portfolio"); return; }
       const p = P[i], cs = p.cs;
       document.title = `${p.title}: ${p.type.split(" · ")[0]} — Al Hassan Zakriti`;
       $("#csCrumb").textContent = p.title;
@@ -499,7 +499,7 @@
           : `<div class="cs-yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0" title="${esc(p.title)} — video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
       }
       const csList = P.filter(x => x.cs), n = csList[(csList.indexOf(p) + 1) % csList.length];
-      $("#csNext").href = `work-${n.slug}.html`;
+      $("#csNext").href = `work-${n.slug}`;
       $("#csNextTitle").textContent = n.title;
       $("#csNextType").textContent = n.type;
       if (G) {

@@ -8,7 +8,9 @@
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
 import { SERVICE_PAGES, FRENCH } from "./service-pages.mjs"; import { ARTICLES } from "./articles.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), SITE = "https://www.trasart.ink";
-const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8"), wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
+const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8"), wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), clean(s));
+// addresses have no ".html" (vercel.json serves /blog from blog.html): every link and full address is written without it
+const clean = s => s.replace(/(href=\\?")(?:https:\/\/www\.trasart\.ink\/)?index\.html(?=[#?"\\])/g, "$1/").replace(/(href=\\?"(?:https:\/\/www\.trasart\.ink\/)?[a-z0-9-]+)\.html(?=[#?"\\])/g, "$1").replace(/(https:\/\/www\.trasart\.ink\/[a-z0-9-]+)\.html/g, "$1");
 const box = { window: {} }; vm.runInNewContext(rd("js/content.js"), box); const C = box.window.TRASART_CONTENT, P = C.PROJECTS;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const abs = u => /^https?:/.test(u) ? u : `${SITE}/${u}`;
@@ -189,14 +191,14 @@ for (const p of C.POSTS) {
       image: [p.cover, ...a.body.filter(b => b.img).map(b => dir + b.img)].map(abs), author: { "@id": ME["@id"] }, publisher: { "@id": ME["@id"] } },
     { "@type": "Person", "@id": ME["@id"], name: ME.name, url: ME.url, jobTitle: ME.jobTitle, sameAs: ME.sameAs }, crumbs(["Home", ""], ["Blog", "blog.html"], [p.title, p.url])] });
   s = s.replace(/<main class="page">[\s\S]*?<\/main>/, () => main).replace('data-page="services"', 'data-page="article"').replace(/data-depth="[^"]*"/, 'data-depth="-18,-46"').replace('<script src="js/page.js"></script>\n', '<script src="js/page.js"></script>\n<script src="js/depth.js"></script>\n').replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />');
-  wr(p.url, s);
+  wr(p.url + ".html", s);
 }
 
 /* ---- sitemap + robots ---- */
 const today = new Date().toISOString().slice(0, 10), pages = ["", "portfolio.html", "services.html", ...SERVICE_PAGES.map(v => v.url), FRENCH.url, "about.html", "contact.html", "resume.html", "blog.html", ...C.POSTS.map(p => p.url)];
 // the real date each page last changed (Google ignores dates that are always "today")
 const git = (...a) => { try { return execFileSync("git", ["-C", ROOT, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
-const dirty = git("status", "--porcelain"), mod = u => { const f = u || "index.html"; return dirty.includes(f) ? today : git("log", "-1", "--format=%cs", "--", f) || today; };
+const dirty = git("status", "--porcelain"), mod = u => { const f = (u || "index").replace(/\.html$/, "") + ".html"; return dirty.includes(f) ? today : git("log", "-1", "--format=%cs", "--", f) || today; };
 const entry = (u, imgs = []) => `  <url><loc>${SITE}/${u}</loc><lastmod>${mod(u)}</lastmod>${imgs.map(i => `<image:image><image:loc>${esc(encodeURI(abs(i)))}</image:loc></image:image>`).join("")}</url>`;
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[...pages.map(u => entry(u)), ...cases.map(p => entry(wurl(p), [p.cover, ...(p.gallery || []).filter(g => g !== p.cover && !/\.mp4$/i.test(g))]))].join("\n")}\n</urlset>\n`);
 wr("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

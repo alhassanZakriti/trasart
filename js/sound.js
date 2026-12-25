@@ -223,7 +223,7 @@
   document.addEventListener("click", e => {
     const t = e.target.closest?.("a, button, .chip, [role=button]"); if (!t || t === btn) return;
     if (t.matches(".navpill--menu")) sfx("whoosh", .4);
-    else if (t.matches("a[href$='.html'], a[href*='.html?'], .row, .fcard, .pcard")) sfx("whoosh", .3);
+    else if (t.matches("a[href]:not([href^='#']):not([href^='mailto']):not([href^='tel']):not([target='_blank']), .row, .fcard, .pcard")) sfx("whoosh", .3);
     else sfx("click", .32);
   }, true);
 
