@@ -10,21 +10,6 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="canonical" href="https://www.trasart.ink/project.html" />
-<script>
-/* card → case-study morph (cross-document View Transitions): only when arriving from a portfolio card */
-(function () {
-  var h = document.documentElement, f = null;
-  try { f = sessionStorage.getItem("trasart-vt"); } catch (e) {}
-  if (f && new URLSearchParams(location.search).get("p") === f && "PageRevealEvent" in window) h.classList.add("vt-in");
-  addEventListener("pagereveal", function (e) {
-    if (!e.viewTransition) return;
-    if (!h.classList.contains("vt-in")) { e.viewTransition.skipTransition(); return; }
-    try { sessionStorage.removeItem("trasart-vt"); } catch (_) {}
-  });
-})();
-</script>
-<link rel="expect" href="#vt-ready" blocking="render" />
-<style>@view-transition { navigation: auto; }</style>
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TRASART" />
@@ -84,10 +69,10 @@
 <main class="page">
   <section class="phero cs-hero" id="top">
     <p class="crumb"><a href="index.html">TRASART</a><span>/</span><a href="portfolio.html">Portfolio</a><span>/</span><span id="csCrumb"></span></p>
-    <p class="kicker" id="csType"></p>
-    <h1 class="phero__title cs-title" id="csTitle"></h1>
-    <p class="phero__sub" id="csSub"></p>
     <figure class="cs-cover ph-frame" id="csCover"></figure>
+    <h1 class="phero__title cs-title" id="csTitle"></h1>
+    <p class="kicker" id="csType"></p>
+    <p class="phero__sub" id="csSub"></p>
     <div class="cs-meta glass" id="csMeta"></div>
     <div class="cs-links" id="csLinks"></div>
   </section>
@@ -155,7 +140,6 @@
 <script src="js/water.js"></script>
 <script src="js/content.js"></script>
 <script src="js/page.js"></script>
-<i id="vt-ready" hidden></i>
 <script type="module" src="js/ocean-app.js"></script>
 </body>
 </html>

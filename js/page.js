@@ -22,11 +22,12 @@
   const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
   /* ---------------- split headings ---------------- */
-  $$(".split").forEach(el => {
+  const splitText = root => $$(".split", root).forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
     el.setAttribute("aria-label", el.textContent.trim());
     el.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="m"><span class="c">${esc(c)}</span></span>`).join("")}</span>`).join(" ");
   });
+  splitText(document);
 
   /* ---------------- cursor + magnet ---------------- */
   const cur = $("#cursor"), curL = $("#cursorLabel");
@@ -61,7 +62,7 @@
   $$(".footer__links a").forEach(a => { if (a.getAttribute("href") === (PAGE === "project" ? "portfolio.html" : location.pathname.split("/").pop())) a.setAttribute("aria-current", "page"); });
 
   /* ---------------- scroll -> ocean depth ---------------- */
-  const [D0, D1] = (document.body.dataset.depth || "-6,-30").split(",").map(Number);
+  let [D0, D1] = (document.body.dataset.depth || "-6,-30").split(",").map(Number);
   function pushDepth() {
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const p = clamp(scrollY / max, 0, 1);
@@ -104,6 +105,159 @@
   const rev = (t, from, o = {}) => { if (!G || (typeof t === "string" ? !$$(t).length : !t.length)) return; const to = { opacity: 1, ...o };
     if ("x" in from) to.x = 0; if ("y" in from) to.y = 0; if ("yPercent" in from) to.yPercent = 0; return gsap.fromTo(t, from, to); };
 
+  /* ============================ card → case study, without leaving the page ============================
+     The case study is built inside the portfolio page, so the ocean and the music never stop. One picture and
+     one title travel from the card to their place in the case study (and back with the browser's Back button).
+     The picture is a single image, scaled evenly and re-cropped on the way: nothing is stretched or cross-faded.
+     If anything is missing (template, image, reduced motion) the link simply opens project.html as usual. */
+  const isCaseURL = () => /\/project(\.html)?$/.test(location.pathname);
+  const bez = (x1, y1, x2, y2) => { const f = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const t = (lo + hi) / 2; f(x1, x2, t) < x ? lo = t : hi = t; } return f(y1, y2, (lo + hi) / 2); }; };
+  function softCase(grid, onReturn) {
+    const P = C.PROJECTS, A = $("main.page"), foot = $("#footer"), baseTitle = document.title, baseDepth = [D0, D1];
+    const EASE = bez(.32, 0, .08, 1);
+    let tpl = null, open = null, tl = null, pending = false;
+    const load = () => tpl || (tpl = fetch("project.html").then(r => r.ok ? r.text() : Promise.reject()).then(t => new DOMParser().parseFromString(t, "text/html").querySelector("main.page")).catch(() => (tpl = null)));
+    (window.requestIdleCallback || (f => setTimeout(f, 1500)))(load);
+    grid.addEventListener("pointerenter", load, { once: true });
+    const small = card => $$(".pcard__meta > span, .pcard__meta > p", card);   // the card's small print steps aside for the title
+    const frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const block = e => { if (tl) e.preventDefault(); };
+    ["wheel", "touchmove"].forEach(t => addEventListener(t, block, { passive: false }));
+    const jump = y => { lenis?.resize(); lenis?.scrollTo(y, { immediate: true, force: true }); scrollTo(0, y); };
+    const pin = (el, y, z) => Object.assign(el.style, { position: "fixed", top: -y + "px", left: 0, width: "100%", zIndex: z, pointerEvents: "none" });
+    const unpin = el => ["position", "top", "left", "width", "zIndex", "pointerEvents", "opacity"].forEach(k => (el.style[k] = ""));
+
+    /* measuring */
+    const parts = card => ({ md: $(".pcard__media", card), img: $(".pcard__media img", card), h: $(".pcard__meta h3", card) });
+    const still = (els, fn) => {   // read layout with hover transforms and transitions switched off
+      const old = els.map(e => [e.style.transition, e.style.transform]);
+      els.forEach(e => { e.style.transition = "none"; e.style.transform = "none"; });
+      const out = fn(); els.forEach((e, k) => { [e.style.transition, e.style.transform] = old[k]; }); return out;
+    };
+    const box = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+    const radius = el => Math.max(0, parseFloat(getComputedStyle(el).borderTopLeftRadius) - 1);
+    const wordRects = h => { const n = h.firstChild, out = [], re = /\S+/g; let mm;
+      while ((mm = re.exec(n.data))) { const r = document.createRange(); r.setStart(n, mm.index); r.setEnd(n, mm.index + mm[0].length); const b = r.getBoundingClientRect(); out.push({ x: b.left, y: b.top, w: b.width, h: b.height, one: r.getClientRects().length < 2 }); }
+      return out; };
+
+    /* the flight: place(0) = exactly the card, place(1) = exactly the case study */
+    function flight(card, B) {
+      const { md, img, h } = parts(card), fig = $("#csCover", B), cov = $("img", fig), words = $$(".cs-w", B);
+      const tilt = (md.style.transform.match(/rotateY\(([-\d.]+)deg\) rotateX\(([-\d.]+)deg\)/) || [0, 0, 0]).slice(1).map(Number);
+      const zoom = new DOMMatrix(getComputedStyle(img).transform).a || 1;
+      const c0 = still([md, img], () => box(img)), c1 = box(cov), r0 = radius(md), r1 = radius(fig);
+      const w0 = wordRects(h), w1 = still(words, () => words.map(box));
+      const f0 = parseFloat(getComputedStyle(h).fontSize), f1 = parseFloat(getComputedStyle(words[0]).fontSize);
+      const ar = img.naturalWidth / img.naturalHeight, fit = (b, k = 1) => Math.max(b.w, b.h * ar) * k;
+      const W1 = fit(c1), H1 = W1 / ar, W0 = fit(c0);
+      const layer = document.createElement("div"); layer.className = "cs-fly"; layer.setAttribute("aria-hidden", "true");
+      const pic = img.cloneNode(); pic.removeAttribute("loading"); pic.removeAttribute("style"); pic.width = pic.height = 0;
+      Object.assign(pic.style, { width: W1 + "px", height: H1 + "px" }); layer.appendChild(pic);
+      // the card's little badges fade where they are
+      const badges = $$(".pcard__num, .pcard__go", md).filter(e => +getComputedStyle(e).opacity > .05).map(e => { const b = box(e), c = e.cloneNode(true); Object.assign(c.style, { left: b.x + "px", top: b.y + "px", opacity: getComputedStyle(e).opacity, transform: "none", width: b.w + "px", height: b.h + "px" }); layer.appendChild(c); return c; });
+      const place = (p, hov = 0) => {
+        const w = lerp(c0.w, c1.w, p), hh = lerp(c0.h, c1.h, p), cx = lerp(c0.x + c0.w / 2, c1.x + c1.w / 2, p), cy = lerp(c0.y + c0.h / 2, c1.y + c1.h / 2, p);
+        // even scale, never smaller than what fills the frame on the way
+        const sc = Math.max(lerp(W0 * lerp(1, zoom, hov), W1, p), fit({ w, h: hh })) / W1, r = lerp(r0, r1, p) / sc;
+        const ix = (W1 - w / sc) / 2, iy = (H1 - hh / sc) / 2;
+        pic.style.clipPath = `inset(${iy}px ${ix}px round ${r}px)`;
+        pic.style.transform = `translate3d(${cx - W1 / 2}px,${cy - H1 / 2}px,0) ${hov ? `perspective(1000px) rotateY(${tilt[0] * hov}deg) rotateX(${tilt[1] * hov}deg)` : ""} scale(${sc})`;
+        words.forEach((el, k) => { const a = w0[k], b = w1[k]; if (!a) return; const s0 = a.one ? a.w / b.w : f0 / f1, q = lerp(s0, 1, p);
+          const dy = a.one ? a.y + a.h / 2 - b.h * s0 / 2 - b.y : a.y - b.y;
+          el.style.transform = p === 1 ? "" : `translate3d(${lerp(a.x - b.x, 0, p)}px,${lerp(dy, 0, p)}px,0) scale(${q})`; });
+      };
+      return { layer, pic, badges, place, md, h, cov };
+    }
+
+    /* open */
+    async function show(card, push) {
+      if (pending || open) return; pending = true;
+      const p = P[+card.dataset.i], url = `project.html?p=${encodeURIComponent(p.slug)}`;
+      const bail = () => { pending = false; push ? (location.href = url) : location.reload(); };
+      const { md, img, h } = parts(card);
+      const main = await Promise.race([load(), new Promise(r => setTimeout(r, 1500))]);
+      if (!main || !img || card.hidden) return bail();
+      try { await img.decode(); } catch (e) { return bail(); }
+      cur.classList.remove("is-hover"); curL.textContent = "";
+      // build the case study under the portfolio, which is held exactly where it is on screen
+      const y = scrollY, B = document.importNode(main, true);
+      const fr = foot.getBoundingClientRect(); let ghost = null;
+      B.classList.add("is-soft", "is-flying"); lenis?.stop();
+      const cardStill = card.getBoundingClientRect();   // force layout before we move things
+      A.after(B);
+      const ctx = gsap.context(() => {
+        splitText(B); pages.project(p.slug); magnet(B);
+        $("#csTitle").innerHTML = p.title.trim().split(/\s+/).map(w => `<span class="cs-w">${esc(w)}</span>`).join(" ");
+        $$(".split", B).forEach(el => rev($$(".c", el), { yPercent: 115 }, { duration: 1.1, ease: "expo.out", stagger: .014, scrollTrigger: { trigger: el, start: "top 90%" } }));
+        rev($$(".cta-band__inner", B), { y: 80, opacity: 0 }, { duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: $(".cta-band", B), start: "top 85%" } });
+      });
+      if (fr.top < innerHeight) { ghost = foot.cloneNode(true); A.appendChild(ghost); }
+      pin(A, y, 1); jump(0);
+      if (push) { history.scrollRestoration = "manual"; history.pushState({ cs: p.slug }, "", url); }
+      document.title = `${p.title} — Case study — TRASART`;
+      $$('a[href="portfolio.html"]', B).forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.back(); }));
+      const F = flight(card, B), st = { p: 0, h: 1 };
+      F.place(0, 1); document.body.appendChild(F.layer); md.style.visibility = h.style.visibility = "hidden";
+      const rest = [...$$(".crumb, #csType, #csSub, #csMeta, #csLinks", B), ...$$(":scope > section:not(.phero)", B)];
+      gsap.set(rest, { opacity: 0, y: 26 });
+      open = { card, B, ctx, y };
+      [D0, D1] = [-6, -36]; pushDepth();
+      await Promise.all([frames(), F.pic.decode().catch(() => {}), F.cov.decode().catch(() => {})]);   // all the heavy work is done before the first moving frame
+      const D = .9;
+      tl = gsap.timeline({ onComplete: () => {
+        F.place(1); B.classList.remove("is-flying"); F.layer.remove(); ghost?.remove();
+        A.style.display = "none"; unpin(A); md.style.visibility = h.style.visibility = ""; md.style.transform = "";
+        gsap.set(small(card), { clearProps: "opacity" }); gsap.set(rest, { clearProps: "opacity,transform" });
+        tl = null; pending = false; lenis?.resize(); lenis?.start(); ScrollTrigger.refresh(); pushDepth();
+        const t = $("#csTitle"); t.tabIndex = -1; t.focus({ preventScroll: true });
+      } })
+        .to(st, { h: 0, duration: .35, ease: "power2.out" }, 0)
+        .to(st, { p: 1, duration: D, ease: EASE, onUpdate: () => F.place(st.p, st.h) }, 0)
+        .to(A, { opacity: 0, duration: .3, ease: "power1.inOut" }, 0)
+        .to([...F.badges, ...small(card)], { opacity: 0, duration: .16, ease: "none" }, 0)
+        .to(rest, { opacity: 1, y: 0, duration: .6, ease: "power3.out", stagger: .045 }, .42);
+    }
+
+    /* close: the same flight, backwards */
+    async function hide() {
+      while (pending && !tl) await new Promise(requestAnimationFrame);   // still preparing the opening flight
+      if (tl) tl.progress(1); if (!open) return;
+      const { card, B, ctx, y } = open, { md, h } = parts(card); pending = true;
+      cur.classList.remove("is-hover"); curL.textContent = ""; lenis?.stop();
+      const yB = scrollY; pin(B, yB, 3); A.style.display = ""; A.style.opacity = 0; jump(y);
+      document.title = baseTitle; onReturn(); [D0, D1] = baseDepth; pushDepth();
+      const fly = $("#csCover", B).getBoundingClientRect().bottom > 60 && !card.hidden;
+      const F = fly ? flight(card, B) : null, st = { p: 1 };
+      if (F) { F.badges.forEach(b => (b.style.opacity = 0)); F.place(1); document.body.appendChild(F.layer); B.classList.add("is-flying"); md.style.visibility = h.style.visibility = "hidden"; }
+      const rest = [...$$(".crumb, #csType, #csSub, #csMeta, #csLinks", B), ...$$(":scope > section:not(.phero)", B)];
+      if (F) await Promise.all([frames(), F.pic.decode().catch(() => {})]);
+      tl = gsap.timeline({ onComplete: () => {
+        md.style.visibility = h.style.visibility = ""; F?.layer.remove();
+        if (F) $$(".pcard__num, .pcard__go", md).forEach(b => b.animate([{ opacity: 0 }, {}], { duration: 280 }));
+        ctx.revert(); B.remove(); unpin(A);
+        open = null; tl = null; pending = false; history.scrollRestoration = "auto";
+        lenis?.resize(); lenis?.start(); ScrollTrigger.refresh(); pushDepth(); card.focus({ preventScroll: true });
+      } });
+      if (F) tl.to(rest, { opacity: 0, duration: .22, ease: "none" }, 0).to(st, { p: 0, duration: .75, ease: EASE, onUpdate: () => F.place(st.p) }, 0).to(A, { opacity: 1, duration: .45, ease: "power1.out" }, .22)
+        .fromTo(small(card), { opacity: 0 }, { opacity: 1, duration: .3, ease: "none", clearProps: "opacity" }, .5);
+      else tl.to(B, { opacity: 0, duration: .3, ease: "none" }, 0).to(A, { opacity: 1, duration: .45, ease: "power1.out" }, .12);
+    }
+
+    $$("a.pcard.has-cs", grid).forEach(a => a.addEventListener("click", e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); show(a, true);
+    }));
+    addEventListener("popstate", () => {
+      if (!isCaseURL()) return hide();
+      const slug = new URLSearchParams(location.search).get("p"), card = $$("a.pcard.has-cs", grid).find(a => P[+a.dataset.i].slug === slug);
+      if (open || pending || !card || card.hidden) return location.reload();
+      show(card, false);
+    });
+  }
+  // a reloaded case study still shares its history with the portfolio page: load whatever Back points to
+  if (PAGE === "project") { const here = location.pathname + location.search; addEventListener("popstate", () => { if (location.pathname + location.search !== here) location.reload(); }); }
+
   /* ============================ PAGES ============================ */
   const pages = {
     portfolio() {
@@ -127,23 +281,6 @@
       };
       grid.innerHTML = P.map(card).join("");
       const cards = $$(".pcard", grid);
-
-      /* card → case study: the card's picture grows into the case study's cover and its title flies into the
-         page title, like an app opening from a store list (cross-document View Transitions; other browsers keep the curtain) */
-      if ("PageSwapEvent" in window && !reduce) $$("a.pcard.has-cs", grid).forEach(a => a.addEventListener("click", e => {
-        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        const md = $(".pcard__media", a), h = $(".pcard__meta h3", a);
-        md.style.transform = ""; md.style.viewTransitionName = "cs-media"; h.style.viewTransitionName = "cs-title";
-        document.documentElement.classList.add("vt-out");
-        try { sessionStorage.setItem("trasart-vt", P[+a.dataset.i].slug); } catch (_) {}
-        window.TSound?.sfx?.("whoosh", .35);
-        location.href = a.href;
-      }));
-      addEventListener("pageshow", () => {   // back from the case study: leave the cards as they were
-        document.documentElement.classList.remove("vt-out");
-        $$(".pcard__media, .pcard__meta h3", grid).forEach(el => el.style.viewTransitionName = "");
-      });
 
       /* ---- filters: discipline row + category chips ---- */
       const list = $("#filterList"), blob = $("#filterBlob"), sub = $("#filterSub");
@@ -220,6 +357,7 @@
       $("#hatchPrev").addEventListener("click", () => nav(-1));
       $("#hatchNext").addEventListener("click", () => nav(1));
       if (G) revealTween = rev(cards.filter(el => !el.hidden), { y: 120, opacity: 0 }, { duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#pgrid", start: "top 85%" } });
+      if (G && !reduce) softCase(grid, place);
     },
 
     services() {
@@ -316,8 +454,8 @@
       }
     },
 
-    project() {
-      const P = C.PROJECTS, slug = new URLSearchParams(location.search).get("p");
+    project(soft) {   // soft: slug of a case study opened inside the portfolio page
+      const P = C.PROJECTS, slug = soft || new URLSearchParams(location.search).get("p");
       let i = P.findIndex(p => p.slug === slug && p.cs);
       if (i < 0) { location.replace("portfolio.html"); return; }
       const p = P[i], cs = p.cs;
@@ -371,7 +509,7 @@
       $("#csNextTitle").textContent = n.title;
       $("#csNextType").textContent = n.type;
       if (G) {
-        rev("#csMeta > div", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, delay: .7 });
+        if (!soft) rev("#csMeta > div", { y: 30, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .06, delay: .7 });
         rev(".cs-card", { y: 80, opacity: 0 }, { duration: 1.2, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: "#csCsCards", start: "top 85%" } });
         rev(".cs-step", { x: -50, opacity: 0 }, { duration: 1, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#csProcess", start: "top 80%" } });
         gsap.to(".cs-process__line i", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#csProcess", start: "top 70%", end: "bottom 60%", scrub: true } });
